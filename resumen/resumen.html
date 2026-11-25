@@ -18,9 +18,9 @@ main{padding:0}
 .panel{display:block}
 #aviso{padding:var(--pad-g,40px) var(--pad-m,20px);color:var(--muted);text-align:center;line-height:1.8}
 /* EL RESUMEN PANORÁMICO (P-H, 04/11/2026) — todo por variables */
-.pn-banda{display:flex;flex-wrap:wrap;gap:6px 22px;padding:var(--pad-s,10px) var(--pad-m,18px);font-size:var(--tam-nor,13px);border-bottom:1px solid var(--border)}
-.pn-banda b{font-size:calc(var(--tam-nor,13px) + 2px)}
-.pn-banda span{color:var(--muted)}
+/* la banda : la línea de título de toda la casa (comun/titulo.js) ; aquí solo sus márgenes, los de siempre en el Resumen */
+#pn-banda .sf-titulo{padding:var(--pad-s,10px) var(--pad-m,18px);margin:0;align-items:normal}
+#pn-banda .sf-titulo-final{display:flex}
 .pn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:var(--gap-m,12px);padding:var(--gap-m,12px) var(--pad-m,18px);align-items:start}
 .pn-col{display:flex;flex-direction:column;gap:var(--gap-m,12px);min-width:0}
 .pn-carta{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius,10px);padding:10px 14px;min-width:0}
@@ -57,10 +57,19 @@ main{padding:0}
 /* LA ALTURA, LOS COLORES, LA BÚSQUEDA (P-H, 04/11/2026) */
 .pn-carta{display:flex;flex-direction:column}
 .pn-cuerpo{min-height:0;overflow-y:auto;scrollbar-gutter:stable;padding-right:2px}
-.pn-grid.pn-fijo{align-items:start}
-.pn-grid.pn-fijo > .pn-carta,.pn-grid.pn-fijo > .pn-col{max-height:100%;min-height:0}
-.pn-grid.pn-fijo .pn-col > .pn-carta:first-child{flex:0 1 auto;min-height:0}
+/* los tres pies al mismo nivel (P-H, 25/11/2026) : una sola fila de la altura de la rejilla, los cuadros la llenan ;
+   a la izquierda, ACTIVIDAD se queda abajo y ÚLTIMOS PASOS toma lo que sobra, con su ascensor */
+.pn-grid.pn-fijo{align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.pn-grid.pn-fijo > .pn-carta,.pn-grid.pn-fijo > .pn-col{min-height:0}
+.pn-grid.pn-fijo .pn-col > .pn-carta:first-child{flex:1 1 0;min-height:0}
 .pn-grid.pn-fijo .pn-col > .pn-carta:last-child{flex:0 0 auto}
+/* el cuadro « CÓMO LEER », el mismo que en Antecedentes (P-H, 25/11/2026) */
+.pn-leer{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radio-s,6px);margin:var(--gap-m,12px) var(--pad-m,18px) 0}
+.pn-leer-cab{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;user-select:none;font-family:var(--mono);font-size:var(--tam-min,12px);color:var(--accent);font-weight:600}
+.pn-leer-cab .flecha{width:1em;color:var(--muted)}
+.pn-leer-cuerpo{padding:0 14px 10px;font-size:var(--tam-txt,13px);color:var(--muted);line-height:1.6}
+.pn-leer-cuerpo p{margin:0 0 6px}.pn-leer-cuerpo b{color:var(--text)}
+.pn-leer.cerrado .pn-leer-cuerpo{display:none}
 .pn-ley-it{position:relative;display:inline-flex;align-items:center}
 .pn-esp-el{cursor:pointer;width:11px;height:11px;outline:1px solid var(--border)}
 .pn-paves{display:none;position:absolute;bottom:calc(100% + 4px);left:0;gap:4px;padding:5px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radio-s,6px);z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.35)}
@@ -72,6 +81,19 @@ main{padding:0}
 .pn-aj-busca:focus{outline:none;border-color:var(--accent)}
 
 .pn-aj-fila{display:block;padding:2px 0;break-inside:avoid;cursor:pointer}
+/* LAS LÍNEAS SE PULSAN, como en las especialidades (P-H, 25/11/2026) */
+.pn-clic{cursor:pointer}
+.pn-clic:hover .pn-c{color:var(--accent)}
+.pn-doc{flex:0 0 auto;padding:0 4px;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:inherit;opacity:.8;transition:opacity .12s,transform .12s}
+.pn-doc:hover{opacity:1;transform:scale(1.2)}
+.pn-doc-largo{opacity:1;color:var(--text);border:1px solid var(--border);border-radius:var(--radio-s,6px);padding:2px 8px}
+.pn-doc-largo:hover{transform:none;border-color:var(--accent)}
+.pn-texto{white-space:pre-wrap;font-size:var(--tam-nor,13px);line-height:1.55}
+.pn-texto-pr{color:var(--muted);font-size:calc(var(--tam-nor,13px) - 1px);margin-bottom:8px}
+.pn-curva{position:relative;height:var(--pn-alto-curva,260px)}
+.pn-curva-nota{font-size:var(--tam-min,11px);color:var(--muted);font-weight:normal}
+/* la burbuja de la casa, bastante ancha para el nombre de un documento */
+:root{--tip-ancho:var(--pn-tip-ancho,46ch)}
 </style>
 </head>
 <body>
@@ -83,7 +105,8 @@ main{padding:0}
 <main>
 <div id="panel-resumen" class="panel">
   <!-- EL RESUMEN PANORÁMICO (P-H, 04/11/2026) : una sola vista, sin pestañas -->
-  <div class="pn-banda" id="pn-banda"></div>
+  <div id="pn-banda"></div>
+  <div id="pn-leer" class="no-imprimir"></div>
   <div class="pn-grid">
     <div class="pn-col">
       <div class="pn-carta"><h3 data-pn="pn_pasos"></h3><div class="pn-cuerpo" id="pn-pasos"></div></div>
@@ -110,10 +133,12 @@ main{padding:0}
 <script src="../comun/equivalencias.js"></script>
 <script src="../comun/sinonimos-parametros.js"></script>
 <script src="../comun/mf.js"></script>
+<script src="../comun/titulo.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
    RESUMEN — programa autónomo de Salufolio V2
-   Versión 2026.11.17-16:21:23
+   Versión 2026.11.25-17:41:43
+   (25/11/2026 : los últimos pasos y los últimos valores se pulsan, como en las especialidades — P-H.)
    (05/11/2026 : Enfermería y Vacunas — P-H.)
    (04/11/2026 : colores elegidos por el usuario, un ascensor por carta, búsqueda en la ventana ⚙ — P-H.)
    (04/11/2026 : el resumen panorámico — una sola vista, P-H.)
@@ -818,48 +843,9 @@ function paramTip(key) {
   const ref = p.ref ? p.ref.filter(v=>v!==null).join('–') + ' ' + p.unit : 'sin rango definido';
   return p.desc + '\nRef: ' + ref;
 }
-/* Tooltip global : un seul élément fixé au body, mesuré puis positionné —
-   jamais rogné, jamais étroit (délégation : fonctionne pour tout .param-tip). */
-(function initParamTip() {
-  if (typeof document === 'undefined') return;
-  let box = null;
-  function ensureBox() {
-    if (!box) { box = document.createElement('div'); box.id = 'param-tipbox'; document.body.appendChild(box); }
-    return box;
-  }
-  document.addEventListener('mouseover', function (e) {
-    const t = e.target && e.target.closest ? e.target.closest('[data-ptip]') : null;
-    if (!t || !t.getAttribute('data-ptip')) return;
-    const b = ensureBox();
-    /* livrée : or-sur-bleu pour les corrélations (P-H), défaut sinon */
-    if (t.classList && t.classList.contains('corr-tip')) {
-      b.style.background = 'linear-gradient(135deg, var(--corr-tip-bg1), var(--corr-tip-bg2))';
-      b.style.color = 'var(--corr-tip-color)';
-      b.style.border = '1.5px solid var(--corr-tip-border)';
-    } else {
-      b.style.background = ''; b.style.color = ''; b.style.border = '';
-    }
-    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    b.innerHTML = (t.getAttribute('data-ptip') || '').split('\n')
-      .map(l => l.indexOf('Ref:') === 0
-        ? '<span style="color:' + colorDe('curva_ref', 'color', '--ok') + ';font-weight:600">' + esc(l) + '</span>'
-        : esc(l)).join('<br>');
-    b.classList.remove('on');
-    b.style.left = '0px'; b.style.top = '-9999px';   /* mesurer hors écran */
-    const r = t.getBoundingClientRect();
-    const bw = b.offsetWidth, bh = b.offsetHeight;
-    let x = Math.min(Math.max(6, r.left), window.innerWidth - bw - 6);
-    let y = r.top - bh - 8;
-    if (y < 6) y = r.bottom + 8;                      /* pas de place en haut → dessous */
-    b.style.left = x + 'px'; b.style.top = y + 'px';
-    b.classList.add('on');
-  });
-  document.addEventListener('mouseout', function (e) {
-    const t = e.target && e.target.closest ? e.target.closest('[data-ptip]') : null;
-    if (t && box) box.classList.remove('on');
-  });
-  document.addEventListener('scroll', function () { if (box) box.classList.remove('on'); }, true);
-})();
+/* UNA sola burbuja : la de la casa (mf.js), para todo lo que lleva data-ptip. La página tenía la suya
+   (#param-tipbox) ; el visor de documentos enciende la de la casa, y saldrían dos (P-H, 24/11/2026, en Antecedentes). */
+try{ if(window.MF && MF.ptips) MF.ptips(); }catch(e){}
 
 function paramSpan(key, shortLabel, extraStyle) {
   const p = PARAMS[key];
@@ -1162,7 +1148,7 @@ function _pnEnCurso(d){
 function _pnSeries(d){
   const S = {};
   (MF.mesuresCanon ? MF.mesuresCanon(d) : []).forEach(t => Object.keys(t.vals || {}).forEach(k => {
-    const v = parseFloat(t.vals[k]); if (isNaN(v)) return; (S[k] = S[k] || []).push([t.date, v]); }));
+    const v = parseFloat(t.vals[k]); if (isNaN(v)) return; (S[k] = S[k] || []).push([t.date, v, t.pdf_id || '', (MF.procedenciaMedida ? MF.procedenciaMedida(t) : '')]); }));
   Object.keys(S).forEach(k => S[k].sort((a, b) => a[0] < b[0] ? -1 : 1));
   return S;
 }
@@ -1194,6 +1180,7 @@ function pnImprime(){ const z = document.getElementById('panel-resumen'), ti = d
 function buildResumen(){
   const d = _DATOS; if (!d) return;
   const C = _pnCfg(), T = _pnEsp(), E = _pnEventos(d, T), S = _pnSeries(d);
+  _pnEvs = [];   /* se vuelve a pintar : la lista de los pasos empieza de nuevo */
   const fechas = E.map(x => x.ev.date).concat(Object.keys(S).map(k => S[k][S[k].length - 1][0])).filter(Boolean).sort();
   const pri = fechas[0] || '', ult = fechas[fechas.length - 1] || '';
   document.querySelectorAll('[data-pn]').forEach(e => { e.textContent = txr(e.getAttribute('data-pn')); });
@@ -1202,16 +1189,15 @@ function buildResumen(){
 
   /* la banda : el NOMBRE del paciente (P-H, 17/11/2026 : « [Nom du patient] dossier résumé 2014–2026… » ;
      antes : el sexo, « nunca el nombre »), edad, período, cuántos acontecimientos, el último dato, y el 🖨 */
-  const b = [], nac = parseInt(d.nacimiento || '', 10), sx = String(d.sexo || '').toLowerCase();
+  const nac = parseInt(d.nacimiento || '', 10), sx = String(d.sexo || '').toLowerCase();
   const sxk = /^(muj|fem|f$|wom|dona)/.test(sx) ? 'pn_mujer' : /^(hom|masc|m$|male|man|h$)/.test(sx) ? 'pn_hombre' : '';
-  let pac = ''; try { const pa = MF.paciente() || {}; pac = pa.etiqueta || pa.matricula || ''; } catch (e) {}
-  if (pac) b.push('<b>' + _pnEsc(pac) + '</b>'); else if (sxk) b.push('<b>' + _pnEsc(txr(sxk)) + '</b>');
-  if (nac > 1900) b.push('<b>' + _pnEsc(txr('pn_anos', { n: new Date().getFullYear() - nac })) + '</b>');
-  if (pri) b.push('<span>' + _pnEsc(txr('pn_periodo', { a: pri.slice(0, 4), b: ult.slice(0, 4) })) + '</span>');
-  b.push('<span>' + _pnEsc(txr('pn_eventos', { n: E.length })) + '</span>');
-  if (ult) b.push('<span>' + _pnEsc(txr('pn_ultimo', { f: _pnF(ult) })) + '</span>');
-  b.push('<button class="pn-ajuste pn-imp" onclick="pnImprime()" data-ptip="' + _pnEsc(txr('pn_imprimir')) + '">🖨</button>');
-  document.getElementById('pn-banda').innerHTML = b.join('');
+  SF_TITULO.pon(document.getElementById('pn-banda'), {   /* la línea de título común (P-H, 25/11/2026) : lo mismo que antes, hecho por comun/titulo.js */
+    paciente: SF_TITULO.paciente() || (sxk ? txr(sxk) : ''),
+    edad: nac > 1900 ? txr('pn_anos', { n: new Date().getFullYear() - nac }) : '',
+    datos: [ pri ? txr('pn_periodo', { a: pri.slice(0, 4), b: ult.slice(0, 4) }) : '', txr('pn_eventos', { n: E.length }), ult ? txr('pn_ultimo', { f: _pnF(ult) }) : '' ],
+    final: '<button class="pn-ajuste pn-imp" onclick="pnImprime()" data-ptip="' + _pnEsc(txr('pn_imprimir')) + '">🖨</button>'
+  });
+  pnLeerPinta();
   const nada = '<div class="pn-nada">' + _pnEsc(txr('pn_nada')) + '</div>';
 
   /* 1 · los últimos pasos : las líneas fijas (urgencias, ingresos) y luego la última de cada especialidad */
@@ -1221,8 +1207,9 @@ function buildResumen(){
   const ids = fijas.concat(orden.filter(id => fijas.indexOf(id) < 0)).slice(0, C.max_pasos || 8);
   document.getElementById('pn-pasos').innerHTML = ids.length ? ids.map(id => {
     const x = ultDe[id], pr = MF.procedencia ? MF.procedencia(x.ev) : '';
-    return '<div class="pn-fila"><span class="pn-f">' + _pnF(x.ev.date) + '</span><span class="pn-c"' + (pr ? ' data-ptip="' + _pnEsc(pr) + '"' : '') + '>'
-      + '<span class="pn-esp" style="background:' + _pnEsc(x.esp.color || 'var(--muted)') + '"></span><b>' + _pnEsc(_pnNomEsp(x.esp)) + '</b> · ' + _pnEsc(x.ev.title || x.ev.titre || '') + '</span></div>';
+    return '<div class="pn-fila pn-clic" onclick="pnTexto(' + _pnIdx(x.ev) + ')" data-ptip="' + _pnEsc(txr('pn_tip_fila') + (pr ? '\n' + pr : '')) + '"><span class="pn-f">' + _pnF(x.ev.date) + '</span><span class="pn-c">'
+      + '<span class="pn-esp" style="background:' + _pnEsc(x.esp.color || 'var(--muted)') + '"></span><b>' + _pnEsc(_pnNomEsp(x.esp)) + '</b> · ' + _pnEsc(x.ev.title || x.ev.titre || '') + '</span>'
+      + (x.ev.pdf_id ? '<button class="pn-doc" data-ptip="' + _pnEsc(_pnDocTip(x.ev.pdf_id)) + '" onclick="event.stopPropagation();pnDoc(' + _pnIdx(x.ev) + ')">📄</button>' : '') + '</div>';
   }).join('') : nada;
 
   /* 2 · la actividad por año : urgencias, ingresos, el resto */
@@ -1247,15 +1234,16 @@ function buildResumen(){
   /* 3 · los últimos valores : flecha frente al anterior, curvita de toda la historia */
   const filas = _pnLista(d, S).map(x => {
     const s = S[x.k], u = s[s.length - 1], p = s.length > 1 ? s[s.length - 2] : null, L = _pnEtiq(x.k);
-    let fl = '', cl = 'pn-igual', tip = '';
+    let fl = '', cl = 'pn-igual', tip = txr('pn_tip_curva');
     if (p) { const c = (u[1] - p[1]) / (Math.abs(p[1]) || 1); fl = c > C.umbral_flecha ? '↑' : c < -C.umbral_flecha ? '↓' : '→'; cl = fl === '↑' ? 'pn-sube' : fl === '↓' ? 'pn-baja' : 'pn-igual';
-             tip = txr('pn_tip_antes', { v: p[1], f: _pnF(p[0]) }); }
-    return '<div class="pn-v"><span class="pn-c">' + _pnEsc(L[0]) + (x.din != null ? ' <span class="pn-din" data-ptip="' + _pnEsc(txr('pn_tip_dinamico', { p: x.din })) + '">✦</span>' : '') + '</span>'
+             tip += '\n' + txr('pn_tip_antes', { v: p[1], f: _pnF(p[0]) }); }
+    return '<div class="pn-v pn-clic" onclick="pnCurva(\'' + _pnEsc(x.k) + '\')" data-ptip="' + _pnEsc(tip) + '"><span class="pn-c">' + _pnEsc(L[0]) + (x.din != null ? ' <span class="pn-din" data-ptip="' + _pnEsc(txr('pn_tip_dinamico', { p: x.din })) + '">✦</span>' : '') + '</span>'
       + '<span class="pn-num">' + _pnEsc(u[1]) + '<span class="pn-u">' + _pnEsc(L[1]) + '</span></span>'
-      + '<span class="pn-fl ' + cl + '"' + (tip ? ' data-ptip="' + _pnEsc(tip) + '"' : '') + '>' + fl + '</span>' + _pnCurvita(s)
+      + '<span class="pn-fl ' + cl + '">' + fl + '</span>' + _pnCurvita(s)
       + '<span class="pn-f pn-der">' + _pnF(u[0]) + '</span></div>';
   });
   document.getElementById('pn-valores').innerHTML = filas.length ? filas.join('') : nada;
+  _pnS = S;
 
   /* 4 · los tratamientos en curso, por categoría ; los crónicos caducados, en naranja */
   const tr = _pnEnCurso(d), cats = {};
@@ -1269,6 +1257,55 @@ function buildResumen(){
   });
   document.getElementById('pn-trat').innerHTML = h || nada;
   _pnAltura();
+}
+
+/* ── LAS LÍNEAS SE PULSAN, como en Neurología, Cardiología y Neumología (P-H, 25/11/2026) ──
+   « Info bulle au survol n'apporte rien sinon l'hôpital, conselleria — proposition : sélectionner PDF associé.
+     Inspire-toi de Neurologia, Cardiologia, Neumologia ; idem pour le cadre Últimos valores. »
+   Un paso : clic en la línea → su texto completo ; su 📄 → el documento, en el visor común.
+   Un valor : clic en la línea → su curva ; clic en un punto → el documento de ese valor, con el rotulador. */
+/* los acontecimientos se nombran por su sitio en una lista de la página (no se escribe nada en el dato) */
+let _pnEvs = [], _pnS = {}, _pnGraf = null;
+function _pnIdx(e){ let i = _pnEvs.indexOf(e); if (i < 0) { _pnEvs.push(e); i = _pnEvs.length - 1; } return i; }
+function _pnDocTip(id){
+  let nom = String(id || '');
+  try { if (MF.tituloPdf) nom = MF.tituloPdf(/\.pdf$/i.test(nom) ? nom : nom + '.pdf'); } catch (e) {}
+  return txr('pn_tip_doc') + '\n' + nom;
+}
+/* el texto completo de un paso */
+function pnTexto(i){
+  const e = _pnEvs[i]; if (!e) return;
+  const pr = MF.procedencia ? MF.procedencia(e) : '', txt = String(e.description || e.text || '').trim();
+  const h = (pr ? '<div class="pn-texto-pr">' + _pnEsc(pr) + '</div>' : '') + '<div class="pn-texto">' + _pnEsc(txt || txr('pn_sin_texto')) + '</div>'
+    + (e.pdf_id ? '<p><button class="pn-doc pn-doc-largo" onclick="pnDoc(' + i + ')">📄 ' + _pnEsc(txr('pn_tip_doc')) + '</button></p>' : '');
+  MF.ventana(_pnEsc(_pnF(e.date) + ' · ' + (e.title || e.titre || e.type || '')), h, { ancho: '640px' });
+}
+/* el documento de un paso : el visor común ; se intenta el rotulador sobre su título y su fecha */
+function pnDoc(i){
+  const e = _pnEvs[i]; if (!e || !e.pdf_id || !window.SF_VISOR) return;
+  const o = { pdf_id: e.pdf_id }, tit = String(e.title || e.titre || '').trim();
+  if (tit && /^\d{4}-\d{2}-\d{2}/.test(e.date || '')) { o.etiqueta = tit; o.valor = _pnF(e.date); }
+  SF_VISOR.abre(o);
+}
+/* la curva de un valor ; cada punto abre su documento, con el rotulador sobre el valor */
+function pnCurva(k){
+  const s = _pnS[k] || []; if (!s.length || typeof Chart === 'undefined') return;
+  const L = _pnEtiq(k), cs = getComputedStyle(document.documentElement), col = v => (cs.getPropertyValue(v) || '').trim();
+  MF.ventana(_pnEsc(L[0] + (L[1] ? ' (' + L[1] + ')' : '')) + ' <small class="pn-curva-nota">· 👆 ' + _pnEsc(txr('pn_tip_punto')) + '</small>',
+    '<div class="pn-curva"><canvas id="pn-graf"></canvas></div>', { ancho: '720px' });
+  if (_pnGraf) { try { _pnGraf.destroy(); } catch (e) {} }
+  _pnGraf = new Chart(document.getElementById('pn-graf'), { type: 'line',
+    data: { datasets: [{ data: s.map(x => ({ x: x[0], y: x[1] })), borderColor: col('--accent'), backgroundColor: col('--accent'), tension: .2, pointRadius: 3 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false },
+      tooltip: { callbacks: {
+        title: it => it.length && s[it[0].dataIndex] ? _pnF(s[it[0].dataIndex][0]) : '',
+        label: c => ' ' + c.formattedValue + ' ' + (L[1] || ''),
+        afterLabel: c => { const x = s[c.dataIndex] || []; return x[3] ? '🏥 ' + x[3] : ''; } } } },
+      onClick: (ev, el) => { const it = (el || [])[0]; if (!it || !window.SF_VISOR) return; const x = s[it.index]; if (!x || !x[2]) return;
+        SF_VISOR.abre({ pdf_id: x[2], clave: k, valor: x[1], fecha: x[0], etiqueta: L[0], unidad: L[1], color: col('--accent') }); },
+      onHover: (ev, el) => { const c = ev && ev.native && ev.native.target; if (c) c.style.cursor = (el || []).some(x => s[x.index] && s[x.index][2]) ? 'pointer' : 'default'; },
+      scales: { x: { type: 'category', labels: s.map(x => x[0]), ticks: { color: col('--muted'), callback: function(val){ return _pnF(this.getLabelForValue(val)); } }, grid: { color: col('--border') } },
+                y: { ticks: { color: col('--muted') }, grid: { color: col('--border') } } } } });
 }
 
 /* ── LOS COLORES DE LA ACTIVIDAD — como en Courbes : el usuario elige (P-H, 04/11/2026 : « c'est très subjectif, mieux vaut ne pas imposer »).
@@ -1296,6 +1333,27 @@ function _pnLeyenda(col, nom){
     + '<span class="pn-pave pn-pave-def" data-ptip="' + _pnEsc(txr('pn_color_defecto')) + '" onclick="_pnColorElige(event,\'' + g + '\',null)">↺</span></span></span>').join('');
 }
 document.addEventListener('click', function(){ document.querySelectorAll('.pn-paves.abierto').forEach(x => x.classList.remove('abierto')); });
+
+/* ── « CÓMO LEER » (P-H, 25/11/2026) : cerrado la primera vez, luego la página recuerda la elección ── */
+function _pnLeerClave(){ return 'sf_' + SF_CONFIG.id + '_leer'; }
+function _pnLeerAbierto(){ try { return localStorage.getItem(_pnLeerClave()) === '1'; } catch (e) { return false; } }
+function pnLeerPinta(){
+  const z = document.getElementById('pn-leer'); if (!z) return;
+  const ab = _pnLeerAbierto();
+  z.innerHTML = '<div class="pn-leer' + (ab ? '' : ' cerrado') + '"><div class="pn-leer-cab" onclick="pnLeerCambia(this)"><span class="flecha">' + (ab ? '▾' : '▸') + '</span>' + _pnEsc(txr('comoleer_tit')) + '</div>'
+    + '<div class="pn-leer-cuerpo"><p><b>' + _pnEsc(txr('comoleer_ve_tit')) + '</b> ' + _pnEsc(txr('comoleer_ve')) + '</p>'
+    + '<p><b>' + _pnEsc(txr('comoleer_hace_tit')) + '</b> ' + _pnEsc(txr('comoleer_hace')) + '</p></div></div>';
+  const cab = z.querySelector('.pn-leer-cab');
+  if (cab && window.MF && MF.plegableTip) MF.plegableTip(cab, ab);   /* « Clic para cerrar / abrir » */
+}
+function pnLeerCambia(cab){
+  const caja = cab.parentNode, cerrar = !caja.classList.contains('cerrado');
+  caja.classList.toggle('cerrado', cerrar);
+  cab.querySelector('.flecha').textContent = cerrar ? '▸' : '▾';
+  try { localStorage.setItem(_pnLeerClave(), cerrar ? '0' : '1'); } catch (e) {}
+  if (window.MF && MF.plegableTip) MF.plegableTip(cab, !cerrar);
+  _pnAltura();   /* el cuadro ha cambiado de altura : los cuatro cuadros se ajustan, la página sigue sin desplazarse */
+}
 
 /* ── LA ALTURA (P-H, 04/11/2026 : « un ascenseur pour ne pas avoir à faire défiler toute la page ») — en pantalla ancha,
       las tres columnas lado a lado, la página ya no se desplaza : cada carta lleva su propio ascensor, su título fijo arriba. ── */
@@ -1386,5 +1444,9 @@ MF.arranca({
   }
 });
 </script>
+<script src="../comun/pdfjs/pdf.min.js"></script>
+<!-- el visor de documentos, común : después de los scripts del módulo -->
+<script src="../comun/visor-pdf.idiomas.js"></script>
+<script src="../comun/visor-pdf.js"></script>
 </body>
 </html>

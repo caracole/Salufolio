@@ -1,7 +1,7 @@
 /* ADQUISICIÓN AUTOMÁTICA — su configuración */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "automatica",
-  "version": "2026.11.16-21:57:10",
+  "version": "2026.11.24-17:55:18",
   "programa": "automatica.html",
   "lanzador": "../../casa/casa.js",
   "icono": "⚙️",

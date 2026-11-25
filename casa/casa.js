@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_LANZADOR = {
   "id": "casa",
-  "version": "2026.11.17-17:47:37",
+  "version": "2026.11.24-16:18:47",
   "nombre": "Salufolio",
   "_arquitectura": "ARQUITECTURA V2 (dibujo de P-H, 04/09/2026):\n  · 1 lanzador, 1 configuracion — apunta hacia los programas por su ID\n  · N programas, N carpetas — V2/resumen/, V2/curvas/…\n  · cada programa tiene su <id>.js que declara SF_CONFIG\n  · lo comun esta en V2/comun/ (mf.js, salufolio.css, las tablas)\nSIN JSON (P-H, 05/09): un navegador no puede leer un fichero local con fetch, pero si cargar un script. Asi todo funciona sin servidor.",
   "idioma_defecto": "es",
@@ -902,7 +902,7 @@ var SF_LANZADOR = {
   },
   "_suprimir": "SUPRIMIR O VACIAR (P-H, 12/11/2026 : « clic ⇒ supprimer ? effacer les données ou supprimer définitivement ? ») : para los pacientes de « banco » (banco de pruebas), el 🗑 propone primero VACIAR los datos — el paciente y sus PDF se quedan, el expediente, el diario y las extracciones se copian antes en historial/<vaciar_carpeta><fecha>/. A los demás pacientes no se les propone : solo suprimir. « vaciar_conservar » : las claves del .sf que no se tocan (lo demás : las listas se vacían).",
   "suprimir": {
-    "banco": ["APA0000"],
+    "banco": [],
     "vaciar_conservar": ["paciente", "historial"],
     "vaciar_carpeta": "vaciado_",
     "diario": "diario.js",

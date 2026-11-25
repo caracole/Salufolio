@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   Versión 2026.11.16-21:57:10
+   Versión 2026.11.24-17:55:18
    LOS TEXTOS de la adquisición automática
 
    Nada en duro: cada texto lleva su clave. P-H la llama « la tabla de
@@ -84,7 +84,9 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "det_reemplazada": "sustituida el",
    "det_volver_leer_sust": "Volver a leer (sustituye la lectura del {cuando})",
    "det_volver_leer": "Volver a leer",
-   "det_volver_elegir": "Elija el fichero {fichero} para volver a leerlo."
+   "det_volver_elegir": "Elija el fichero {fichero} para volver a leerlo.",
+   "sac_antecedentes": "{n} antecedentes",
+   "sac_antecedentes_1": "{n} antecedente"
   },
   "fr": {
       "leer_sin_permiso": "Pour garder ce que l'IA va lire, il faut la permission d'écrire dans le dossier du patient. Cliquez sur 💾 dans la casa pour la donner, puis redéposez le PDF. Rien n'a été lu : rien n'a été payé.",
@@ -161,7 +163,9 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "det_reemplazada": "remplacée le",
    "det_volver_leer_sust": "Relire (remplace la lecture du {cuando})",
    "det_volver_leer": "Relire",
-   "det_volver_elegir": "Choisissez le fichier {fichero} pour le relire."
+   "det_volver_elegir": "Choisissez le fichier {fichero} pour le relire.",
+   "sac_antecedentes": "{n} antécédents",
+   "sac_antecedentes_1": "{n} antécédent"
   },
   "ca": {
       "leer_sin_permiso": "Per a guardar el que llija la IA cal el permís d'escriure a la carpeta del pacient. Premeu 💾 a la casa per a donar-lo i torneu a deixar el PDF. No s'ha llegit res: no ha costat res.",
@@ -238,7 +242,9 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "det_reemplazada": "substituïda el",
    "det_volver_leer_sust": "Tornar a llegir (substitueix la lectura del {cuando})",
    "det_volver_leer": "Tornar a llegir",
-   "det_volver_elegir": "Trie el fitxer {fichero} per a tornar a llegir-lo."
+   "det_volver_elegir": "Trie el fitxer {fichero} per a tornar a llegir-lo.",
+   "sac_antecedentes": "{n} antecedents",
+   "sac_antecedentes_1": "{n} antecedent"
   },
   "en": {
       "leer_sin_permiso": "To keep what the AI reads, permission to write in the patient's folder is needed. Click 💾 in the casa to grant it, then drop the PDF again. Nothing was read: nothing was charged.",
@@ -315,7 +321,9 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "det_reemplazada": "replaced on",
    "det_volver_leer_sust": "Read again (replaces the reading of {cuando})",
    "det_volver_leer": "Read again",
-   "det_volver_elegir": "Pick the file {fichero} to read it again."
+   "det_volver_elegir": "Pick the file {fichero} to read it again.",
+   "sac_antecedentes": "{n} history items",
+   "sac_antecedentes_1": "{n} history item"
   }
  }
 };

@@ -1,7 +1,7 @@
 /* ANTECEDENTES — su configuración */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "antecedentes",
-  "version": "2026.11.17-16:21:23",
+  "version": "2026.11.25-10:02:55",
   "programa": "antecedentes.html",
   "lanzador": "../casa/casa.js",
   "icono": "📜",
@@ -27,6 +27,8 @@ var SF_CONFIG = window.SF_CONFIG = {
   "ayuda": "antecedentes.help.html",
   "escribe": false,
   "glosario": "../glosario/glosario.html",
+  "ejemplo_matricula": "DSF2026",
+  "_ejemplo_matricula": "El expediente de demostración, para el ejemplo que se enseña cuando falta la matrícula.",
   "_origen": "Extraido de la V1: core-antecedentes-js.js + core-panels-html.html (147-155).",
   "detalle": {
     "es": "Lo que el paciente arrastra de antes: operaciones, alergias, enfermedades de siempre. Con la fecha que se sepa — el año solo vale.",

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Versión 2026.11.17-16:21:23
+   Versión 2026.11.24-12:30:45
    (12/11/2026 : OBSOLETO — un medicamento marcado « obsoleto » no lo ve ningún módulo de solo lectura ; MF.esObsoleto.)
    (10/11/2026 : MF.procedenciaMedida — de dónde viene un valor, en una línea corta : servicio — centro.)
    (05/11/2026 : MF.esCronico y MF.medNuevo, por fin en mf.js — la instalación « Crónica » no los había puesto.)
@@ -59,7 +59,7 @@ var MF = (function(){
     var p={}, q=location.search.substring(1);
     if(!q) return p;
     q.split('&').forEach(function(t){
-      var i=t.indexOf('='); 
+      var i=t.indexOf('=');
       if(i<0) p[decodeURIComponent(t)]=true;
       else p[decodeURIComponent(t.substring(0,i))]=decodeURIComponent(t.substring(i+1));
     });
@@ -1587,7 +1587,7 @@ async function _archivaViejas(hist){
       var t = d && d.idiomas || {};
       var lg = (typeof LANG_SF!=='undefined')? LANG_SF : 'es';
       var v = (t[lg]&&t[lg][clave]) || (t.es&&t.es[clave]) || clave;
-      if(alListo) alListo(v); 
+      if(alListo) alListo(v);
       return v;
     });
   }
@@ -2717,12 +2717,24 @@ async function _archivaViejas(hist){
          n'entendait donc jamais le lanceur : ni la palette, ni la barre.
          On l'écoute toujours. */
       escuchaAlLanzador(opciones, p);
+
+      /*
+      modif Pierre Giraud 23/11/2026 12:27
+      --------------------------------------
       if(p.mf){
         return carga(p.mf, p.carpeta||'')
           .then(function(d){ if(opciones&&opciones.alCargar) opciones.alCargar(d, p); return d; })
           .catch(function(){ return null; });
       }
       return Promise.resolve(null);
+      /*------------------------------------*/
+      // En mode Casa (enMarco), on n’essaie plus de fetch le .sf.
+      // Le lanceur envoie les données par postMessage.
+      if(p.mf){
+        matricula = matriculaDe(p.mf);
+      }
+      return Promise.resolve(null);
+      //--------------------------------
     }
     return arrancaSuelto(opciones, p);
   }

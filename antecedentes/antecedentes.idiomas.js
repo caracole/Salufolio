@@ -1,5 +1,5 @@
 /* Los textos de antecedentes
-   Versión 2026.11.17-16:21:23 */
+   Versión 2026.11.25-10:02:55 */
 var SF_TEXTOS = window.SF_TEXTOS = {
   "_doctrina": "Los textos de este programa, en su propia carpeta.",
   "textos": {
@@ -15,7 +15,26 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "inactivo": "Inactivo",
       "vacio": "Sin antecedentes — los datos vendrán del expediente .sf",
       "cuenta": "{n} antecedentes",
-      "cuenta_1": "{n} antecedente"
+      "cuenta_1": "{n} antecedente",
+      "tropiezo": "El programa ha tropezado:",
+      "llamar": "Llame al programa con la matrícula:",
+      "anos": "{n} años",
+      "anos_1": "{n} año",
+      "ultimo": "último {f}",
+      "ver_doc": "Abrir el documento de origen, con el rotulador en esta línea",
+      "sel_todas": "Elegir todas las líneas, o soltarlas todas",
+      "sel_linea": "Elegir esta línea",
+      "sel_cuenta": "{n} seleccionados",
+      "sel_cuenta_1": "{n} seleccionado",
+      "sel_de": "{n} de {t} antecedentes",
+      "imp_todo": "Imprimir todos los antecedentes",
+      "imp_sel": "Imprimir los {n} seleccionados",
+      "imp_sel_1": "Imprimir el seleccionado",
+      "comoleer_tit": "CÓMO LEER",
+      "comoleer_ve_tit": "Lo que se ve:",
+      "comoleer_ve": "Cada línea es un problema de salud anotado en un documento del expediente. « Activo » quiere decir que sigue vigente; « Inactivo », que se dio por cerrado: la segunda fecha, tras la flecha, dice cuándo. El código y su codificación son los del documento de origen. Un mismo problema puede aparecer varias veces si se anotó en fechas distintas.",
+      "comoleer_hace_tit": "Lo que se puede hacer:",
+      "comoleer_hace": "Un clic en el título de una columna ordena la tabla; otro clic invierte el orden. El 📄 del final de una línea abre el documento de origen, con el rotulador sobre esa línea. Un clic en una línea la selecciona; otro clic la suelta. El 🖨 imprime las líneas seleccionadas, o todas si no hay ninguna, en el orden de la pantalla."
     },
     "fr": {
       "ant_title": "Antécédents médicaux",
@@ -29,7 +48,26 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "inactivo": "Inactif",
       "vacio": "Aucun antécédent — les données viendront du dossier .sf",
       "cuenta": "{n} antécédents",
-      "cuenta_1": "{n} antécédent"
+      "cuenta_1": "{n} antécédent",
+      "tropiezo": "Le programme a trébuché :",
+      "llamar": "Appelez le programme avec le matricule :",
+      "anos": "{n} ans",
+      "anos_1": "{n} an",
+      "ultimo": "dernier {f}",
+      "ver_doc": "Ouvrir le document d'origine, avec le feutre sur cette ligne",
+      "sel_todas": "Choisir toutes les lignes, ou les lâcher toutes",
+      "sel_linea": "Choisir cette ligne",
+      "sel_cuenta": "{n} sélectionnés",
+      "sel_cuenta_1": "{n} sélectionné",
+      "sel_de": "{n} sur {t} antécédents",
+      "imp_todo": "Imprimer tous les antécédents",
+      "imp_sel": "Imprimer les {n} sélectionnés",
+      "imp_sel_1": "Imprimer celui qui est sélectionné",
+      "comoleer_tit": "COMMENT LIRE",
+      "comoleer_ve_tit": "Ce qu'on voit :",
+      "comoleer_ve": "Chaque ligne est un problème de santé noté dans un document du dossier. « Actif » veut dire qu'il est toujours en cours ; « Inactif », qu'il a été clos : la seconde date, après la flèche, dit quand. Le code et sa codification sont ceux du document d'origine. Un même problème peut apparaître plusieurs fois s'il a été noté à des dates différentes.",
+      "comoleer_hace_tit": "Ce qu'on peut faire :",
+      "comoleer_hace": "Un clic sur le titre d'une colonne trie le tableau ; un autre clic inverse l'ordre. Le 📄 au bout d'une ligne ouvre le document d'origine, avec le feutre sur cette ligne. Un clic sur une ligne la sélectionne ; un autre clic la lâche. Le 🖨 imprime les lignes sélectionnées, ou toutes s'il n'y en a aucune, dans l'ordre de l'écran."
     },
     "ca": {
       "ant_title": "Antecedents mèdics",
@@ -43,7 +81,26 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "inactivo": "Inactiu",
       "vacio": "Sense antecedents — les dades vindran de l'expedient .sf",
       "cuenta": "{n} antecedents",
-      "cuenta_1": "{n} antecedent"
+      "cuenta_1": "{n} antecedent",
+      "tropiezo": "El programa ha ensopegat:",
+      "llamar": "Crideu el programa amb la matrícula:",
+      "anos": "{n} anys",
+      "anos_1": "{n} any",
+      "ultimo": "últim {f}",
+      "ver_doc": "Obrir el document d'origen, amb el retolador en aquesta línia",
+      "sel_todas": "Triar totes les línies, o soltar-les totes",
+      "sel_linea": "Triar aquesta línia",
+      "sel_cuenta": "{n} seleccionats",
+      "sel_cuenta_1": "{n} seleccionat",
+      "sel_de": "{n} de {t} antecedents",
+      "imp_todo": "Imprimir tots els antecedents",
+      "imp_sel": "Imprimir els {n} seleccionats",
+      "imp_sel_1": "Imprimir el seleccionat",
+      "comoleer_tit": "COM LLEGIR",
+      "comoleer_ve_tit": "El que es veu:",
+      "comoleer_ve": "Cada línia és un problema de salut anotat en un document de l'expedient. « Actiu » vol dir que continua vigent; « Inactiu », que es va donar per tancat: la segona data, després de la fletxa, diu quan. El codi i la seua codificació són els del document d'origen. Un mateix problema pot aparéixer diverses vegades si es va anotar en dates diferents.",
+      "comoleer_hace_tit": "El que es pot fer:",
+      "comoleer_hace": "Un clic en el títol d'una columna ordena la taula; un altre clic inverteix l'ordre. El 📄 del final d'una línia obri el document d'origen, amb el retolador sobre aquesta línia. Un clic en una línia la selecciona; un altre clic la solta. El 🖨 imprimeix les línies seleccionades, o totes si no n'hi ha cap, en l'ordre de la pantalla."
     },
     "en": {
       "ant_title": "Medical history",
@@ -57,7 +114,26 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "inactivo": "Inactive",
       "vacio": "No history yet — the data will come from the .sf record",
       "cuenta": "{n} history items",
-      "cuenta_1": "{n} history item"
+      "cuenta_1": "{n} history item",
+      "tropiezo": "The program has stumbled:",
+      "llamar": "Call the program with the record code:",
+      "anos": "{n} years",
+      "anos_1": "{n} year",
+      "ultimo": "latest {f}",
+      "ver_doc": "Open the source document, with the highlighter on this line",
+      "sel_todas": "Select all lines, or clear them all",
+      "sel_linea": "Select this line",
+      "sel_cuenta": "{n} selected",
+      "sel_cuenta_1": "{n} selected",
+      "sel_de": "{n} of {t} history items",
+      "imp_todo": "Print all history items",
+      "imp_sel": "Print the {n} selected",
+      "imp_sel_1": "Print the selected one",
+      "comoleer_tit": "HOW TO READ",
+      "comoleer_ve_tit": "What you see:",
+      "comoleer_ve": "Each line is a health problem recorded in a document of the record. “Active” means it is still current; “Inactive”, that it was closed: the second date, after the arrow, says when. The code and its coding are those of the source document. The same problem may appear several times if it was recorded on different dates.",
+      "comoleer_hace_tit": "What you can do:",
+      "comoleer_hace": "A click on a column title sorts the table; another click reverses the order. The 📄 at the end of a line opens the source document, with the highlighter on that line. A click on a line selects it; another click clears it. The 🖨 prints the selected lines, or all of them if none is selected, in the order shown on screen."
     }
   }
 };

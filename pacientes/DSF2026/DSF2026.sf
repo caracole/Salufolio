@@ -17,7 +17,7 @@
  "data_type": "demo",
  "original_data_type": null,
  "date_anonymized": null,
- "exported": "2026-11-13T15:11:30.340Z",
+ "exported": "2026-11-24T16:59:49.653Z",
  "paciente": {
   "nombre": "DEMO",
   "apellidos": "SALU FOLIO",
@@ -105,6 +105,21 @@
    {
     "src": "S",
     "fecha": "2026-11-13-16:11:30"
+   },
+   {
+    "src": "A",
+    "fecha": "2026-11-24-17:34:27",
+    "razon": "nueva versión de HCR_17072026065532.pdf (PDF001) — 101 entradas sustituidas"
+   },
+   {
+    "src": "A",
+    "fecha": "2026-11-24-17:39:59",
+    "razon": "nueva versión de HCR_17072026065532.pdf (PDF001) — 90 entradas sustituidas"
+   },
+   {
+    "src": "A",
+    "fecha": "2026-11-24-17:59:48",
+    "razon": "nueva versión de HCR_17072026065532.pdf (PDF001) — 90 entradas sustituidas"
    }
   ],
   "actualizacion": [
@@ -303,6 +318,18 @@
    {
     "src": "A",
     "fecha": "2026-11-04-11:00:51"
+   },
+   {
+    "src": "A",
+    "fecha": "2026-11-24-17:34:27"
+   },
+   {
+    "src": "A",
+    "fecha": "2026-11-24-17:39:59"
+   },
+   {
+    "src": "A",
+    "fecha": "2026-11-24-17:59:48"
    }
   ]
  },
@@ -2802,14 +2829,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2014-10-30",
-   "type": "consulta",
-   "title": "Vacuna contra la gripe",
-   "text": "Código SNOMED 46233009",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2016",
    "type": "urgencias",
    "title": "TVP + TEP bilateral",
@@ -2881,14 +2900,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2016-02-24",
-   "type": "consulta",
-   "title": "BRONQUITIS — INACTIVADO",
-   "text": "490 CIE-9-ES — Problema inactivo. Fecha inicio: 2016-02-24, fecha inactivación: 2018-11-23",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2016-04-06",
    "type": "consulta",
    "title": "Problema activo: Trastorno de ansiedad, no especificado",
@@ -2937,30 +2948,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2016-04-06",
-   "type": "consulta",
-   "title": "TRASTORNO DE ANSIEDAD, NO ESPECIFICADO",
-   "text": "F41.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2016-04-06",
-   "type": "consulta",
-   "title": "TRASTORNOS DEL DIAFRAGMA",
-   "text": "J98.6 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2016-04-06",
-   "type": "consulta",
-   "title": "VERTIGO — INACTIVADO",
-   "text": "780.4 CIE-9-ES — Problema inactivo. Fecha inicio: 2016-04-06, fecha inactivación: 2018-11-23",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2016-07-03",
    "type": "consulta",
    "title": "Problema activo: Medida de presión arterial elevada, sin diagnóstico de hipertensión",
@@ -2991,22 +2978,6 @@
    "text": "CIE-9-ES 787.2 - Dysphagia. Fecha cierre: 2018-11-23.",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2016-07-03",
-   "type": "consulta",
-   "title": "MEDIDA DE PRESIÓN ARTERIAL ELEVADA, SIN DIAGNÓSTICO DE HIPERTENSIÓN",
-   "text": "R03.0 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2016-07-03",
-   "type": "consulta",
-   "title": "ODINOFAGIA — INACTIVADO",
-   "text": "787.2 CIE-9-ES — Problema inactivo. Fecha inicio: 2016-07-03, fecha inactivación: 2018-11-23",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2016-07-05",
@@ -3085,30 +3056,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2016-11-17",
-   "type": "consulta",
-   "title": "EMBOLIA Y TROMBOSIS AGUDAS DE VENAS PROFUNDAS NO ESPECIFICADAS DE EXTREMIDAD INFERIOR NO ESPECIFICADA",
-   "text": "I82.409 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2016-11-17",
-   "type": "consulta",
-   "title": "ENFERMEDAD PULMONAR OBSTRUCTIVA CRÓNICA, NO ESPECIFICADA",
-   "text": "J44.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2016-11-17",
-   "type": "consulta",
-   "title": "ANTICOAGULACION ORAL — INACTIVADO",
-   "text": "V58.61 CIE-9-ES — Problema inactivo. Fecha inicio: 2016-11-17, fecha inactivación: 2018-11-23",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2016-11-18",
    "type": "consulta",
    "title": "Problema cerrado: Diarrea",
@@ -3125,14 +3072,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2016-11-18",
-   "type": "consulta",
-   "title": "DIARREA — INACTIVADO",
-   "text": "787.91 CIE-9-ES — Problema inactivo. Fecha inicio: 2016-11-18, fecha inactivación: 2018-11-23",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2016-12-02",
    "type": "consulta",
    "title": "Vacunación gripe",
@@ -3147,14 +3086,6 @@
    "text": "Vacuna contra la gripe (Influenza virus vaccine, SNOMED CT 46233009). Dosis 1. Lote no disponible.",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2016-12-02",
-   "type": "consulta",
-   "title": "Vacuna contra la gripe",
-   "text": "Código SNOMED 46233009",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2017",
@@ -3217,14 +3148,6 @@
    "text": "CIE-10-ES I26.99 - Other pulmonary embolism without acute cor pulmonale. Fecha cierre: 2022-01-07.",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2017-02-14",
-   "type": "consulta",
-   "title": "OTRA EMBOLIA PULMONAR SIN COR PULMONALE AGUDO — INACTIVADO",
-   "text": "I26.99 CIE-10-ES — Problema inactivo. Fecha inicio: 2017-02-14, fecha inactivación: 2022-01-07",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2017-05-01",
@@ -3324,22 +3247,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2017-11-13",
-   "type": "consulta",
-   "title": "HIPERCOLESTEROLEMIA PURA, NO ESPECIFICADA",
-   "text": "E78.00 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2017-11-13",
-   "type": "consulta",
-   "title": "Vacuna contra la gripe",
-   "text": "Código SNOMED 46233009",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2017-12-01",
    "type": "ingreso",
    "title": "Ecodoppler venoso diciembre 2017",
@@ -3383,14 +3290,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2018-09-21",
-   "type": "consulta",
-   "title": "ALUCINACIONES, NO ESPECIFICADAS",
-   "text": "R44.3 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2018-11-19",
    "type": "radiologia general",
    "title": "TC CEREBRO sin contraste intravenoso",
@@ -3417,14 +3316,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2018-12-03",
-   "type": "consulta",
-   "title": "Vacuna contra la gripe",
-   "text": "Código SNOMED 46233009",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2019-04-15",
    "type": "consulta",
    "title": "Problema activo: Dolor en hombro no especificado",
@@ -3439,14 +3330,6 @@
    "text": "CIE-10-ES M25.519 - Pain in unspecified shoulder",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2019-04-15",
-   "type": "consulta",
-   "title": "DOLOR EN HOMBRO NO ESPECIFICADO",
-   "text": "M25.519 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2019-11-05",
@@ -3465,14 +3348,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2019-11-05",
-   "type": "consulta",
-   "title": "QUEMADURA DE GRADO NO ESPECIFICADO DE MUÑECA NO ESPECIFICADA, SECUELA",
-   "text": "T23.079S CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2019-12-09",
    "type": "consulta",
    "title": "Problema activo: Procedimiento y tratamiento no realizados debido a decisión del paciente por otras razones",
@@ -3487,14 +3362,6 @@
    "text": "CIE-10-ES Z53.29 - Procedure and treatment not carried out because of patient's decision for other reasons",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2019-12-09",
-   "type": "consulta",
-   "title": "PROCEDIMIENTO Y TRATAMIENTO NO REALIZADOS DEBIDO A DECISIÓN DEL PACIENTE POR OTRAS RAZONES",
-   "text": "Z53.29 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2019-12-10",
@@ -3513,14 +3380,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2019-12-10",
-   "type": "consulta",
-   "title": "Vacuna contra la gripe",
-   "text": "Código SNOMED 46233009",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2020-04-08",
    "type": "consulta",
    "title": "Problema activo: Dolor dental y periodontal",
@@ -3537,14 +3396,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2020-04-08",
-   "type": "consulta",
-   "title": "DOLOR DENTAL Y PERIODONTAL",
-   "text": "K08.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2020-09-20",
    "type": "consulta",
    "title": "Problema activo: Bronquitis aguda o subaguda",
@@ -3559,14 +3410,6 @@
    "text": "CIE-10-ES J20.9 - Acute bronchitis, unspecified",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2020-09-20",
-   "type": "consulta",
-   "title": "BRONQUITIS AGUDA O SUBAGUDA",
-   "text": "J20.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2021-06-18",
@@ -3601,22 +3444,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2021-06-18",
-   "type": "consulta",
-   "title": "DOLOR OCULAR, OJO IZQUIERDO",
-   "text": "H57.12 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2021-06-18",
-   "type": "consulta",
-   "title": "DISNEA — INACTIVADO (segundo episodio)",
-   "text": "R06.00 CIE-10-ES — Problema inactivo. Fecha inicio: 2021-06-18, fecha inactivación: 2022-01-03",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2021-07-14",
    "type": "consulta",
    "title": "Problema activo: Dermatosis",
@@ -3631,14 +3458,6 @@
    "text": "CIE-10-ES L98.9 - Disorder of the skin and subcutaneous tissue, unspecified",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2021-07-14",
-   "type": "consulta",
-   "title": "DERMATOSIS",
-   "text": "L98.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2021-07-18",
@@ -3682,14 +3501,6 @@
    "text": "CIE-10-ES J44.1 - Chronic obstructive pulmonary disease with (acute) exacerbation. Fecha cierre: 2026-03-07.",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2021-07-18",
-   "type": "consulta",
-   "title": "EPOC AGUDIZADO — INACTIVADO",
-   "text": "J44.1 CIE-10-ES — Problema inactivo. Fecha inicio: 2021-07-18, fecha inactivación: 2026-03-07",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2021-07-19",
@@ -3985,30 +3796,6 @@
    "n_episodio": "5569739"
   },
   {
-   "date": "2021-09-01",
-   "type": "consulta",
-   "title": "ENOLISMO",
-   "text": "F10.20 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2021-09-01",
-   "type": "consulta",
-   "title": "DOLOR MANO",
-   "text": "M79.643 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2021-09-01",
-   "type": "consulta",
-   "title": "TRASTORNO NEUROLOGICO DEGLUCION",
-   "text": "R29.818 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2021-09-02",
    "type": "ingreso",
    "title": "Interconsulta Neumología",
@@ -4123,22 +3910,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2021-09-29",
-   "type": "consulta",
-   "title": "INFARTO VERTEBROBASILAR",
-   "text": "I63.219 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2021-09-29",
-   "type": "consulta",
-   "title": "ICTUS",
-   "text": "I63.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2021-10-18",
    "type": "laboratorio",
    "title": "Frotis sanguíneo",
@@ -4178,22 +3949,6 @@
    "text": "CIE-10-ES K30 - Functional dyspepsia",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2021-10-27",
-   "type": "consulta",
-   "title": "BOCIO ENDOTORACICO",
-   "text": "E04.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2021-10-27",
-   "type": "consulta",
-   "title": "DISPEPSIA FUNCIONAL",
-   "text": "K30 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022",
@@ -4263,14 +4018,6 @@
    "text": "CIE-10-ES G31.84 - Mild cognitive impairment, so stated",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-01-05",
-   "type": "consulta",
-   "title": "DETERIORO COGNITIVO MODERADO",
-   "text": "G31.84 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-01-06",
@@ -4397,14 +4144,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-01-06",
-   "type": "consulta",
-   "title": "DISNEA",
-   "text": "R06.00 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-01-07",
    "type": "consulta",
    "title": "Problema activo: TEP / Tromboembolismo pulmonar",
@@ -4419,14 +4158,6 @@
    "text": "CIE-10-ES I26.99 - Other pulmonary embolism without acute cor pulmonale",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-01-07",
-   "type": "consulta",
-   "title": "TEP / TROMBOEMBOLISMO PULMONAR",
-   "text": "I26.99 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-01-14",
@@ -4452,22 +4183,6 @@
    "text": "CIE-10-ES Z79.01 - Long term (current) use of anticoagulants",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-01-16",
-   "type": "consulta",
-   "title": "ANTICOAGULACION",
-   "text": "Z79.01 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-02-02",
-   "type": "consulta",
-   "title": "DISNEA — INACTIVADO",
-   "text": "R06.00 CIE-10-ES — Problema inactivo. Fecha inicio: 2022-02-02, fecha inactivación: 2022-01-06",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-03-10",
@@ -4502,22 +4217,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-03-10",
-   "type": "consulta",
-   "title": "HERIDA CUERO CABELLUDO",
-   "text": "S01.00XD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-03-10",
-   "type": "consulta",
-   "title": "TCE",
-   "text": "S06.9X0D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-04-10",
    "type": "consulta",
    "title": "Problema activo: Herida abierta no especificada de dedo de mano no especificado, sin daños en la uña, contacto sucesivo",
@@ -4532,14 +4231,6 @@
    "text": "CIE-10-ES S61.209D - Unspecified open wound of unspecified finger without damage to nail, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-04-10",
-   "type": "consulta",
-   "title": "HERIDA ABIERTA NO ESPECIFICADA DE DEDO DE MANO NO ESPECIFICADO, SIN DAÑOS EN LA UÑA, CONTACTO SUCESIVO",
-   "text": "S61.209D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-05-17",
@@ -4558,14 +4249,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-05-17",
-   "type": "consulta",
-   "title": "CONTUSIÓN DE PARTE INFERIOR DE ESPALDA Y PELVIS, CONTACTO SUCESIVO",
-   "text": "S30.0XXD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-05-19",
    "type": "consulta",
    "title": "Problema activo: Herida abierta no especificada de pierna izquierda, contacto sucesivo",
@@ -4580,14 +4263,6 @@
    "text": "CIE-10-ES S81.802D - Unspecified open wound, left lower leg, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-05-19",
-   "type": "consulta",
-   "title": "HERIDA ABIERTA NO ESPECIFICADA DE PIERNA IZQUIERDA, CONTACTO SUCESIVO",
-   "text": "S81.802D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-05-31",
@@ -4606,14 +4281,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-05-31",
-   "type": "consulta",
-   "title": "CONTUSIÓN DE CADERA NO ESPECIFICADA, CONTACTO SUCESIVO",
-   "text": "S70.00XD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-06-09",
    "type": "consulta",
    "title": "Problema activo: Traumatismo superficial no especificado de cuero cabelludo, contacto sucesivo",
@@ -4628,14 +4295,6 @@
    "text": "CIE-10-ES S00.00XD - Unspecified superficial injury of scalp, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-06-09",
-   "type": "consulta",
-   "title": "TRAUMATISMO SUPERFICIAL NO ESPECIFICADO DE CUERO CABELLUDO, CONTACTO SUCESIVO",
-   "text": "S00.00XD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-07-12",
@@ -4686,30 +4345,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-07-12",
-   "type": "consulta",
-   "title": "CARENCIA DE VITAMINA, NO ESPECIFICADA",
-   "text": "E56.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-07-12",
-   "type": "consulta",
-   "title": "INCONTINENCIA URINARIA NO ESPECIFICADA",
-   "text": "R32 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-07-12",
-   "type": "consulta",
-   "title": "BACTERIURIA",
-   "text": "R82.71 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-07-23",
    "type": "consulta",
    "title": "Problema activo: Dolor en rodilla no especificada",
@@ -4724,14 +4359,6 @@
    "text": "CIE-10-ES M25.569 - Pain in unspecified knee",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-07-23",
-   "type": "consulta",
-   "title": "DOLOR EN RODILLA NO ESPECIFICADA",
-   "text": "M25.569 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-07-26",
@@ -4782,30 +4409,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-07-26",
-   "type": "consulta",
-   "title": "TRASTORNO DEPRESIVO MAYOR, EPISODIO ÚNICO, NO ESPECIFICADO",
-   "text": "F32.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-07-26",
-   "type": "consulta",
-   "title": "ENFERMEDAD ALZHEIMER",
-   "text": "G30.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-07-26",
-   "type": "consulta",
-   "title": "CISTITIS, NO ESPECIFICADA, SIN HEMATURIA",
-   "text": "N30.90 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-09-13",
    "type": "radiologia",
    "title": "ECOGRAFÍA MUSCULAR TENDINOSA",
@@ -4831,14 +4434,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-10-21",
-   "type": "consulta",
-   "title": "BRADICARDIA, NO ESPECIFICADA",
-   "text": "R00.1 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-10-27",
    "type": "consulta",
    "title": "Problema activo: Bronquitis, no especificada como aguda o crónica",
@@ -4853,14 +4448,6 @@
    "text": "CIE-10-ES J40 - Bronchitis, not specified as acute or chronic",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-10-27",
-   "type": "consulta",
-   "title": "BRONQUITIS, NO ESPECIFICADA COMO AGUDA O CRONICA",
-   "text": "J40 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-10-28",
@@ -4888,14 +4475,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2022-12-04",
-   "type": "consulta",
-   "title": "TRAUMATISMO SUPERFICIAL NO ESPECIFICADO DE PIERNA IZQUIERDA, CONTACTO SUCESIVO",
-   "text": "S80.922D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2022-12-18",
    "type": "consulta",
    "title": "Problema activo: Contusión de pierna izquierda, contacto sucesivo",
@@ -4910,14 +4489,6 @@
    "text": "CIE-10-ES S80.12XD - Contusion of left lower leg, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-12-18",
-   "type": "consulta",
-   "title": "CONTUSION DE PIERNA IZQUIERDA, CONTACTO SUCESIVO",
-   "text": "S80.12XD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2022-12-22",
@@ -4950,22 +4521,6 @@
    "text": "CIE-10-ES I83.229 - Varicose veins of left lower extremity with both ulcer of unspecified site and inflammation",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2022-12-22",
-   "type": "consulta",
-   "title": "DEMENCIA NO ESPECIFICADA SIN ALTERACION DE LA CONDUCTA",
-   "text": "F03.90 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2022-12-22",
-   "type": "consulta",
-   "title": "VENAS VARICOSAS DE EXTREMIDAD INFERIOR IZQUIERDA CON ULCERA E INFLAMACION DE LOCALIZACION NO ESPECIFICADA",
-   "text": "I83.229 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2023",
@@ -5040,14 +4595,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2023-02-28",
-   "type": "consulta",
-   "title": "NODULO TIROIDEO UNICO NO TOXICO",
-   "text": "E04.1 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2023-03-15",
    "type": "consulta",
    "title": "Problema activo: Carencia de vitamina D, no especificada",
@@ -5078,22 +4625,6 @@
    "text": "CIE-10-ES R42 - Dizziness and giddiness",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2023-03-15",
-   "type": "consulta",
-   "title": "CARENCIA DE VITAMINA D, NO ESPECIFICADA",
-   "text": "E55.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2023-03-15",
-   "type": "consulta",
-   "title": "MAREO Y DESVANECIMIENTO",
-   "text": "R42 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2023-03-31",
@@ -5146,22 +4677,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2023-06-05",
-   "type": "consulta",
-   "title": "BLOQUEO DE RAMA DERECHA NO ESPECIFICADO",
-   "text": "I45.10 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2023-06-05",
-   "type": "consulta",
-   "title": "ENFERMEDAD HEPATICA, NO ESPECIFICADA",
-   "text": "K76.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2023-06-28",
    "type": "consulta",
    "title": "Problema activo: Demencia no especificada con alteración de la conducta",
@@ -5178,14 +4693,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2023-06-28",
-   "type": "consulta",
-   "title": "DEMENCIA NO ESPECIFICADA CON ALTERACION DE LA CONDUCTA",
-   "text": "F03.91 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2023-11-06",
    "type": "consulta",
    "title": "Problema activo: Contusión de dedo anular izquierdo, sin daños en la uña, contacto sucesivo",
@@ -5200,22 +4707,6 @@
    "text": "CIE-10-ES S60.042D - Contusion of left ring finger without damage to nail, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2023-11-06",
-   "type": "consulta",
-   "title": "CONTUSION DE DEDO ANULAR IZQUIERDO, SIN DAÑOS EN LA UÑA, CONTACTO SUCESIVO",
-   "text": "S60.042D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2023-11-12",
-   "type": "consulta",
-   "title": "INQUIETUD Y AGITACION — INACTIVADO",
-   "text": "R45.1 CIE-10-ES — Problema inactivo. Fecha inicio: 2023-11-12, fecha inactivación: 2024-02-15",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2023-12-11",
@@ -5250,14 +4741,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2023-12-15",
-   "type": "consulta",
-   "title": "ESGUINCE DE LIGAMENTO NO ESPECIFICADO DE TOBILLO IZQUIERDO, CONTACTO SUCESIVO",
-   "text": "S93.402D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2024-01-22",
    "type": "consulta",
    "title": "Problema activo: Absceso periapical sin sinus",
@@ -5272,14 +4755,6 @@
    "text": "CIE-10-ES K04.7 - Periapical abscess without sinus",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2024-01-22",
-   "type": "consulta",
-   "title": "ABSCESO PERIAPICAL SIN SINUS",
-   "text": "K04.7 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2024-01-23",
@@ -5325,14 +4800,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2024-02-15",
-   "type": "consulta",
-   "title": "INQUIETUD Y AGITACION",
-   "text": "R45.1 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2024-05-03",
    "type": "urgencias",
    "title": "Cita programada NEUMO VASCULAR",
@@ -5358,14 +4825,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2024-08-13",
-   "type": "consulta",
-   "title": "DOLOR EN LA PARTE INFERIOR DE LA ESPALDA",
-   "text": "M54.5 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2024-09-06",
    "type": "consulta",
    "title": "Problema activo: Candidiasis de la piel y las uñas",
@@ -5380,14 +4839,6 @@
    "text": "CIE-10-ES B37.2 - Candidiasis of skin and nail",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2024-09-06",
-   "type": "consulta",
-   "title": "CANDIDIASIS DE LA PIEL Y LAS UÑAS",
-   "text": "B37.2 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2024-11-13",
@@ -5422,22 +4873,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2024-11-13",
-   "type": "consulta",
-   "title": "TOS",
-   "text": "R05 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2024-11-13",
-   "type": "consulta",
-   "title": "NASOFARINGITIS AGUDA [RESFRIADO COMUN] — INACTIVADO",
-   "text": "J00 CIE-10-ES — Problema inactivo. Fecha inicio: 2024-11-13, fecha inactivación: 2025-02-07",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2025-02-17",
    "type": "consulta",
    "title": "Problema activo: Candidiasis, no especificada",
@@ -5452,14 +4887,6 @@
    "text": "CIE-10-ES B37.9 - Candidiasis, unspecified",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2025-02-17",
-   "type": "consulta",
-   "title": "CANDIDIASIS, NO ESPECIFICADA",
-   "text": "B37.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2025-02-28",
@@ -5478,14 +4905,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2025-02-28",
-   "type": "consulta",
-   "title": "TRASTORNO DE CONDUCTA, TIPO DE INICIO EN LA NIÑEZ",
-   "text": "F91.1 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2025-06-05",
    "type": "consulta",
    "title": "Problema activo: Cistitis aguda sin hematuria",
@@ -5502,14 +4921,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2025-06-05",
-   "type": "consulta",
-   "title": "CISTITIS AGUDA SIN HEMATURIA",
-   "text": "N30.00 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2025-06-10",
    "type": "consulta",
    "title": "Problema activo: Pólipo del cuerpo uterino",
@@ -5524,14 +4935,6 @@
    "text": "CIE-10-ES N84.0 - Polyp of corpus uteri",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2025-06-10",
-   "type": "consulta",
-   "title": "POLIPO DEL CUERPO UTERINO",
-   "text": "N84.0 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2025-07-01",
@@ -5558,14 +4961,6 @@
    "text": "CIE-10-ES W10.8XXA - Fall (on) (from) other stairs and steps, initial encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2025-07-06",
-   "type": "consulta",
-   "title": "CAIDA (EN) (DE) OTRAS ESCALERAS Y ESCALONES, CONTACTO INICIAL",
-   "text": "W10.8XXA CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2025-07-19",
@@ -5722,14 +5117,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2025-09-01",
-   "type": "consulta",
-   "title": "TEP CRONICO",
-   "text": "I27.82 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2025-10-10",
    "type": "consulta",
    "title": "Problema activo: Demencia vascular, gravedad no especificada, sin alteración del comportamiento",
@@ -5744,14 +5131,6 @@
    "text": "CIE-10-ES F01.50 - Vascular dementia without behavioral disturbance",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2025-10-10",
-   "type": "consulta",
-   "title": "DEMENCIA VASCULAR, GRAVEDAD NO ESPECIFICADA, SIN ALTERACIÓN DEL COMPORTAMIENTO, ALTERACIÓN PSICÓTICA, ALTERACIÓN DEL ESTADO DE ÁNIMO NI ANSIEDAD",
-   "text": "F01.50 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2025-11-21",
@@ -5786,22 +5165,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2025-11-21",
-   "type": "consulta",
-   "title": "OTROS TRASTORNOS PSICOTICOS NO DEBIDOS A SUSTANCIA NI AFECCION FISIOLOGICA CONOCIDAS",
-   "text": "F28 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2025-11-21",
-   "type": "consulta",
-   "title": "HIPERTENSION ESENCIAL (PRIMARIA)",
-   "text": "I10 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2025-12-10",
    "type": "consulta",
    "title": "Problema activo: Disfagia, no especificada",
@@ -5818,14 +5181,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2025-12-10",
-   "type": "consulta",
-   "title": "DISFAGIA, NO ESPECIFICADA",
-   "text": "R13.10 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2025-12-29",
    "type": "consulta",
    "title": "Problema activo: Contusión de pared anterior no especificada del tórax, contacto sucesivo",
@@ -5840,14 +5195,6 @@
    "text": "CIE-10-ES S20.219D - Contusion of unspecified front wall of thorax, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2025-12-29",
-   "type": "consulta",
-   "title": "CONTUSION DE PARED ANTERIOR NO ESPECIFICADA DEL TORAX, CONTACTO SUCESIVO",
-   "text": "S20.219D CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2026-01-02",
@@ -6186,14 +5533,6 @@
    "n_episodio": "5569739"
   },
   {
-   "date": "2026-01-13",
-   "type": "consulta",
-   "title": "INSUFICIENCIA RESPIRATORIA NO ESPECIFICADA, CON HIPERCAPNIA",
-   "text": "J96.92 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2026-01-15",
    "type": "consulta",
    "title": "Problema activo: Dificultad para caminar, no clasificada bajo otro concepto",
@@ -6210,14 +5549,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2026-01-15",
-   "type": "consulta",
-   "title": "DIFICULTAD PARA CAMINAR, NO CLASIFICADA BAJO OTRO CONCEPTO",
-   "text": "R26.2 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2026-01-17",
    "type": "consulta",
    "title": "Problema activo: Caída por el suelo, contacto sucesivo",
@@ -6232,14 +5563,6 @@
    "text": "CIE-10-ES W13.3XXD - Fall through floor, subsequent encounter",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2026-01-17",
-   "type": "consulta",
-   "title": "CAIDA POR EL SUELO, CONTACTO SUCESIVO",
-   "text": "W13.3XXD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2026-01-24",
@@ -6292,22 +5615,6 @@
    "fecha_informe": "2026-01-24"
   },
   {
-   "date": "2026-01-24",
-   "type": "consulta",
-   "title": "DOLOR EN CADERA DERECHA",
-   "text": "M25.551 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2026-01-24",
-   "type": "consulta",
-   "title": "CAIDA NO ESPECIFICADA, CONTACTO SUCESIVO",
-   "text": "W19.XXXD CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2026-01-27",
    "type": "consulta",
    "title": "Problema activo: Alteraciones de la marcha y de la movilidad no especificadas",
@@ -6322,14 +5629,6 @@
    "text": "CIE-10-ES R26.9 - Unspecified abnormalities of gait and mobility",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2026-01-27",
-   "type": "consulta",
-   "title": "ALTERACIONES DE LA MARCHA Y DE LA MOVILIDAD NO ESPECIFICADAS",
-   "text": "R26.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2026-02-12",
@@ -6364,22 +5663,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2026-02-12",
-   "type": "consulta",
-   "title": "TRASTORNO MENTAL NO ESPECIFICADO DEBIDO A AFECCION FISIOLOGICA CONOCIDA",
-   "text": "F09 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
-   "date": "2026-02-12",
-   "type": "consulta",
-   "title": "INSUFICIENCIA RESPIRATORIA NO ESPECIFICADA, SIN ESPECIFICAR SI CON HIPOXIA O CON HIPERCAPNIA",
-   "text": "J96.90 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2026-04-20",
    "type": "consulta",
    "title": "Problema activo: Accidente isquémico cerebral transitorio, no especificado",
@@ -6394,14 +5677,6 @@
    "text": "CIE-10-ES G45.9 - Transient cerebral ischemic attack, unspecified",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2026-04-20",
-   "type": "consulta",
-   "title": "ACCIDENTE ISQUEMICO CEREBRAL TRANSITORIO, NO ESPECIFICADO",
-   "text": "G45.9 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   },
   {
    "date": "2026-06-09",
@@ -6460,14 +5735,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2026-07-08",
-   "type": "consulta",
-   "title": "GLUCEMIA BASAL ALTERADA",
-   "text": "R73.01 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2026-07-09",
    "type": "consulta",
    "title": "Dispensación XARELTO 20MG (2ª)",
@@ -6500,14 +5767,6 @@
    "prc_id": "PRC009"
   },
   {
-   "date": "2026-07-13",
-   "type": "consulta",
-   "title": "DOLOR EN RODILLA DERECHA",
-   "text": "M25.561 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
-  },
-  {
    "date": "2026-07-16",
    "type": "consulta",
    "title": "Problema activo: Historia personal de infecciones del tracto urinario",
@@ -6522,14 +5781,6 @@
    "text": "CIE-10-ES Z87.440 - Personal history of urinary (tract) infections",
    "pdf_id": "PDF009",
    "prc_id": "PRC009"
-  },
-  {
-   "date": "2026-07-16",
-   "type": "consulta",
-   "title": "HISTORIA PERSONAL DE INFECCIONES DEL TRACTO URINARIO",
-   "text": "Z87.440 CIE-10-ES — Problema activo",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001"
   }
  ],
  "medicaments": [
@@ -7938,62 +7189,6 @@
    "estado_fecha": "2026-11-05"
   },
   {
-   "nombre": "LIXBEN 10MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
-   "dosis": "10MG",
-   "frecuencia": "1 COMPRIMIDO cada día CRÓNICO Administrar por la noche inmediatamente antes de acostarse",
-   "cronico": false,
-   "via": "oral",
-   "desde": "2026-03-25",
-   "hasta": "2026-09-20",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001",
-   "principio_activo": "DONEPEZILO",
-   "atc": "N06DA02",
-   "categoria": "medicamento",
-   "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
-  },
-  {
-   "nombre": "XARELTO 20MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA (BAYER)",
-   "dosis": "20MG",
-   "frecuencia": "1 COMPRIMIDO cada día durante 150 días Debe administrarse con alimentos",
-   "cronico": false,
-   "via": "oral",
-   "desde": "2026-05-21",
-   "hasta": "2026-10-17",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001",
-   "principio_activo": "RIVAROXABAN",
-   "atc": "B01AF01",
-   "categoria": "medicamento",
-   "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
-  },
-  {
-   "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA DIA ANAT",
-   "dosis": "",
-   "frecuencia": "2 PAÑAL DIA cada día CRÓNICO",
-   "cronico": false,
-   "via": "",
-   "desde": "2024-05-16",
-   "hasta": "2026-08-31",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001",
-   "categoria": "parafarmacia"
-  },
-  {
-   "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT",
-   "dosis": "",
-   "frecuencia": "1 Envase cada 60 día/s CRÓNICO",
-   "cronico": false,
-   "via": "",
-   "desde": "2025-12-12",
-   "hasta": "2027-01-21",
-   "pdf_id": "PDF001",
-   "prc_id": "PRC001",
-   "categoria": "parafarmacia"
-  },
-  {
    "nombre": "DONEPEZILO 10 MG / 28 COMPRIMIDOS BUCODISPERSABLES",
    "dosis": "10 MG",
    "frecuencia": "1 comprimido por la noche CRÓNICO",
@@ -8040,9 +7235,1081 @@
    "pdf_id": "PDF036",
    "prc_id": "PRC026",
    "categoria": "parafarmacia"
+  },
+  {
+   "nombre": "LIXBEN 10MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+   "dosis": "10MG",
+   "frecuencia": "1 COMPRIMIDO cada día CRÓNICO. Administrar por la noche inmediatamente antes de acostarse.",
+   "via": "oral",
+   "desde": "2026-03-25",
+   "hasta": "2026-09-20",
+   "pdf_id": "PDF001",
+   "prc_id": "PRC001",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02",
+   "categoria": "medicamento"
+  },
+  {
+   "nombre": "XARELTO 20MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA (BAYER)",
+   "dosis": "20MG",
+   "frecuencia": "1 COMPRIMIDO cada día durante 150 días. Debe administrarse con alimentos.",
+   "via": "oral",
+   "desde": "2026-05-21",
+   "hasta": "2026-10-17",
+   "pdf_id": "PDF001",
+   "prc_id": "PRC001",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01",
+   "categoria": "medicamento"
+  },
+  {
+   "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA DIA ANAT",
+   "dosis": "",
+   "frecuencia": "2 PAÑAL DIA cada día CRÓNICO",
+   "via": "",
+   "desde": "2024-05-16",
+   "hasta": "2026-08-31",
+   "pdf_id": "PDF001",
+   "prc_id": "PRC001",
+   "categoria": "parafarmacia"
+  },
+  {
+   "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT",
+   "dosis": "",
+   "frecuencia": "1 Envase cada 60 día/s CRÓNICO",
+   "via": "",
+   "desde": "2025-12-12",
+   "hasta": "2027-01-21",
+   "pdf_id": "PDF001",
+   "prc_id": "PRC001",
+   "categoria": "parafarmacia"
   }
  ],
- "antecedentes": [],
+ "antecedentes": [
+  {
+   "descripcion": "HISTORIA PERSONAL DE INFECCIONES DEL TRACTO URINARIO",
+   "pdf_id": "PDF001",
+   "codigo": "Z87.440",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-07-16"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR EN RODILLA DERECHA",
+   "pdf_id": "PDF001",
+   "codigo": "M25.561",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-07-13"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "GLUCEMIA BASAL ALTERADA",
+   "pdf_id": "PDF001",
+   "codigo": "R73.01",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-07-08"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ACCIDENTE ISQUEMICO CEREBRAL TRANSITORIO, NO ESPECIFICADO",
+   "pdf_id": "PDF001",
+   "codigo": "G45.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-04-20"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRASTORNO MENTAL NO ESPECIFICADO DEBIDO A AFECCION FISIOLOGICA CONOCIDA",
+   "pdf_id": "PDF001",
+   "codigo": "F09",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-02-12"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "INSUFICIENCIA RESPIRATORIA NO ESPECIFICADA, SIN ESPECIFICAR SI CON HIPOXIA O CON HIPERCAPNIA",
+   "pdf_id": "PDF001",
+   "codigo": "J96.90",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-02-12"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ALTERACIONES DE LA MARCHA Y DE LA MOVILIDAD NO ESPECIFICADAS",
+   "pdf_id": "PDF001",
+   "codigo": "R26.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-01-27"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR EN CADERA DERECHA",
+   "pdf_id": "PDF001",
+   "codigo": "M25.551",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-01-24"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CAIDA NO ESPECIFICADA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "W19.XXXD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-01-24"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CAIDA POR EL SUELO, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "W13.3XXD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-01-17"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DIFICULTAD PARA CAMINAR, NO CLASIFICADA BAJO OTRO CONCEPTO",
+   "pdf_id": "PDF001",
+   "codigo": "R26.2",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-01-15"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "INSUFICIENCIA RESPIRATORIA NO ESPECIFICADA, CON HIPERCAPNIA",
+   "pdf_id": "PDF001",
+   "codigo": "J96.92",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2026-01-13"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CONTUSION DE PARED ANTERIOR NO ESPECIFICADA DEL TORAX, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S20.219D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-12-29"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DISFAGIA, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "R13.10",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-12-10"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "OTROS TRASTORNOS PSICOTICOS NO DEBIDOS A SUSTANCIA NI AFECCION FISIOLOGICA CONOCIDAS",
+   "pdf_id": "PDF001",
+   "codigo": "F28",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-11-21"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "HIPERTENSION ESENCIAL (PRIMARIA)",
+   "pdf_id": "PDF001",
+   "codigo": "I10",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-11-21"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DEMENCIA VASCULAR, GRAVEDAD NO ESPECIFICADA, SIN ALTERACIÓN DEL COMPORTAMIENTO, ALTERACIÓN PSICÓTICA, ALTERACIÓN DEL ESTADO DE ÁNIMO NI ANSIEDAD",
+   "pdf_id": "PDF001",
+   "codigo": "F01.50",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-10-10"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TEP CRONICO",
+   "pdf_id": "PDF001",
+   "codigo": "I27.82",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-09-01"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CAIDA (EN) (DE) OTRAS ESCALERAS Y ESCALONES, CONTACTO INICIAL",
+   "pdf_id": "PDF001",
+   "codigo": "W10.8XXA",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-07-06"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "POLIPO DEL CUERPO UTERINO",
+   "pdf_id": "PDF001",
+   "codigo": "N84.0",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-06-10"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CISTITIS AGUDA SIN HEMATURIA",
+   "pdf_id": "PDF001",
+   "codigo": "N30.00",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-06-05"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRASTORNO DE CONDUCTA, TIPO DE INICIO EN LA NIÑEZ",
+   "pdf_id": "PDF001",
+   "codigo": "F91.1",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-02-28"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CANDIDIASIS, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "B37.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2025-02-17"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TOS",
+   "pdf_id": "PDF001",
+   "codigo": "R05",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2024-11-13"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CANDIDIASIS DE LA PIEL Y LAS UÑAS",
+   "pdf_id": "PDF001",
+   "codigo": "B37.2",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2024-09-06"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR EN LA PARTE INFERIOR DE LA ESPALDA",
+   "pdf_id": "PDF001",
+   "codigo": "M54.5",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2024-08-13"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "INQUIETUD Y AGITACION",
+   "pdf_id": "PDF001",
+   "codigo": "R45.1",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2024-02-15"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ABSCESO PERIAPICAL SIN SINUS",
+   "pdf_id": "PDF001",
+   "codigo": "K04.7",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2024-01-22"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ESGUINCE DE LIGAMENTO NO ESPECIFICADO DE TOBILLO IZQUIERDO, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S93.402D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-12-15"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CONTUSION DE DEDO ANULAR IZQUIERDO, SIN DAÑOS EN LA UÑA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S60.042D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-11-06"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DEMENCIA NO ESPECIFICADA CON ALTERACION DE LA CONDUCTA",
+   "pdf_id": "PDF001",
+   "codigo": "F03.91",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-06-28"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BLOQUEO DE RAMA DERECHA NO ESPECIFICADO",
+   "pdf_id": "PDF001",
+   "codigo": "I45.10",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-06-05"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ENFERMEDAD HEPATICA, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "K76.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-06-05"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CARENCIA DE VITAMINA D, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "E55.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-03-15"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "MAREO Y DESVANECIMIENTO",
+   "pdf_id": "PDF001",
+   "codigo": "R42",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-03-15"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "NODULO TIROIDEO UNICO NO TOXICO",
+   "pdf_id": "PDF001",
+   "codigo": "E04.1",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2023-02-28"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DEMENCIA NO ESPECIFICADA SIN ALTERACION DE LA CONDUCTA",
+   "pdf_id": "PDF001",
+   "codigo": "F03.90",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-12-22"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "VENAS VARICOSAS DE EXTREMIDAD INFERIOR IZQUIERDA CON ULCERA E INFLAMACION DE LOCALIZACION NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "I83.229",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-12-22"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CONTUSION DE PIERNA IZQUIERDA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S80.12XD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-12-18"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRAUMATISMO SUPERFICIAL NO ESPECIFICADO DE PIERNA IZQUIERDA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S80.922D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-12-04"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BRONQUITIS, NO ESPECIFICADA COMO AGUDA O CRONICA",
+   "pdf_id": "PDF001",
+   "codigo": "J40",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-10-27"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BRADICARDIA, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "R00.1",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-10-21"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRASTORNO DEPRESIVO MAYOR, EPISODIO ÚNICO, NO ESPECIFICADO",
+   "pdf_id": "PDF001",
+   "codigo": "F32.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-26"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ENFERMEDAD ALZHEIMER",
+   "pdf_id": "PDF001",
+   "codigo": "G30.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-26"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CISTITIS, NO ESPECIFICADA, SIN HEMATURIA",
+   "pdf_id": "PDF001",
+   "codigo": "N30.90",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-26"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR EN RODILLA NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "M25.569",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-23"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CARENCIA DE VITAMINA, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "E56.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-12"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "INCONTINENCIA URINARIA NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "R32",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-12"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BACTERIURIA",
+   "pdf_id": "PDF001",
+   "codigo": "R82.71",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-07-12"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRAUMATISMO SUPERFICIAL NO ESPECIFICADO DE CUERO CABELLUDO, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S00.00XD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-06-09"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CONTUSIÓN DE CADERA NO ESPECIFICADA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S70.00XD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-05-31"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "HERIDA ABIERTA NO ESPECIFICADA DE PIERNA IZQUIERDA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S81.802D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-05-19"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "CONTUSIÓN DE PARTE INFERIOR DE ESPALDA Y PELVIS, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S30.0XXD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-05-17"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "HERIDA ABIERTA NO ESPECIFICADA DE DEDO DE MANO NO ESPECIFICADO, SIN DAÑOS EN LA UÑA, CONTACTO SUCESIVO",
+   "pdf_id": "PDF001",
+   "codigo": "S61.209D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-04-10"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "HERIDA CUERO CABELLUDO",
+   "pdf_id": "PDF001",
+   "codigo": "S01.00XD",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-03-10"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TCE",
+   "pdf_id": "PDF001",
+   "codigo": "S06.9X0D",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-03-10"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ANTICOAGULACION",
+   "pdf_id": "PDF001",
+   "codigo": "Z79.01",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-01-16"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TEP / TROMBOEMBOLISMO PULMONAR",
+   "pdf_id": "PDF001",
+   "codigo": "I26.99",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-01-07"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DISNEA",
+   "pdf_id": "PDF001",
+   "codigo": "R06.00",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-01-06"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DETERIORO COGNITIVO MODERADO",
+   "pdf_id": "PDF001",
+   "codigo": "G31.84",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2022-01-05"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BOCIO ENDOTORACICO",
+   "pdf_id": "PDF001",
+   "codigo": "E04.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-10-27"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DISPEPSIA FUNCIONAL",
+   "pdf_id": "PDF001",
+   "codigo": "K30",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-10-27"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "INFARTO VERTEBROBASILAR",
+   "pdf_id": "PDF001",
+   "codigo": "I63.219",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-09-29"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ICTUS",
+   "pdf_id": "PDF001",
+   "codigo": "I63.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-09-29"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ENOLISMO",
+   "pdf_id": "PDF001",
+   "codigo": "F10.20",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-09-01"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR MANO",
+   "pdf_id": "PDF001",
+   "codigo": "M79.643",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-09-01"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRASTORNO NEUROLOGICO DEGLUCION",
+   "pdf_id": "PDF001",
+   "codigo": "R29.818",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-09-01"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DERMATOSIS",
+   "pdf_id": "PDF001",
+   "codigo": "L98.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-07-14"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR OCULAR, OJO IZQUIERDO",
+   "pdf_id": "PDF001",
+   "codigo": "H57.12",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2021-06-18"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BRONQUITIS AGUDA O SUBAGUDA",
+   "pdf_id": "PDF001",
+   "codigo": "J20.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2020-09-20"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR DENTAL Y PERIODONTAL",
+   "pdf_id": "PDF001",
+   "codigo": "K08.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2020-04-08"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "PROCEDIMIENTO Y TRATAMIENTO NO REALIZADOS DEBIDO A DECISIÓN DEL PACIENTE POR OTRAS RAZONES",
+   "pdf_id": "PDF001",
+   "codigo": "Z53.29",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2019-12-09"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "QUEMADURA DE GRADO NO ESPECIFICADO DE MUÑECA NO ESPECIFICADA, SECUELA",
+   "pdf_id": "PDF001",
+   "codigo": "T23.079S",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2019-11-05"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DOLOR EN HOMBRO NO ESPECIFICADO",
+   "pdf_id": "PDF001",
+   "codigo": "M25.519",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2019-04-15"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ALUCINACIONES, NO ESPECIFICADAS",
+   "pdf_id": "PDF001",
+   "codigo": "R44.3",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2018-09-21"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "HIPERCOLESTEROLEMIA PURA, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "E78.00",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2017-11-13"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "EMBOLIA Y TROMBOSIS AGUDAS DE VENAS PROFUNDAS NO ESPECIFICADAS DE EXTREMIDAD INFERIOR NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "I82.409",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2016-11-17"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ENFERMEDAD PULMONAR OBSTRUCTIVA CRÓNICA, NO ESPECIFICADA",
+   "pdf_id": "PDF001",
+   "codigo": "J44.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2016-11-17"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "MEDIDA DE PRESIÓN ARTERIAL ELEVADA, SIN DIAGNÓSTICO DE HIPERTENSIÓN",
+   "pdf_id": "PDF001",
+   "codigo": "R03.0",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2016-07-03"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRASTORNO DE ANSIEDAD, NO ESPECIFICADO",
+   "pdf_id": "PDF001",
+   "codigo": "F41.9",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2016-04-06"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "TRASTORNOS DEL DIAFRAGMA",
+   "pdf_id": "PDF001",
+   "codigo": "J98.6",
+   "codificacion": "CIE-10-ES",
+   "estado": "activo",
+   "fechas": [
+    "2016-04-06"
+   ],
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "EPOC AGUDIZADO",
+   "pdf_id": "PDF001",
+   "codigo": "J44.1",
+   "codificacion": "CIE-10-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2021-07-18"
+   ],
+   "fecha_inactivacion": "2026-03-07",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "NASOFARINGITIS AGUDA [RESFRIADO COMUN]",
+   "pdf_id": "PDF001",
+   "codigo": "J00",
+   "codificacion": "CIE-10-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2024-11-13"
+   ],
+   "fecha_inactivacion": "2025-02-07",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "INQUIETUD Y AGITACION",
+   "pdf_id": "PDF001",
+   "codigo": "R45.1",
+   "codificacion": "CIE-10-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2023-11-12"
+   ],
+   "fecha_inactivacion": "2024-02-15",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "OTRA EMBOLIA PULMONAR SIN COR PULMONALE AGUDO",
+   "pdf_id": "PDF001",
+   "codigo": "I26.99",
+   "codificacion": "CIE-10-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2017-02-14"
+   ],
+   "fecha_inactivacion": "2022-01-07",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DISNEA",
+   "pdf_id": "PDF001",
+   "codigo": "R06.00",
+   "codificacion": "CIE-10-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2022-02-02"
+   ],
+   "fecha_inactivacion": "2022-01-06",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DISNEA",
+   "pdf_id": "PDF001",
+   "codigo": "R06.00",
+   "codificacion": "CIE-10-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2021-06-18"
+   ],
+   "fecha_inactivacion": "2022-01-03",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "BRONQUITIS",
+   "pdf_id": "PDF001",
+   "codigo": "490",
+   "codificacion": "CIE-9-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2016-02-24"
+   ],
+   "fecha_inactivacion": "2018-11-23",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "VERTIGO",
+   "pdf_id": "PDF001",
+   "codigo": "780.4",
+   "codificacion": "CIE-9-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2016-04-06"
+   ],
+   "fecha_inactivacion": "2018-11-23",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ODINOFAGIA",
+   "pdf_id": "PDF001",
+   "codigo": "787.2",
+   "codificacion": "CIE-9-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2016-07-03"
+   ],
+   "fecha_inactivacion": "2018-11-23",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "DIARREA",
+   "pdf_id": "PDF001",
+   "codigo": "787.91",
+   "codificacion": "CIE-9-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2016-11-18"
+   ],
+   "fecha_inactivacion": "2018-11-23",
+   "prc_id": "PRC001"
+  },
+  {
+   "descripcion": "ANTICOAGULACION ORAL",
+   "pdf_id": "PDF001",
+   "codigo": "V58.61",
+   "codificacion": "CIE-9-ES",
+   "estado": "inactivo",
+   "fechas": [
+    "2016-11-17"
+   ],
+   "fecha_inactivacion": "2018-11-23",
+   "prc_id": "PRC001"
+  }
+ ],
  "diagnosticos": [],
  "escalas": [],
  "citas": [],

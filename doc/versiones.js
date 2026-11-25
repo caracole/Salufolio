@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.11.18-16:55:23
+   escrito por herramientas/versiones.py el 2026.11.25-18:08:15
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.11.18-16:55:23",
+ "_ultima_pasada": "2026.11.25-18:08:15",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -67,16 +67,16 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-12:42:25"
   },
   "adquisicion/automatica/automatica.html": {
-   "suma": "7ab0290871c8",
-   "version": "2026.11.16-21:57:10"
+   "suma": "ccf20bd41c1e",
+   "version": "2026.11.24-17:55:18"
   },
   "adquisicion/automatica/automatica.idiomas.js": {
-   "suma": "6cf2091b8001",
-   "version": "2026.11.16-21:57:10"
+   "suma": "8455e6f1776e",
+   "version": "2026.11.24-17:55:18"
   },
   "adquisicion/automatica/automatica.js": {
    "suma": "508e9d8dba64",
-   "version": "2026.11.16-21:57:10"
+   "version": "2026.11.24-17:55:18"
   },
   "adquisicion/automatica/index.html": {
    "suma": "70778b7e6643",
@@ -115,32 +115,32 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.09.19-18:15:47"
   },
   "adquisicion/prompts/prompt-extraccion.js": {
-   "suma": "6610998c814b",
-   "version": "2026.11.17-22:17:14"
+   "suma": "7855c01ab21f",
+   "version": "2026.11.24-17:55:18"
   },
   "adquisicion/prompts/prompt-extraccion.txt": {
    "suma": "ce9c84a8268a",
    "version": "2026.09.19-18:15:47"
   },
   "adquisicion/prompts/prompts.js": {
-   "suma": "2400fce0546c",
-   "version": "2026.11.13-19:32:13"
+   "suma": "6145355b7a83",
+   "version": "2026.11.24-17:55:18"
   },
   "antecedentes/antecedentes.help.html": {
    "suma": "8c8fa090cd26",
    "version": "2026.11.04-12:42:25"
   },
   "antecedentes/antecedentes.html": {
-   "suma": "c10adb457ed7",
-   "version": "2026.11.17-16:21:23"
+   "suma": "0c82ebddc671",
+   "version": "2026.11.25-10:02:55"
   },
   "antecedentes/antecedentes.idiomas.js": {
-   "suma": "0246e4938bd5",
-   "version": "2026.11.17-16:21:23"
+   "suma": "70df00f5a578",
+   "version": "2026.11.25-10:02:55"
   },
   "antecedentes/antecedentes.js": {
-   "suma": "46e739c7448e",
-   "version": "2026.11.17-16:21:23"
+   "suma": "915289e54843",
+   "version": "2026.11.25-10:02:55"
   },
   "antecedentes/index.html": {
    "suma": "8684fccc3dd6",
@@ -187,20 +187,20 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-12:42:25"
   },
   "casa/casa.js": {
-   "suma": "a3b9d206e171",
-   "version": "2026.11.17-17:47:37"
+   "suma": "b88f2b99c525",
+   "version": "2026.11.24-16:18:47"
   },
   "casa/index.html": {
-   "suma": "220f19627e9d",
-   "version": "2026.11.17-16:21:23"
+   "suma": "8dca3605939c",
+   "version": "2026.11.24-16:18:47"
   },
   "casa/novedades.js": {
    "suma": "67214ce90a41",
    "version": "2026.11.04-17:22:52"
   },
   "casa/tour.js": {
-   "suma": "79d87162b3af",
-   "version": "2026.11.17-16:21:23"
+   "suma": "56543a8b190b",
+   "version": "2026.11.24-16:18:47"
   },
   "casa/voz/CA-abeja.mp3": {
    "muda": true,
@@ -2703,8 +2703,8 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.17-16:21:23"
   },
   "comun/mf.js": {
-   "suma": "fec73ef6a456",
-   "version": "2026.11.17-16:21:23"
+   "suma": "def6e5fb6047",
+   "version": "2026.11.24-12:30:45"
   },
   "comun/mf_save.js": {
    "suma": "b4d6ecaa1510",
@@ -2754,6 +2754,10 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   "comun/sinonimos-parametros.js": {
    "suma": "2d602f8b5796",
    "version": "2026.11.11-11:39:07"
+  },
+  "comun/titulo.js": {
+   "suma": "cebfb6736b6e",
+   "version": "2026.11.24-23:26:39"
   },
   "comun/tour-motor.js": {
    "suma": "919ab8f270cb",
@@ -3264,15 +3268,15 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   },
   "especialidad/cardiologia.js": {
    "suma": "16392a2d8282",
-   "version": "2026.11.17-09:58:06"
+   "version": "2026.11.24-16:18:47"
   },
   "especialidad/especialidad.help.html": {
    "suma": "9060065072a1",
    "version": "2026.11.05-20:12:21"
   },
   "especialidad/especialidad.html": {
-   "suma": "b5d046db055b",
-   "version": "2026.11.17-09:58:06"
+   "suma": "31c637cb0872",
+   "version": "2026.11.24-16:18:47"
   },
   "especialidad/especialidad.idiomas.js": {
    "suma": "04bcace85862",
@@ -3280,7 +3284,7 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   },
   "especialidad/especialidad.js": {
    "suma": "29f8ef103462",
-   "version": "2026.11.17-09:58:06"
+   "version": "2026.11.24-16:18:47"
   },
   "especialidad/index.html": {
    "suma": "105f870e0613",
@@ -3288,11 +3292,11 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   },
   "especialidad/neumologia.js": {
    "suma": "b716f2fc46e8",
-   "version": "2026.11.17-09:58:06"
+   "version": "2026.11.24-16:18:47"
   },
   "especialidad/neurologia.js": {
    "suma": "e2c93db6b04f",
-   "version": "2026.11.17-09:58:06"
+   "version": "2026.11.24-16:18:47"
   },
   "farmacovigilancia/farmacovigilancia.html": {
    "suma": "b9640c688345",
@@ -3735,6 +3739,10 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "suma": "8ad301d3cec8",
    "version": "2026.10.06-11:41:53"
   },
+  "herramientas/verificar_pdfs/verificar_pdfs.py": {
+   "suma": "79294c1abdde",
+   "version": "2026.11.19-09:58:19"
+  },
   "herramientas/versiones.html": {
    "suma": "92bb0e7e13e7",
    "version": "2026.11.11-11:02:33"
@@ -3892,17 +3900,32 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "suma": "ac60e65a84c3",
    "version": "2026.09.19-18:15:47"
   },
+  "protocolo/icono-192.png": {
+   "muda": true,
+   "suma": "6a331b14a9f2",
+   "version": "2026.11.19-16:35:36"
+  },
+  "protocolo/icono-512-mascara.png": {
+   "muda": true,
+   "suma": "995d719e5a75",
+   "version": "2026.11.19-16:35:36"
+  },
+  "protocolo/icono-512.png": {
+   "muda": true,
+   "suma": "ef06cd9fdc85",
+   "version": "2026.11.19-16:35:36"
+  },
   "protocolo/index.html": {
    "suma": "dc8e360c0dbd",
    "version": "2026.10.14-21:21:39"
   },
   "protocolo/protocolo.html": {
-   "suma": "903eb7fe84b2",
-   "version": "2026.11.18-16:52:55"
+   "suma": "560bef658796",
+   "version": "2026.11.23-15:35:23"
   },
   "protocolo/sw.js": {
-   "suma": "c997ff9d423f",
-   "version": "2026.11.18-16:52:55"
+   "suma": "4654b29dfee5",
+   "version": "2026.11.23-15:35:23"
   },
   "prueba-form/index.html": {
    "suma": "96f85c9a7866",
@@ -3945,16 +3968,16 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-12:42:25"
   },
   "resumen/resumen.html": {
-   "suma": "18d343fa1eb2",
-   "version": "2026.11.17-16:21:23"
+   "suma": "12346af44d48",
+   "version": "2026.11.25-17:41:43"
   },
   "resumen/resumen.idiomas.js": {
-   "suma": "55e3b08e527f",
-   "version": "2026.11.17-16:21:23"
+   "suma": "cbc2114df422",
+   "version": "2026.11.25-17:41:43"
   },
   "resumen/resumen.js": {
    "suma": "098e00db5000",
-   "version": "2026.11.17-16:21:23"
+   "version": "2026.11.25-17:41:43"
   },
   "revisar/index.html": {
    "suma": "3c6649ebd88a",

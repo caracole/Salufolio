@@ -137,7 +137,7 @@ input[type=text],input[type=password],select{background:var(--bg);color:var(--te
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
    ADQUISICIÓN AUTOMÁTICA — Salufolio V2
-   Versión 2026.11.16-21:57:10
+   Versión 2026.11.24-17:55:18
 
    El tercero de los tres modos de adquisición (P-H, 09/09):
      manual     · a mano, sin documento
@@ -351,6 +351,7 @@ function _resumenDe(l){
   if(l.mediciones)   p.push(l.mediciones + ' med');
   if(l.eventos)      p.push(l.eventos + ' ev');
   if(l.medicamentos) p.push(l.medicamentos + ' trat');
+  if(l.antecedentes) p.push(l.antecedentes + ' ant');
   var r = p.join(' \u00b7 ') || 'nada';
   if(l.dudas && l.dudas.length) r += '  \u26a0 ' + l.dudas.length;
   return r;
@@ -427,7 +428,8 @@ function detalleDiario(i){
     [t('det_que'),      l.prompt],
     [t('det_fuente'),   l.fuente],
     [t('det_sacado'),   (l.mediciones||0) + ' mediciones \u00b7 ' + (l.eventos||0)
-                        + ' eventos \u00b7 ' + (l.medicamentos||0) + ' medicamentos'],
+                        + ' eventos \u00b7 ' + (l.medicamentos||0) + ' medicamentos'
+                        + (l.antecedentes ? ' \u00b7 ' + t('sac_antecedentes', { n: l.antecedentes }) : '')],
     [t('det_extraccion'), l.extraccion || (l.modo === 'A' && !l.error && l.extraccion === null
                           ? t('ext_no_guardada') : '')],
     [t('det_nueva_version'), l.nueva_version ? (t('det_reemplaza', { cuando: String(l.nueva_version).replace('_',' ') })
@@ -3142,6 +3144,7 @@ async function _leeFournee(files, k, forzar){
         fichero: f.name, modelo: modelo,
         prompt: document.getElementById('prompt-elegido').value,
         mediciones: r.mediciones||0, eventos: r.eventos||0, medicamentos: r.medicamentos||0,
+        antecedentes: r.antecedentes||0,
         fuente: r.fuente||'', dudas: r.dudas||[],
         huella: r.huella||null, segundos: Math.round((Date.now()-_t0)/1000),
         repetido: r.repetido||false, comoEn: r.comoEn||null,
@@ -3398,7 +3401,7 @@ function guardaLoLeido(parsed, file){
      si no el primer hueco "", si no contador + 1. Ya no « el primer libre ». */
   var pdfId = MF.pdfAlta(_asegura(), file.name);
 
-  var nMed=0, nEv=0, nTrat=0;
+  var nMed=0, nEv=0, nTrat=0, nAnt=0;
   /* ce qui entre ici est du NEUF : actualizacion, source A (l'API) */
   var _huboAlgo = false;
 
@@ -3487,17 +3490,53 @@ function guardaLoLeido(parsed, file){
     saveMeds(M);
   }
 
+  /* los antecedentes (P-H, 24/11/2026 : « le bogue vient de la construction du DSF »).
+     El prompt los da aparte ; aquí entran en « antecedentes », la tabla que lee el programa
+     Antecedentes, con la forma de siempre : codificacion, codigo, descripcion, estado,
+     fechas[], fecha_inactivacion — más su pdf_id y su prc_id. Una entrada por antecedente
+     Y POR DOCUMENTO : volver a leer el documento retira las suyas (quitaPdf) y nada más.
+     La fecha se guarda tal como viene, aunque sea solo el año ; sin fecha impresa, sin fecha. */
+  if((parsed.antecedentes||[]).length){
+    var D0 = _asegura();
+    if(!Array.isArray(D0.antecedentes)){
+      D0.antecedentes = [];
+      try{ var M0 = MF.datos(); if(M0 && M0 !== D0 && !Array.isArray(M0.antecedentes)) M0.antecedentes = D0.antecedentes; }catch(e){}
+    }
+    var AN = D0.antecedentes, vistos = {};
+    var _lim = function(x){ return String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); };
+    parsed.antecedentes.forEach(function(a){
+      if(!a) return;
+      var texto = _lim(a.texto || a.descripcion), codigo = _lim(a.codigo), codif = _lim(a.codificacion);
+      if(!texto && !codigo) return;
+      var f = _lim(a.fecha), ff = _lim(a.fecha_fin || a.fecha_inactivacion);
+      var clave = (codigo ? codif + ':' + codigo : _refClave(texto)) + '|' + f;
+      if(vistos[clave]) return;                 /* la misma línea dos veces en el mismo documento */
+      vistos[clave] = true;
+      var ant = { descripcion: texto, pdf_id: pdfId };
+      if(codigo) ant.codigo = codigo;
+      if(codif)  ant.codificacion = codif;
+      var est = _lim(a.estado).toLowerCase();
+      if(est)    ant.estado = (est.indexOf('inactiv') === 0) ? 'inactivo' : 'activo';
+      if(f)      ant.fechas = [f];
+      if(ff)     ant.fecha_inactivacion = ff;
+      if(a.categoria) ant.categoria = _lim(a.categoria).toLowerCase();
+      if(prc)    ant.prc_id = prc;
+      AN.push(ant); nAnt++;
+    });
+    if(nAnt) MF.tocado();
+  }
+
   /* v2026.11.03-17:59 (P-H) : l'ancienne liste « centros » recevait
      « centre — service » collés, un centre par service. Elle n'est plus
      écrite : les centres vivent dans referencias (procedenciaDe). La
      clé reste — on ne modifie jamais une clé, on ajoute. */
-  if(prc && (nMed + nEv + nTrat) > 0) MF.tocado();
+  if(prc && (nMed + nEv + nTrat + nAnt) > 0) MF.tocado();
 
   /* « le programme doit les poser à CHAQUE écriture, sans exception » */
-  if((nMed + nEv + nTrat) > 0 && typeof SF_PLANTILLA!=='undefined'){
+  if((nMed + nEv + nTrat + nAnt) > 0 && typeof SF_PLANTILLA!=='undefined'){
     SF_PLANTILLA.actualiza(_DATOS, 'A');
   }
-  return { mediciones:nMed, eventos:nEv, medicamentos:nTrat, huella:_h,
+  return { mediciones:nMed, eventos:nEv, medicamentos:nTrat, antecedentes:nAnt, huella:_h,
            fuente: fuente, dudas: parsed.dudas || [] };
 }
 

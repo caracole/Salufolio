@@ -1,7 +1,7 @@
 /* EL MUSEO — las salas y los objetos */
 var SF_TOUR = {
   "id": "tour",
-  "version": "2026.11.17-16:21:23",
+  "version": "2026.11.24-16:18:47",
   "_doctrina": "EL MUSEO (P-H, 18-21/09/2026)\n\n  « On ouvre la porte d'une salle, on parcourt les étapes, et quand on a\n    terminé on sort en fermant la porte, et on va visiter une autre\n    salle. Ce n'est pas plus compliqué. »\n\nSALAS    una sala es UN CUADRO de la pantalla. Tiene su puerta: como se\n         encuentra al entrar (abierta o cerrada) y que se hace al salir\n         (cerrar, dejar, o como_estaba). La sala sin puerta es el\n         VESTIBULO: la banda de arriba, donde se esta nada mas entrar.\n\nOBJETOS  lo que se ensena, sin orden. Un objeto se describe UNA VEZ —su\n         texto, su voz, su fichero— y puede salir en varias salas.\n\nAntes la sala « El paciente » cubria DOS cuadros, y hacian falta puertas\nque abrir y cerrar a mitad de camino. Una sala, un cuadro: el problema\ndesaparece.\n\nAl acabar una sala —n/n, o salida anticipada— se cierra su puerta, y se\npasa a la siguiente, se elige otra en la carta, o se sale del museo.",
   "idiomas": [
     "es",
@@ -227,16 +227,32 @@ var SF_TOUR = {
         "en": "Choosing whose record"
       },
       "texto": {
-        "es": "Esta lista lleva a las personas cuyo expediente está en su ordenador. Ana Paciente Anonymo es la de demostración: sus datos clínicos son de verdad —catorce años— pero la persona no existe.",
-        "fr": "Cette liste porte les personnes dont le dossier est sur votre ordinateur. Ana Paciente Anonymo est celle de démonstration : ses données cliniques sont vraies — quatorze ans — mais la personne n'existe pas.",
+        "es": "Esta lista lleva a las personas cuyo expediente está en su ordenador. DEMO SALU FOLIO es el de demostración: sus datos clínicos son de verdad, pero la persona no existe.",
+        "fr": "Cette liste porte les personnes dont le dossier est sur votre ordinateur. DEMO SALU FOLIO est celui de démonstration : ses données cliniques sont vraies, mais la personne n'existe pas.",
         "ca": "Esta llista porta les persones que tenen expedient al seu ordinador.",
-        "en": "This list holds the people whose record is on your computer. Ana Paciente Anonymo is the demonstration one."
+        "en": "This list holds the people whose record is on your computer. DEMO SALU FOLIO is the demonstration one: its clinical data are real, but the person does not exist."
       },
       "grabado": {
         "es": "d0b55d60",
         "fr": "57b9b5a7",
         "ca": "85bbf044",
         "en": "e578f2d2"
+      }
+    },
+    "candado": {
+      "icono": "🔒",
+      "objeto": "#lst-pac",
+      "titulo": {
+        "es": "El candado",
+        "fr": "Le cadenas",
+        "ca": "El cadenat",
+        "en": "The padlock"
+      },
+      "texto": {
+        "es": "Cada persona de la lista lleva su señal. El candado cerrado dice que el expediente está protegido: no se puede suprimir sin levantar antes la protección. El candado abierto dice que no lo está.",
+        "fr": "Chaque personne de la liste porte son signe. Le cadenas fermé dit que le dossier est protégé : on ne peut pas le supprimer sans lever d'abord la protection. Le cadenas ouvert dit qu'il ne l'est pas.",
+        "ca": "Cada persona de la llista porta el seu senyal. El cadenat tancat diu que l'expedient està protegit: no es pot suprimir sense alçar abans la protecció. El cadenat obert diu que no ho està.",
+        "en": "Each person on the list carries a sign. The closed padlock says the record is protected: it cannot be deleted without lifting the protection first. The open padlock says it is not."
       }
     },
     "nuevo": {
@@ -359,10 +375,10 @@ var SF_TOUR = {
         "en": "The cards"
       },
       "texto": {
-        "es": "Diecinueve programas, cada uno con su manera de mirar el mismo expediente. No hacen falta todos: se toca el que responde a la pregunta del momento.",
-        "fr": "Dix-neuf programmes, chacun avec sa façon de regarder le même dossier. Il n'en faut pas dix-neuf : on touche celui qui répond à la question du moment.",
-        "ca": "Dèsset programes, cada u amb la seua manera de mirar el mateix expedient.",
-        "en": "Nineteen programs, each with its way of reading the same record."
+        "es": "Cada programa tiene su manera de mirar el mismo expediente. No hacen falta todos: se toca el que responde a la pregunta del momento.",
+        "fr": "Chaque programme a sa façon de regarder le même dossier. On n'a pas besoin de tous : on touche celui qui répond à la question du moment.",
+        "ca": "Cada programa té la seua manera de mirar el mateix expedient. No fan falta tots: es toca el que respon a la pregunta del moment.",
+        "en": "Each program has its own way of reading the same record. You do not need them all: touch the one that answers the question of the moment."
       },
       "grabado": {
         "es": "5098ae6f",
@@ -649,6 +665,22 @@ var SF_TOUR = {
         "en": "08490bef"
       }
     },
+    "suprimir": {
+      "icono": "🗑",
+      "objeto": "#b-suprime",
+      "titulo": {
+        "es": "Suprimir un expediente",
+        "fr": "Supprimer un dossier",
+        "ca": "Suprimir un expedient",
+        "en": "Deleting a record"
+      },
+      "texto": {
+        "es": "Este botón retira un expediente de su ordenador. Nunca de golpe: primero enseña si está protegido, y antes de borrar pide escribir su matrícula. Si estaba protegido, guarda una copia entera. El de demostración no se puede suprimir.",
+        "fr": "Ce bouton retire un dossier de votre ordinateur. Jamais d'un coup : il montre d'abord s'il est protégé, et avant d'effacer il demande d'écrire son matricule. S'il était protégé, il en garde une copie entière. Celui de démonstration ne peut pas être supprimé.",
+        "ca": "Este botó retira un expedient del seu ordinador. Mai de colp: primer mostra si està protegit, i abans d'esborrar demana escriure la seua matrícula. Si estava protegit, en guarda una còpia sencera. El de demostració no es pot suprimir.",
+        "en": "This button removes a record from your computer. Never in one go: it first shows whether the record is protected, and before deleting it asks you to type its record number. If it was protected, a full copy is kept. The demonstration record cannot be deleted."
+      }
+    },
     "cronologia": {
       "icono": "📅",
       "objeto": "[data-mod=\"cronologia\"]",
@@ -691,6 +723,54 @@ var SF_TOUR = {
         "fr": "0d85c94e",
         "ca": "18fa1e3a",
         "en": "2ffb51f3"
+      }
+    },
+    "neumologia": {
+      "icono": "🫁",
+      "objeto": "[data-mod=\"neumologia\"]",
+      "titulo": {
+        "es": "Neumología",
+        "fr": "Pneumologie",
+        "ca": "Pneumologia",
+        "en": "Pulmonology"
+      },
+      "texto": {
+        "es": "La primera de las tarjetas de especialidad. Reúne en una sola página todo lo que concierne al neumólogo: sus consultas, los valores que vigila y los tratamientos. Es lo que se mira antes de la cita.",
+        "fr": "La première des cartes de spécialité. Elle réunit sur une seule page tout ce qui concerne le pneumologue : ses consultations, les valeurs qu'il surveille et les traitements. C'est ce qu'on regarde avant le rendez-vous.",
+        "ca": "La primera de les targetes d'especialitat. Reunix en una sola pàgina tot el que concernix el pneumòleg: les seues consultes, els valors que vigila i els tractaments. És el que es mira abans de la cita.",
+        "en": "The first of the specialty cards. It gathers on a single page everything that concerns the lung specialist: the visits, the values they watch and the treatments. It is what you look at before the appointment."
+      }
+    },
+    "cardiologia": {
+      "icono": "❤️",
+      "objeto": "[data-mod=\"cardiologia\"]",
+      "titulo": {
+        "es": "Cardiología",
+        "fr": "Cardiologie",
+        "ca": "Cardiologia",
+        "en": "Cardiology"
+      },
+      "texto": {
+        "es": "La misma página, vista por el cardiólogo. Arriba está lo que el médico quiere saber primero: lo que ha pasado desde la última consulta — urgencias, ingresos, valores fuera de lo normal, medicamentos nuevos o terminados.",
+        "fr": "La même page, vue par le cardiologue. En haut se trouve ce que le médecin veut savoir d'abord : ce qui s'est passé depuis la dernière consultation — urgences, hospitalisations, valeurs hors norme, médicaments nouveaux ou arrêtés.",
+        "ca": "La mateixa pàgina, vista pel cardiòleg. Dalt està el que el metge vol saber primer: el que ha passat des de l'última consulta — urgències, ingressos, valors fora del normal, medicaments nous o acabats.",
+        "en": "The same page, as the heart specialist sees it. At the top is what the doctor wants to know first: what has happened since the last visit — emergencies, hospital stays, values out of range, medicines started or stopped."
+      }
+    },
+    "neurologia": {
+      "icono": "🧠",
+      "objeto": "[data-mod=\"neurologia\"]",
+      "titulo": {
+        "es": "Neurología",
+        "fr": "Neurologie",
+        "ca": "Neurologia",
+        "en": "Neurology"
+      },
+      "texto": {
+        "es": "Y la del neurólogo. Como las otras, prepara una hoja para llevar a la cita, y usted decide si lleva el nombre del paciente. Estas páginas solo leen el expediente: no cambian nada en él.",
+        "fr": "Et celle du neurologue. Comme les autres, elle prépare une fiche à apporter au rendez-vous, et c'est vous qui décidez si elle porte le nom du patient. Ces pages ne font que lire le dossier : elles n'y changent rien.",
+        "ca": "I la del neuròleg. Com les altres, prepara un full per a portar a la cita, i vosté decidix si porta el nom del pacient. Estes pàgines només lligen l'expedient: no hi canvien res.",
+        "en": "And the neurologist's. Like the others, it prepares a sheet to take to the appointment, and you decide whether it carries the patient's name. These pages only read the record: they change nothing in it."
       }
     },
     "informe": {
@@ -989,10 +1069,10 @@ var SF_TOUR = {
         "en": "Assisted, free"
       },
       "texto": {
-        "es": "Para leer un informe en PDF sin pagar nada: el texto se lleva a Claude a mano, y se trae su respuesta. Cuesta un poco más de tiempo, y nada de dinero.",
-        "fr": "Pour lire un rapport PDF sans rien payer : on porte le texte à Claude à la main, et on rapporte sa réponse. Cela coûte un peu plus de temps, et pas d'argent.",
-        "ca": "Per llegir un informe en PDF sense pagar res: el text es porta a Claude a mà. Costa una mica més de temps.",
-        "en": "To read a PDF report without paying: the text is taken to Claude by hand, and the answer brought back. A little more time, no money."
+        "es": "Para leer un informe en PDF sin pagar nada: el texto se lleva a la IA a mano, y se trae su respuesta. Cuesta un poco más de tiempo, y nada de dinero.",
+        "fr": "Pour lire un rapport PDF sans rien payer : on porte le texte à l'IA à la main, et on rapporte sa réponse. Cela coûte un peu plus de temps, et pas d'argent.",
+        "ca": "Per llegir un informe en PDF sense pagar res: el text es porta a la IA a mà. Costa una mica més de temps.",
+        "en": "To read a PDF report without paying: the text is taken to the AI by hand, and the answer brought back. A little more time, no money."
       },
       "grabado": {
         "es": "4e97857a",
@@ -1011,10 +1091,10 @@ var SF_TOUR = {
         "en": "Automatic reading"
       },
       "texto": {
-        "es": "Con un acceso de pago a Claude, la inteligencia artificial de Anthropic, los PDF se leen solos. De pago quiere decir: se abre una cuenta en Anthropic, se depositan unos euros, y cada documento leído consume una pequeña parte. Los valores, los tratamientos y los eventos se colocan en su sitio — y lo leído se puede revisar siempre antes de darlo por bueno.",
-        "fr": "Avec un accès payant à Claude, l'intelligence artificielle d'Anthropic, les PDF se lisent tout seuls. Payant veut dire : on ouvre un compte chez Anthropic, on y dépose quelques euros, et chaque document lu en consomme une petite part. Les valeurs, les traitements et les événements se rangent à leur place — et ce qui a été lu peut toujours être revu avant d'être tenu pour bon.",
-        "ca": "Amb un accés de pagament a Claude, la intel·ligència artificial d'Anthropic, els PDF es lligen sols. De pagament vol dir: s'obri un compte en Anthropic, s'hi deposen uns euros, i cada document llegit en consumix una xicoteta part.",
-        "en": "With paid access to Claude, Anthropic's artificial intelligence, PDFs read themselves. Paid means: you open an account with Anthropic, deposit a few euros, and each document read uses up a small part of it. What was read can always be reviewed before it is accepted."
+        "es": "Con un acceso de pago a una IA, los PDF se leen solos. De pago quiere decir: se abre una cuenta con el proveedor de la IA, se depositan unos euros, y cada documento leído consume una pequeña parte. Los valores, los tratamientos y los eventos se colocan en su sitio — y lo leído se puede revisar siempre antes de darlo por bueno.",
+        "fr": "Avec un accès payant à une IA, les PDF se lisent tout seuls. Payant veut dire : on ouvre un compte chez le fournisseur de l'IA, on y dépose quelques euros, et chaque document lu en consomme une petite part. Les valeurs, les traitements et les événements se rangent à leur place — et ce qui a été lu peut toujours être revu avant d'être tenu pour bon.",
+        "ca": "Amb un accés de pagament a una IA, els PDF es lligen sols. De pagament vol dir: s'obri un compte amb el proveïdor de la IA, s'hi deposen uns euros, i cada document llegit en consumix una xicoteta part.",
+        "en": "With paid access to an AI, PDFs read themselves. Paid means: you open an account with the AI provider, deposit a few euros, and each document read uses up a small part of it. What was read can always be reviewed before it is accepted."
       },
       "grabado": {
         "es": "a310f19d",
@@ -1130,7 +1210,9 @@ var SF_TOUR = {
       "voz": "oscar",
       "pasos": [
         "elegir",
+        "candado",
         "boton_nuevo",
+        "suprimir",
         "abrir"
       ]
     },
@@ -1227,6 +1309,9 @@ var SF_TOUR = {
         "glosario",
         "cronologia",
         "resumen",
+        "neumologia",
+        "cardiologia",
+        "neurologia",
         "informe",
         "curvas",
         "tratamientos",

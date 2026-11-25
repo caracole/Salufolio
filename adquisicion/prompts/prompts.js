@@ -9,7 +9,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_PROMPTS = window.SF_PROMPTS = {
  "_doctrina": "LOS PROMPTS VIVEN AQUÍ, FUERA DEL CÓDIGO (P-H, 11/08/2026).\n\nEl 11/08 el prompt estaba metido en el template literal de un .js: se\ncargó una versión equivocada y nadie lo vio. Si hubiera sido un .txt\naparte, habría bastado con cambiar el fichero.\n\nLos tres programas de adquisición —manual, asistida, automática— leen\nesta tabla. Cada uno toma el prompt que le conviene.",
- "version": "2026.11.04-10:32:58",
+ "version": "2026.11.24-17:55:18",
  "carpeta": "./prompts/",
  "prompts": [
   {
@@ -37,9 +37,10 @@ var SF_PROMPTS = window.SF_PROMPTS = {
     "mediciones",
     "medicamentos",
     "eventos",
+    "antecedentes",
     "dudas"
    ],
-   "_cambio": "13/11/2026 : mediciones[].valor siempre, texto, nota, normas {para, min, max, texto, rango, vigencia} ; fecha de la toma ; resultado en palabras ; medida no hecha. — 04/11/2026 : medicamentos[].principio_activo, atc, categoria. — 03/11/2026 : documento.servicio sin planta, documento.unidad, documento.firmante {nombre, rol}, medicamentos[].prescriptor (tablas de referencia del .sf).",
+   "_cambio": "24/11/2026 : antecedentes[] {texto, codigo, codificacion, estado, fecha, fecha_fin, categoria} — el bloque de antecedentes y las listas de problemas ya no van a eventos. — 13/11/2026 : mediciones[].valor siempre, texto, nota, normas {para, min, max, texto, rango, vigencia} ; fecha de la toma ; resultado en palabras ; medida no hecha. — 04/11/2026 : medicamentos[].principio_activo, atc, categoria. — 03/11/2026 : documento.servicio sin planta, documento.unidad, documento.firmante {nombre, rol}, medicamentos[].prescriptor (tablas de referencia del .sf).",
    "variable": "SF_PROMPT_EXTRACCION"
   },
   {

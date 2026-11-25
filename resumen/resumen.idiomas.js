@@ -1,5 +1,5 @@
 /* Los textos de Resumen — en su propia carpeta, como todo lo suyo.
-   Versión 2026.11.17-16:21:23 */
+   Versión 2026.11.25-17:41:43 */
 var SF_TEXTOS = window.SF_TEXTOS = {
   "_doctrina": "Los textos de ESTE programa, en su propia carpeta (cloisonnement de P-H). Lo que es comun esta en ../comun/idiomas-datos.js",
   "textos": {
@@ -37,7 +37,17 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "err_motor": "El resumen ha tropezado :",
       "pn_tip_color": "Clic : elegir el color",
       "pn_color_defecto": "Color de origen",
-      "pn_aj_buscar": "Buscar…"
+      "pn_aj_buscar": "Buscar…",
+      "pn_tip_fila": "Clic : el texto completo",
+      "pn_tip_doc": "Abrir el documento de origen",
+      "pn_sin_texto": "(sin texto)",
+      "pn_tip_curva": "Clic : la curva",
+      "pn_tip_punto": "Pulsar un punto para ver su documento",
+      "comoleer_tit": "CÓMO LEER",
+      "comoleer_ve_tit": "Lo que se ve:",
+      "comoleer_ve": "Cuatro cuadros para ver el expediente de un vistazo: los últimos pasos por urgencias, ingresos y cada especialidad; la actividad de cada año; los últimos valores, con una flecha frente al valor anterior y su curva; y los tratamientos en curso.",
+      "comoleer_hace_tit": "Lo que se puede hacer:",
+      "comoleer_hace": "Un clic en un paso enseña su texto; su 📄 abre el documento. Un clic en un valor enseña su curva, y un clic en un punto de la curva abre su documento. El ⚙ elige los valores que se enseñan. Un clic en un color de la leyenda lo cambia. El 🖨 imprime el resumen."
     },
     "fr": {
       "tab_situacion": "📋 Situation clinique actuelle",
@@ -73,7 +83,17 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "err_motor": "Le résumé a trébuché :",
       "pn_tip_color": "Clic : choisir la couleur",
       "pn_color_defecto": "Couleur d'origine",
-      "pn_aj_buscar": "Chercher…"
+      "pn_aj_buscar": "Chercher…",
+      "pn_tip_fila": "Clic : le texte complet",
+      "pn_tip_doc": "Ouvrir le document d'origine",
+      "pn_sin_texto": "(sans texte)",
+      "pn_tip_curva": "Clic : la courbe",
+      "pn_tip_punto": "Cliquer sur un point pour afficher le document",
+      "comoleer_tit": "COMMENT LIRE",
+      "comoleer_ve_tit": "Ce qu'on voit :",
+      "comoleer_ve": "Quatre cadres pour voir le dossier d'un coup d'œil : les derniers passages aux urgences, en hospitalisation et dans chaque spécialité ; l'activité de chaque année ; les dernières valeurs, avec une flèche par rapport à la valeur précédente et leur courbe ; et les traitements en cours.",
+      "comoleer_hace_tit": "Ce qu'on peut faire :",
+      "comoleer_hace": "Un clic sur un passage montre son texte ; son 📄 ouvre le document. Un clic sur une valeur montre sa courbe, et un clic sur un point de la courbe ouvre son document. Le ⚙ choisit les valeurs affichées. Un clic sur une couleur de la légende la change. Le 🖨 imprime le résumé."
     },
     "ca": {
       "tab_situacion": "📋 Situació clínica actual",
@@ -109,7 +129,17 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "err_motor": "El resum ha ensopegat :",
       "pn_tip_color": "Clic : triar el color",
       "pn_color_defecto": "Color d'origen",
-      "pn_aj_buscar": "Cercar…"
+      "pn_aj_buscar": "Cercar…",
+      "pn_tip_fila": "Clic : el text complet",
+      "pn_tip_doc": "Obrir el document d'origen",
+      "pn_sin_texto": "(sense text)",
+      "pn_tip_curva": "Clic : la corba",
+      "pn_tip_punto": "Prémer un punt per a veure el seu document",
+      "comoleer_tit": "COM LLEGIR",
+      "comoleer_ve_tit": "El que es veu:",
+      "comoleer_ve": "Quatre quadres per a veure l'expedient d'una ullada: els últims passos per urgències, ingressos i cada especialitat; l'activitat de cada any; els últims valors, amb una fletxa respecte al valor anterior i la seua corba; i els tractaments en curs.",
+      "comoleer_hace_tit": "El que es pot fer:",
+      "comoleer_hace": "Un clic en un pas mostra el seu text; el seu 📄 obri el document. Un clic en un valor mostra la seua corba, i un clic en un punt de la corba obri el seu document. El ⚙ tria els valors que es mostren. Un clic en un color de la llegenda el canvia. El 🖨 imprimeix el resum."
     },
     "en": {
       "tab_situacion": "📋 Current clinical situation",
@@ -145,7 +175,17 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "err_motor": "The summary stumbled:",
       "pn_tip_color": "Click: choose the colour",
       "pn_color_defecto": "Original colour",
-      "pn_aj_buscar": "Search…"
+      "pn_aj_buscar": "Search…",
+      "pn_tip_fila": "Click: the full text",
+      "pn_tip_doc": "Open the original document",
+      "pn_sin_texto": "(no text)",
+      "pn_tip_curva": "Click: the curve",
+      "pn_tip_punto": "Click a point to show its document",
+      "comoleer_tit": "HOW TO READ",
+      "comoleer_ve_tit": "What you see:",
+      "comoleer_ve": "Four frames to see the record at a glance: the latest visits to the emergency room, hospital stays and each specialty; the activity of each year; the latest values, with an arrow against the previous value and their curve; and the current treatments.",
+      "comoleer_hace_tit": "What you can do:",
+      "comoleer_hace": "Clicking a visit shows its text; its 📄 opens the document. Clicking a value shows its curve, and clicking a point of the curve opens its document. The ⚙ chooses the values shown. Clicking a colour in the legend changes it. The 🖨 prints the summary."
     }
   }
 };
