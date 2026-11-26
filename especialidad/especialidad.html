@@ -72,6 +72,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,syst
 /* étape 2 (P-H, 05/11/2026) : el comentario de la IA, las preguntas para el médico */
 .es-ia{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
 .es-ia-txt{font-size:12.5px;line-height:1.55}
+.es-ia-sep{margin-top:8px;border-top:1px solid var(--border);padding-top:8px}
 .es-ia-txt .sf-ia-dos{display:grid;grid-template-columns:1fr;gap:8px}.es-ia-txt .sf-ia-dos>div{border:1px solid var(--border);border-radius:6px;padding:6px 8px}
 .es-ia-txt .sf-ia-tit{margin:4px 0 2px;font-weight:700;color:var(--accent)}
 .es-ia-pie{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:var(--tam-min,11px);color:var(--muted);margin-top:6px}
@@ -123,6 +124,10 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,syst
 <script src="../comun/especialidades.js"></script>
 <script src="../comun/prompt-comentario-curva.js"></script>
 <script src="../comun/prompt-comentario-especialidad.js"></script>
+<!-- los prompts de especialista (P-H, 25/11/2026) : la página no puede ir a buscar un fichero por su nombre, se cargan aquí ; la tabla comun/especialidades.js (« ficha.prompt ») dice cuál se toma -->
+<script src="../comun/prompt-neumo.js"></script>
+<script src="../comun/prompt-cardio.js"></script>
+<script src="../comun/prompt-neuro.js"></script>
 <script src="../comun/modelos-ia.js"></script>
 <script src="../comun/comentario-ia.js"></script>
 <script src="especialidad.js"></script>
@@ -134,7 +139,11 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,syst
 <script>
 /* ═════════════════════════════════════════════════════════════════════
    ESPECIALIDAD — programa autónomo de Salufolio V2
-   Versión 2026.11.24-16:18:47
+   2026.11.26-11:13 — el botón de la IA pasa ARRIBA, antes del comentario (P-H)
+   Versión 2026.11.26-11:16:50
+   (26/11/2026 : P-H — el botón de la IA está SIEMPRE : sin comentario, lo pide ; si los datos han cambiado, lo vuelve a pedir ;
+    si nada ha cambiado, avisa que no hace falta y deja elegir : volver a consultar o conservar.)
+   (25/11/2026 : P-H — el comentario de la IA en forma de anamnesis ; al prompt general se añade el del especialista, « ficha.prompt ».)
    (10/11/2026 : P-H — « Seguimiento en … desde … » con los médicos ; cada especialidad de « Otras consultas » se abre con un clic ;
     la burbuja de las pastillas dice que el color es el de la especialidad ; « Preparar la consulta » se suelta en una ventana
     y vuelve a su sitio al cerrarla ; el médico en cada consulta ; « desde » ya no se repite ; la nota de la IA sin « preparado… preparar ».)
@@ -606,25 +615,50 @@ function _esEntrada(R){
   const F = R.esp.ficha || {}, max = P.puntos_max || 10;
   const series = (F.parametros || []).filter(p => R.S[p.k]).map(p => { const L = _esEtiqEs(p.k);
     return { etiqueta: L[0], unidad: L[1], ref: p.normal || null, desc: '', puntos: R.S[p.k].slice(-max).map(x => ({ x: x[0], y: x[1] })) }; });
-  return { acontecimientos: ev.join('\n') || (E.nada || '—'), medicacion: med.join('\n') || (E.nada || '—'), series: series };
+  return { acontecimientos: ev.join('\n') || (E.nada || '—'), medicacion: med.join('\n') || (E.nada || '—'), series: series,
+           demanda: (P.version || '') + '|' + _esEspecialista(R.esp) };   /* si el prompt cambia, el comentario guardado ya no corresponde : se puede volver a pedir */
+}
+/* EL PROMPT DEL ESPECIALISTA (P-H, 25/11/2026 : « on prend le prompt_medico (général) auquel on ajoute le prompt spécialiste ») :
+   « ficha.prompt » de la especialidad nombra el suyo ; sin él — o si su fichero falta — el hueco queda vacío y va el general solo */
+function _esEspecialista(esp){
+  const n = ((esp && esp.ficha) || {}).prompt, X = n ? (window.SF_PROMPT_ESPECIALISTA || {})[n] : null;
+  if (!X || !X.texto) return '';
+  return ((window.SF_PROMPT_COMENTARIO_ESPECIALIDAD || {}).especialista_cabecera || '\n') + X.texto + '\n';
 }
 /* las etiquetas EN ESPAÑOL para el prompt (la lengua de la respuesta la dice {lengua}) */
 function _esNomEs(e){ const t = (e && e.etiqueta) || {}; return t.es || (e && e.id) || ''; }
 function _esEtiqEs(k){ const P = ((window.SF_SINONIMOS_PARAMETROS || {}).parametros || {})[k] || {}; return [((P.etiqueta || {}).es) || k, P.unidad || '']; }
 function _esHuella(R){ try { const s = JSON.stringify([R.desde, _esEntrada(R)]); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); } catch (e) { return ''; } }
-async function esPideIA(){
+/* EL BOTÓN DE LA IA, SIEMPRE (P-H, 26/11/2026 : « je laisserai le bouton — un clic : si rien n'a été fait on lance l'IA ;
+   si par contre ce n'est pas nécessaire on avertit : soit on relance, soit on conserve ») :
+     · sin comentario            → se pide ;
+     · los datos han cambiado    → se vuelve a pedir ;
+     · nada ha cambiado          → una ventanita lo dice y deja elegir. La página no puede saberlo todo
+       (la edad, la casilla de los diagnósticos no entran en la huella) : quien decide es el usuario. */
+function _esIAAlDia(){ const m = _esMemo(); return !!(m && m.texto && _ES && !(m.huella && m.huella !== _ES.huella)); }
+function _esIAEtiqueta(){ const m = _esMemo(); return m && m.texto ? '🔄 ' + txe('es_ia_act') : '🧠 ' + txe('es_ia_btn'); }
+function esIAPregunta(){
+  const v = MF.ventana('🧠 ' + _esEsc(txe('es_ia_aldia_tit')), '<p style="margin:0 0 10px;line-height:1.5">' + _esEsc(txe('es_ia_aldia')) + '</p>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button class="es-btn" id="es-ia-si">🔄 ' + _esEsc(txe('es_ia_aldia_si')) + '</button>'
+    + '<button class="es-btn" id="es-ia-no" style="border-color:var(--accent);font-weight:700">' + _esEsc(txe('es_ia_aldia_no')) + '</button></div>', { ancho: '440px' });
+  const c = v.caja;
+  c.querySelector('#es-ia-no').onclick = function(){ v.cierra(); };
+  c.querySelector('#es-ia-si').onclick = function(){ v.cierra(); esPideIA(true); };
+}
+async function esPideIA(forzar){
   if (!_ES) return;
   if (!(MF.claveIA && MF.claveIA())) { MF.pideClave(function(){ _esIA(); }); return; }
+  if (forzar !== true && _esIAAlDia()) { esIAPregunta(); return; }
   const b = document.getElementById('es-ia-btn'); if (b) { b.disabled = true; b.textContent = '⏳ ' + SF_COMENTARIO_IA.tx('consultando'); }
   const P = window.SF_PROMPT_COMENTARIO_ESPECIALIDAD, x = _esEntrada(_ES), E = (P && P.etiquetas) || {};
   try {
     const r = await SF_COMENTARIO_IA.pide(_DATOS, x.series, { prompt: P, huecos: { especialidad: _esNomEs(_ES.esp),
       desde: _ES.ult ? (E.desde || 'desde el {f}').replace('{f}', _ES.ult) : (E.sin_consulta || 'sin consulta previa : los últimos {m} meses').replace('{m}', _esCfg().meses_sin_visita),
-      acontecimientos: x.acontecimientos, medicacion: x.medicacion } });
+      acontecimientos: x.acontecimientos, medicacion: x.medicacion, especialista: _esEspecialista(_ES.esp) } });
     SF_COMENTARIO_IA.guarda(_esMat(), _esClaveMemo(), { texto: r.texto, modelo: r.modelo, fecha: r.fecha, huella: _ES.huella, enviado: SF_COMENTARIO_IA.resumen(_DATOS) });
     _esIA(); _esSug();
   } catch (err) {
-    if (b) { b.disabled = false; b.textContent = '🧠 ' + txe('es_ia_btn'); }
+    if (b) { b.disabled = false; b.textContent = _esIAEtiqueta(); }
     const z = document.getElementById('es-ia-btn');
     if (z && z.parentNode) { const a = document.createElement('div'); a.className = 'es-ia-aviso'; a.textContent = '⚠ ' + SF_COMENTARIO_IA.tx('error', { msg: err.message }); z.parentNode.appendChild(a); }
   }
@@ -649,14 +683,15 @@ function _esIA(){
   const z = document.getElementById('es-prep-ia'); if (!z || !window.SF_COMENTARIO_IA || !_ES) return;
   const memo = _esMemo(), clave = MF.claveIA ? MF.claveIA() : '', cambio = memo && memo.huella && memo.huella !== _ES.huella;
   let h = '<div class="es-sub">' + _esEsc(txe('es_ia_ve')) + '</div>';
-  if (memo && memo.texto) {
-    h += '<div class="es-ia-txt">' + SF_COMENTARIO_IA.formatea(_esSinPreguntas(memo.texto)) + '</div><div class="es-ia-pie"><span>' + _esEsc(txe('es_ia_nota', { f: _esSinSeg(memo.fecha) })) + '</span></div>';
-    if (cambio) h += '<div class="es-ia-aviso">⚠ ' + _esEsc(txe('es_ia_aviso')) + '</div>';
-  }
+  /* P-H, 26/11/2026 : el botón SIEMPRE, y ARRIBA — antes del comentario, para no tener que recorrerlo para encontrarlo */
   if (!clave) h += '<div class="es-ia-ctx">💡 ' + _esEsc(MF.textoClave ? MF.textoClave('invita') : '') + ' <a href="#" onclick="MF.pideClave(function(){ _esIA(); });return false;" style="color:var(--accent)">🔑 ' + _esEsc(MF.textoClave ? MF.textoClave('poner') : '') + '</a></div>';
-  else if (!memo || !memo.texto || cambio)
+  else
     h += '<div class="es-ia-ctx">' + SF_COMENTARIO_IA.lineaContexto(_DATOS) + '<div style="margin-top:3px">' + _esEsc(txe('es_ia_envia_mas')) + '</div></div>'
-       + '<div class="es-ia-pie"><button id="es-ia-btn" class="es-btn" onclick="esPideIA()">' + (memo && memo.texto ? '🔄 ' + _esEsc(txe('es_ia_act')) : '🧠 ' + _esEsc(txe('es_ia_btn'))) + '</button><span>' + _esEsc(SF_COMENTARIO_IA.tx('se_guarda')) + '</span></div>';
+       + '<div class="es-ia-pie"><button id="es-ia-btn" class="es-btn" onclick="esPideIA()">' + _esEsc(_esIAEtiqueta()) + '</button><span>' + _esEsc(SF_COMENTARIO_IA.tx('se_guarda')) + '</span></div>';
+  if (memo && memo.texto) {
+    if (cambio) h += '<div class="es-ia-aviso">⚠ ' + _esEsc(txe('es_ia_aviso')) + '</div>';
+    h += '<div class="es-ia-txt es-ia-sep">' + SF_COMENTARIO_IA.formatea(_esSinPreguntas(memo.texto)) + '</div><div class="es-ia-pie"><span>' + _esEsc(txe('es_ia_nota', { f: _esSinSeg(memo.fecha) })) + '</span></div>';
+  }
   z.innerHTML = h;
 }
 function _esPregLee(){ const q = _DATOS && _DATOS.preguntas_consulta; return (q && q[_ESP_ID]) || null; }

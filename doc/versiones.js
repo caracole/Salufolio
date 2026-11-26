@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.11.25-18:08:15
+   escrito por herramientas/versiones.py el 2026.11.26-11:21:15
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.11.25-18:08:15",
+ "_ultima_pasada": "2026.11.26-11:21:15",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -2663,8 +2663,8 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-13:06:38"
   },
   "comun/especialidades.js": {
-   "suma": "9388759ac031",
-   "version": "2026.11.10-15:56:30"
+   "suma": "4b460dd3663d",
+   "version": "2026.11.26-09:47:29"
   },
   "comun/espera.idiomas.js": {
    "suma": "573a332200a9",
@@ -2735,6 +2735,10 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "suma": "fc9d018cc9a3",
    "version": "2026.11.03-17:42:20"
   },
+  "comun/prompt-cardio.js": {
+   "suma": "43a08119d0dd",
+   "version": "2026.11.25-20:16:37"
+  },
   "comun/prompt-comentario-anio.js": {
    "suma": "1dfc0ee04831",
    "version": "2026.11.05-12:30:12"
@@ -2744,8 +2748,16 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-15:28:03"
   },
   "comun/prompt-comentario-especialidad.js": {
-   "suma": "4fbb5a9db17a",
-   "version": "2026.11.05-18:02:52"
+   "suma": "0c14d5249350",
+   "version": "2026.11.25-20:16:37"
+  },
+  "comun/prompt-neumo.js": {
+   "suma": "e15f88f85353",
+   "version": "2026.11.25-20:16:37"
+  },
+  "comun/prompt-neuro.js": {
+   "suma": "92d277631b0d",
+   "version": "2026.11.25-20:16:37"
   },
   "comun/salufolio.css": {
    "suma": "6761a545aaa8",
@@ -3268,23 +3280,23 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   },
   "especialidad/cardiologia.js": {
    "suma": "16392a2d8282",
-   "version": "2026.11.24-16:18:47"
+   "version": "2026.11.26-11:16:50"
   },
   "especialidad/especialidad.help.html": {
    "suma": "9060065072a1",
    "version": "2026.11.05-20:12:21"
   },
   "especialidad/especialidad.html": {
-   "suma": "31c637cb0872",
-   "version": "2026.11.24-16:18:47"
+   "suma": "503de9868c9a",
+   "version": "2026.11.26-11:16:50"
   },
   "especialidad/especialidad.idiomas.js": {
-   "suma": "04bcace85862",
-   "version": "2026.11.17-09:58:06"
+   "suma": "43f06b4bce74",
+   "version": "2026.11.26-11:16:50"
   },
   "especialidad/especialidad.js": {
    "suma": "29f8ef103462",
-   "version": "2026.11.24-16:18:47"
+   "version": "2026.11.26-11:16:50"
   },
   "especialidad/index.html": {
    "suma": "105f870e0613",
@@ -3292,11 +3304,11 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   },
   "especialidad/neumologia.js": {
    "suma": "b716f2fc46e8",
-   "version": "2026.11.24-16:18:47"
+   "version": "2026.11.26-11:16:50"
   },
   "especialidad/neurologia.js": {
    "suma": "e2c93db6b04f",
-   "version": "2026.11.24-16:18:47"
+   "version": "2026.11.26-11:16:50"
   },
   "farmacovigilancia/farmacovigilancia.html": {
    "suma": "b9640c688345",

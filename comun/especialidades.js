@@ -1,5 +1,6 @@
 /* LAS ESPECIALIDADES — /Salufolio/comun/especialidades.js
-   Versión 2026.11.10-15:56:30
+   Versión 2026.11.26-09:47:29
+   (25/11/2026 : « ficha.prompt » — el prompt del especialista que se añade al general, P-H.)
    (10/11/2026 : Cardiología — los parados por interacción se enseñan — P-H.)
    (10/11/2026 : Pfeiffer y Lawton en la ficha de Neurología — P-H.)
    (05/11/2026 : « ficha » de Neurología.)
@@ -10,7 +11,7 @@
    servicios : expresión buscada en el TIPO del acontecimiento y en el SERVICIO de su procedencia, por « orden » (urgencias 1, ingresos 2) ;
    palabras : en el título y el texto, solo si nada respondió ; por_defecto : la línea de lo demás. Una especialidad nueva : una entrada más. */
 var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
- "version": "2026.11.10-15:56:30",
+ "version": "2026.11.26-09:47:29",
  "especialidades": [
   {
    "id": "vacunas",
@@ -78,6 +79,7 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
    "palabras": "HIPERTENS|cardio|\\.FA\\b|fibrilaci[oó]n|RIVAROXABAN|DOLOR TOR[AÁ]C|tensi[oó]n|ECG|arritmia",
    "ficha": {
     "icono": "❤️",
+    "prompt": "prompt-cardio",
     "parametros": [
      {
       "k": "TA_sys",
@@ -243,7 +245,8 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
    "color": "#c0392b",
    "servicios": "urgenc",
    "palabras": "Urgencias|URGENCI|urgencia",
-   "orden": 1
+   "orden": 1,
+   "uno_por_dia": true
   },
   {
    "id": "hospitalizaciones",
@@ -255,7 +258,8 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
    },
    "color": "#4a8fe0",
    "servicios": "\\bingreso\\b|hospitaliz",
-   "orden": 2
+   "orden": 2,
+   "uno_por_dia": true
   },
   {
    "id": "neumologia",
@@ -270,6 +274,7 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
    "palabras": "NEUMOL|APNEA|bronq|EPOC|ASMA|pulmon",
    "ficha": {
     "icono": "🫁",
+    "prompt": "prompt-neumo",
     "parametros": [
      {
       "k": "SpO2",
@@ -387,6 +392,7 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
    "palabras": "NEUROLOG|NEUROF|cefalea|migrañ|VÉRTIGO|MAREO",
    "ficha": {
     "icono": "🧠",
+    "prompt": "prompt-neuro",
     "parametros": [
      {
       "k": "canadiense",
@@ -577,5 +583,5 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
  ],
  "_registros": "Las tablas datadas del .sf que dan pavés al gantt y al resumen (P-H, 05/11/2026) : cada fila {fecha, codigo, pdf_id} se vuelve un acontecimiento de la línea « especialidad », con el nombre de su « catalogo » del expediente. Las dos líneas nuevas van delante : sus palabras se miran antes que las de las demás. solo_titulo : sus palabras se buscan solo en el título (el texto de una historia clínica habla de vacunas sin serlo). uno_por_dia : dos documentos que citan la misma vacuna el mismo día cuentan una vez.",
  "_siempre": "siempre : la línea se enseña aunque el expediente no tenga nada, abajo, con su título en gris (P-H, 05/11/2026 : « ça évitera des questions »).",
- "_ficha": "« ficha » (P-H, 05/11/2026 ; « parados_mostrar_si » 10/11/2026) : lo que muestra la tarjeta de la especialidad (programa especialidad/) — icono ; parametros : clave única (comun/sinonimos-parametros.js) y su normal [bajo, alto] (null = sin límite) ; medicamentos : expresión buscada en el nombre y el principio activo."
+ "_ficha": "« ficha » (P-H, 05/11/2026 ; « parados_mostrar_si » 10/11/2026) : lo que muestra la tarjeta de la especialidad (programa especialidad/) — icono ; parametros : clave única (comun/sinonimos-parametros.js) y su normal [bajo, alto] (null = sin límite) ; medicamentos : expresión buscada en el nombre y el principio activo. ; prompt (P-H, 25/11/2026) : el nombre del prompt del especialista (comun/prompt-neumo.js…) que se añade al prompt general del comentario de la IA ; sin él, el general solo."
 };

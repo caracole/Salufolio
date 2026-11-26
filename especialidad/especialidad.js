@@ -10,7 +10,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "especialidad",
-  "version": "2026.11.24-16:18:47",
+  "version": "2026.11.26-11:16:50",
   "programa": "especialidad.html",
   "lanzador": "../casa/casa.js",
   "icono": "🩺",

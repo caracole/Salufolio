@@ -2,7 +2,7 @@
    Lo que la página muestra vive en comun/especialidades.js (« ficha » de « cardiologia »). */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "cardiologia",
-  "version": "2026.11.24-16:18:47",
+  "version": "2026.11.26-11:16:50",
   "programa": "especialidad.html",
   "parametros": "esp=cardiologia",
   "lanzador": "../casa/casa.js",
