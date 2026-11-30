@@ -1,7 +1,7 @@
 /* CORRELACIONES — su configuración */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "correlaciones",
-  "version": "2026.11.05-15:36:20",
+  "version": "2026.11.30-12:36:17",
   "programa": "correlaciones.html",
   "lanzador": "../casa/casa.js",
   "icono": "🔗",
@@ -34,6 +34,13 @@ var SF_CONFIG = window.SF_CONFIG = {
     "en": "Two parameters against each other, to see if they move together. It doesn't say why: it says it's worth a look."
   },
   "_detalle": "Lo que dice la burbuja cuando se pasa por encima de la tarjeta en la casa. Vive aqui, con el programa que describe (P-H, 16/09/2026).",
+  "tarjeta": {
+    "proporcion": 1.667,
+    "proporcion_grande": 3.333
+  },
+  "_tarjeta": "La forma de la gráfica de una tarjeta, ancho ÷ alto (P-H, 30/11/2026) : « proporcion » = tarjeta normal (la de siempre : 300 × 180) ; « proporcion_grande » = tarjeta agrandada por un doble clic, a todo el ancho (más baja en proporción, como en Curvas).",
+  "especialidad_regla": "todas",
+  "_especialidad_regla": "La lista « Especialidad » (P-H, 30/11/2026) : qué correlaciones son de una especialidad. « todas » = todos los parámetros de la correlación están en la ficha de la especialidad (comun/especialidades.js) ; « alguna » = al menos uno. Con las fichas del 30/11/2026 : todas → Cardiología 5, Neumología 1, Neurología 2 ; alguna → 9, 4, 8.",
   "correlaciones": [
    {
     "n": 1,

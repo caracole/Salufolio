@@ -12,6 +12,8 @@ try { if (window.pdfjsLib) { var _sPdf = document.currentScript.previousElementS
 <!-- los sinónimos de los parámetros (P-H, 04/11/2026) : el motor y la tabla -->
 <script src="../comun/equivalencias.js"></script>
 <script src="../comun/sinonimos-parametros.js"></script>
+<!-- las especialidades y sus fichas (P-H, 30/11/2026) : la lista « Especialidad » de la barra -->
+<script src="../comun/especialidades.js"></script>
 <!-- el comentario de la IA (P-H, 04/11/2026) : el prompt fuera del código, la maquinaria común -->
 <script src="../comun/prompt-comentario-curva.js"></script>
 <script src="../comun/modelos-ia.js"></script>
@@ -54,6 +56,23 @@ header .chip{font-size:var(--tam-min,11px);border:1px solid var(--muted);border-
 .cuadro.cerrado .cuadro-cuerpo{display:none}
 .cur-num{position:absolute;right:var(--cur-num-margen,10px);bottom:var(--cur-num-margen-b,6px);font-family:var(--mono);font-size:var(--cur-num-tam,10px);color:var(--muted);opacity:.7;cursor:default}
 .cur-sug{padding:4px 12px;cursor:pointer}.cur-sug:hover{background:var(--surface2)}
+/* la barra de las opciones (búsqueda, especialidad, rúbricas) : FIJA arriba al desplazar la página, como la de
+   Correlaciones (P-H, 30/11/2026 : « le cadre avec les options ne se fixe pas en haut ») */
+#charts-selector{position:sticky;top:0;z-index:var(--z-barra,400);margin:0 0 14px;padding:10px 12px;background:var(--surface);
+                 border:1px solid var(--border);border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+/* la lista « Especialidad » (P-H, 30/11/2026) : de la casa, no la del navegador */
+.cur-esp{position:relative;display:inline-flex;align-items:center;margin:2px 12px 2px 0}
+.cur-esp-btn{cursor:pointer;font-size:var(--tam-min,11px);padding:4px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit}
+.cur-esp-btn.activa{border-color:var(--accent);color:var(--accent);font-weight:600}
+.cur-esp-pop{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:17em;margin-top:4px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:4px 0;font-size:11.5px}
+.cur-esp-pop.abierta{display:block}
+.cur-esp-op{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.cur-esp-op:hover{background:var(--surface2)}
+.cur-esp-op.elegida{color:var(--accent);font-weight:600}
+.cur-esp-op.vacia{color:var(--muted);cursor:default;opacity:.6}
+.cur-esp-op.vacia:hover{background:none}
+.cur-esp-n{margin-left:auto;color:var(--muted);font-weight:400}
+.cur-esp-sep{border-top:1px solid var(--border);margin:4px 0}
 </style>
 </head>
 <body>
@@ -82,7 +101,9 @@ header .chip{font-size:var(--tam-min,11px);border:1px solid var(--muted);border-
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
    CURVAS — programa autónomo de Salufolio V2
-   Versión 2026.11.17-17:47:37
+   Versión 2026.11.30-12:48:23
+   (30/11/2026 : la barra de las opciones se queda FIJA arriba al desplazar la página, como en Correlaciones — P-H.)
+   (30/11/2026 : la lista « Especialidad » — solo las curvas de la ficha de una especialidad, vista de paso — P-H.)
    (10/11/2026 : la burbuja de cada punto dice de dónde viene el valor — MF.procedenciaMedida.)
 
    Extraído de la V1: core-charts-js.js (el motor, con la superposición de
@@ -1441,11 +1462,12 @@ function _busquedaAplica(texto){
       if (!r.length) faltan.push(t.trim()); else if (!g.includes(r[0].k)) g.push(r[0].k); });
     if (g.length) tarjetas.push(g);
   });
+  _espElegida = null;
   _busquedaTexto = texto; _busquedaFaltan = faltan; _busqueda = tarjetas.length ? tarjetas : null;
   buildAllCharts();
   const i = document.getElementById('cur-busca'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
 }
-function _busquedaQuita(){ _busqueda = null; _busquedaTexto = ''; _busquedaFaltan = []; buildAllCharts(); }
+function _busquedaQuita(){ _espElegida = null; _busqueda = null; _busquedaTexto = ''; _busquedaFaltan = []; buildAllCharts(); }
 function _busquedaSugiere(inp){
   const z = document.getElementById('cur-sugiere'); if (!z) return;
   const v = inp.value, m = /[^,+]*$/.exec(v), ult = m ? m[0] : '';
@@ -1457,11 +1479,51 @@ function _busquedaSugiere(inp){
   z.querySelectorAll('.cur-sug').forEach(d => d.onmousedown = e => { e.preventDefault();
     inp.value = v.slice(0, v.length - ult.length) + (/^\s/.test(ult) ? ' ' : '') + d.getAttribute('data-l'); z.style.display = 'none'; inp.focus(); });
 }
+/* ══ LA LISTA « ESPECIALIDAD » (P-H, 30/11/2026 ; idea de Matthieu : « le filtre pourrait être amélioré en fonction
+   de la spécialité — une listbox, on choisit et ça affiche les courbes ») ══
+   Las líneas : las especialidades de comun/especialidades.js que tienen una « ficha » ; sus curvas : los
+   parámetros de esa ficha que tienen datos en el expediente, en el orden de la ficha. Es una VISTA DE PASO,
+   como la búsqueda rápida : la selección habitual no cambia, ✕ vuelve a ella. Nada escrito aquí : ni nombres,
+   ni iconos, ni claves. */
+let _espElegida = null;
+function _espLista(){
+  const E = (window.SF_ESPECIALIDADES && SF_ESPECIALIDADES.especialidades) || [];
+  let lg = 'es'; try { lg = MF.idioma() || 'es'; } catch (e) {}
+  const con = _avecDonnees(loadData());
+  return E.filter(e => e && e.ficha && Array.isArray(e.ficha.parametros) && e.ficha.parametros.length).map(e => {
+    const claves = [...new Set(e.ficha.parametros.map(p => p && p.k).filter(Boolean))];
+    return { id: e.id, icono: e.ficha.icono || '', nombre: (e.etiqueta && (e.etiqueta[lg] || e.etiqueta.es)) || e.id, claves: claves.filter(k => con.includes(k)) };
+  });
+}
+function _espNombre(){ const e = _espLista().find(x => x.id === _espElegida); return e ? ((e.icono ? e.icono + ' ' : '') + e.nombre) : ''; }
+function _espAbre(){ const z = document.getElementById('cur-esp-pop'); if (z) z.classList.toggle('abierta'); }
+/* un clic fuera de la lista, o Escape, la cierra — una sola escucha, puesta una vez */
+document.addEventListener('click', function(e){ const z = document.getElementById('cur-esp-pop'); if (z && z.classList.contains('abierta') && !(e.target.closest && e.target.closest('.cur-esp'))) z.classList.remove('abierta'); });
+document.addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; const z = document.getElementById('cur-esp-pop'); if (z) z.classList.remove('abierta'); });
+function _espElige(id){
+  const e = _espLista().find(x => x.id === id);
+  if (!e || !e.claves.length) return;
+  _espElegida = id; _busquedaTexto = ''; _busquedaFaltan = [];
+  _busqueda = e.claves.map(k => [k]);          /* una tarjeta por curva, en el orden de la ficha */
+  buildAllCharts();
+}
+function _cajaEspecialidad(){
+  const L = _espLista(); if (!L.length) return '';
+  const ops = L.map(e => '<div class="cur-esp-op' + (e.id === _espElegida ? ' elegida' : '') + (e.claves.length ? '' : ' vacia') + '" data-esp="' + _escB(e.id) + '"' +
+      (e.claves.length ? ' onclick="_espElige(\'' + String(e.id).replace(/[^A-Za-z0-9_-]/g, '') + '\')"' : ' data-ptip="' + _escB(trad('esp_sin_datos')) + '"') + '>' +
+      '<span>' + _escB((e.icono ? e.icono + ' ' : '') + e.nombre) + '</span><span class="cur-esp-n">' + e.claves.length + '</span></div>').join('');
+  return '<span class="cur-esp">' +
+    '<button id="cur-esp-btn" class="cur-esp-btn' + (_espElegida ? ' activa' : '') + '" data-ptip="' + _escB(trad('tip_esp')) + '" onclick="_espAbre()">' +
+      _escB(_espElegida ? _espNombre() : trad('esp_btn')) + ' ▾</button>' +
+    '<div id="cur-esp-pop" class="cur-esp-pop">' + ops +
+      (_espElegida ? '<div class="cur-esp-sep"></div><div class="cur-esp-op" data-esp="" onclick="_busquedaQuita()">↩ ' + _escB(trad('esp_habitual')) + '</div>' : '') +
+    '</div></span>';
+}
 function _cajaBusqueda(){
   return '<span style="position:relative;display:inline-flex;align-items:center;gap:4px;margin:2px 12px 2px 0">' +
     '<span data-ptip="' + _escB(trad('tip_buscar')) + '" style="cursor:default">🔍</span>' +
     '<input id="cur-busca" type="search" autocomplete="off" value="' + _escB(_busquedaTexto) + '" placeholder="' + _escB(trad('ph_buscar')) + '" ' +
-    'style="font-size:11px;padding:4px 10px;border-radius:14px;border:1px solid ' + (_busqueda ? 'var(--accent)' : 'var(--border)') + ';background:var(--surface2);color:var(--text);width:22em;max-width:60vw" ' +
+    'style="font-size:11px;padding:4px 10px;border-radius:14px;border:1px solid ' + ((_busqueda && !_espElegida) ? 'var(--accent)' : 'var(--border)') + ';background:var(--surface2);color:var(--text);width:22em;max-width:60vw" ' +
     'onkeydown="if(event.key===\'Enter\'){event.preventDefault();_busquedaAplica(this.value);}else if(event.key===\'Escape\'){_busquedaQuita();}" ' +
     'oninput="_busquedaSugiere(this)" onblur="setTimeout(function(){var z=document.getElementById(\'cur-sugiere\');if(z)z.style.display=\'none\';},150)">' +
     (_busqueda ? '<button onclick="_busquedaQuita()" data-ptip="' + _escB(trad('tip_buscar_quitar')) + '" style="cursor:pointer;font-size:11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);padding:2px 8px">✕</button>' : '') +
@@ -1607,8 +1669,7 @@ function buildAllCharts(data) {
   let bar = document.getElementById('charts-selector');
   if (!bar) {
     bar = document.createElement('div');
-    bar.id = 'charts-selector';
-    bar.style.cssText = 'margin:0 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px';
+    bar.id = 'charts-selector';   /* su estilo, y que se quede fija arriba : en la hoja de la página */
     el.parentNode.insertBefore(bar, el);
   }
   const puce = (g) => {
@@ -1623,8 +1684,8 @@ function buildAllCharts(data) {
         (actif ? 'var(--accent)' : 'var(--border)') + ';border-left:none;background:var(--surface);color:var(--muted)">' +
       (_grupoOuvert === g ? '▴' : '▾') + '</button></span>';
   };
-  let html = '<div style="display:flex;flex-wrap:wrap;align-items:center">' + _cajaBusqueda() + rubriques.map(puce).join('') +
-    '<span style="margin-left:auto;font-size:11px;color:var(--muted)">' + (_busqueda ? trad('buscar_resumen').replace('{n}', _busqueda.length) : trad('resumen_params').replace('{n}', sel.length).replace('{total}', avecDonnees.length)) + '</span></div>';
+  let html = '<div style="display:flex;flex-wrap:wrap;align-items:center">' + _cajaBusqueda() + _cajaEspecialidad() + rubriques.map(puce).join('') +
+    '<span style="margin-left:auto;font-size:11px;color:var(--muted)">' + (_espElegida ? trad(_busqueda && _busqueda.length === 1 ? 'esp_resumen_1' : 'esp_resumen').replace('{e}', _escB(_espNombre())).replace('{n}', _busqueda ? _busqueda.length : 0) : _busqueda ? trad('buscar_resumen').replace('{n}', _busqueda.length) : trad('resumen_params').replace('{n}', sel.length).replace('{total}', avecDonnees.length)) + '</span></div>';
   if (_grupoOuvert && rubriques.includes(_grupoOuvert)) {
     const cles = avecDonnees.filter(k => grupoDe(k) === _grupoOuvert);
     html += '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);display:flex;flex-wrap:wrap;gap:4px 12px">' +
@@ -1839,7 +1900,7 @@ function _comboProposer(div, k1, k2) {   /* au drop : choix de taille (inchangé
         '<button class="btn" style="padding:6px 14px;font-size:12px" onclick="_comboCreer(\'' + k1 + '\',\'' + k2 + '\',\'aqui\')">📍 ' + trad('btn_aqui') + '</button>' +
         '<button class="btn" style="padding:6px 14px;font-size:12px" onclick="_comboCreer(\'' + k1 + '\',\'' + k2 + '\',\'grande\')">⛶ ' + trad('btn_grande') + '</button>' +
       '</div>' +
-      '<button onclick="buildAllCharts()" style="cursor:pointer;font-size:11px;border:none;background:none;color:var(--muted);text-decoration:underline">cancelar</button>' +
+      '<button onclick="buildAllCharts()" style="cursor:pointer;font-size:11px;border:none;background:none;color:var(--muted);text-decoration:underline">' + trad('btn_cancelar') + '</button>' +
     '</div>';
 }
 function _comboCreer(k1, k2, taille) {
@@ -1877,7 +1938,7 @@ function _comboTaille(i) {
   saveChartsCombos(combos); buildAllCharts();
 }
 function _grupoToggle(g) {
-  _busqueda = null; _busquedaTexto = ''; _busquedaFaltan = [];   /* tocar un grupo sale de la búsqueda */
+  _espElegida = null; _busqueda = null; _busquedaTexto = ''; _busquedaFaltan = [];   /* tocar un grupo sale de la búsqueda y de la especialidad */
   const data = loadData();
   const avecDonnees = _avecDonnees(data);
   const cles = avecDonnees.filter(k => grupoDe(k) === g);
@@ -1956,9 +2017,10 @@ function makeComboChart(canvasId, keys, data) {
       borderWidth: (typeof SF_CONFIG !== 'undefined' && SF_CONFIG.grosor_linea) || 2, pointRadius: 5, pointHoverRadius: 7, tension: 0.3, spanGaps: true, fill: false
     };
   });
+  const rejillaC = colorDe('curva_rejilla', 'color', '--border');   /* la rejilla sigue la paleta, como en las curvas simples (30/11/2026) */
   const scales = {
-    x: { grid: { color: '#2a3348' } },
-    y: { position: 'left', grid: { color: '#2a3348' }, ticks: { maxTicksLimit: 5 },
+    x: { grid: { color: rejillaC } },
+    y: { position: 'left', grid: { color: rejillaC }, ticks: { maxTicksLimit: 5 },
          title: { display: true, text: units[0] || '' } }
   };
   if (units.length > 1) scales.y2 = { position: 'right', grid: { drawOnChartArea: false }, ticks: { maxTicksLimit: 5 }, title: { display: true, text: units[1] } };

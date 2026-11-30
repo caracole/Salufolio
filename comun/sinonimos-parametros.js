@@ -1,7 +1,7 @@
 /* LOS SINÓNIMOS DE LOS PARÁMETROS — /Salufolio/comun/sinonimos-parametros.js
-   Versión 2026.11.11-11:39:07 — una tabla, ningún código. Se lee en _leeme. Cada clave lleva su número fijo « n ». */
+   Versión 2026.11.29-16:59:21 — una tabla, ningún código. Se lee en _leeme. Cada clave lleva su número fijo « n ». */
 var SF_SINONIMOS_PARAMETROS = window.SF_SINONIMOS_PARAMETROS = {
- "version": "2026.11.11-11:39:07",
+ "version": "2026.11.29-16:59:21",
  "_leeme": [
   "LOS SINÓNIMOS DE LOS PARÁMETROS — /Salufolio/comun/sinonimos-parametros.js",
   "« Le .sf garde une seule clé par paramètre ; les synonymes vivent dans une table extérieure » (P-H, 28/10/2026). « Il ne faut pas toucher, sauf erreur, à la structure du sf, mais plutôt au niveau des modules » (P-H, 04/11/2026).",
@@ -11,7 +11,8 @@ var SF_SINONIMOS_PARAMETROS = window.SF_SINONIMOS_PARAMETROS = {
   "segun_grupo : un nombre que cambia de sentido según la toma (gasometría o constantes).",
   "partir : un valor « 151/75 » se reparte en dos claves.",
   "ignorar : líneas que la IA leyó como medidas y no lo son.",
-  "curva : false = resultado sin curva (orina, pruebas de virus) ; se ve en la tabla, no en las curvas."
+  "curva : false = resultado sin curva (orina, pruebas de virus) ; se ve en la tabla, no en las curvas.",
+  "ECOCARDIOGRAFÍA (P-H, 27/11/2026, GO del 26/11) : las 20 medidas del informe de ecocardiografía (claves 134 a 153), con los nombres tal como los imprime el hospital y sus variantes de escritura (« Diám. » / « Diam », con o sin acento). Sin valores normales aquí : las normales viven en la ficha de la especialidad. La unidad es la del informe (cm, cm/s)."
  ],
  "equivalencia": {
   "canonico": "_clave",
@@ -2334,6 +2335,411 @@ var SF_SINONIMOS_PARAMETROS = window.SF_SINONIMOS_PARAMETROS = {
    "impresos": [
     "PCR Virus Influenza A/B"
    ]
+  },
+  "eco_dvi_td": {
+   "n": 134,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "VI — diámetro telediastólico",
+    "fr": "VG — diamètre télédiastolique",
+    "ca": "VE — diàmetre telediastòlic",
+    "en": "LV end-diastolic diameter"
+   },
+   "impresos": [
+    "DVItd"
+   ],
+   "buscar": [
+    "DTDVI",
+    "LVEDD",
+    "LVIDd"
+   ]
+  },
+  "eco_dvi_td_idx": {
+   "n": 135,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/m²",
+   "curva": true,
+   "etiqueta": {
+    "es": "VI — diámetro telediastólico indexado",
+    "fr": "VG — diamètre télédiastolique indexé",
+    "ca": "VE — diàmetre telediastòlic indexat",
+    "en": "LV end-diastolic diameter index"
+   },
+   "impresos": [
+    "DVItd index"
+   ]
+  },
+  "eco_siv_td": {
+   "n": 136,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "Septo interventricular (telediástole)",
+    "fr": "Septum interventriculaire (télédiastole)",
+    "ca": "Septe interventricular (telediàstole)",
+    "en": "Interventricular septum (end-diastole)"
+   },
+   "impresos": [
+    "SIVtd"
+   ],
+   "buscar": [
+    "septo",
+    "septum",
+    "IVSd"
+   ]
+  },
+  "eco_ppvi_td": {
+   "n": 137,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "Pared posterior del VI (telediástole)",
+    "fr": "Paroi postérieure du VG (télédiastole)",
+    "ca": "Paret posterior del VE (telediàstole)",
+    "en": "LV posterior wall (end-diastole)"
+   },
+   "impresos": [
+    "PPVItd"
+   ],
+   "buscar": [
+    "pared posterior",
+    "paroi postérieure",
+    "LVPWd"
+   ]
+  },
+  "fevi": {
+   "n": 138,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "%",
+   "curva": true,
+   "etiqueta": {
+    "es": "Fracción de eyección del VI (FEVI)",
+    "fr": "Fraction d'éjection du VG (FEVG)",
+    "ca": "Fracció d'ejecció del VE (FEVE)",
+    "en": "LV ejection fraction (LVEF)"
+   },
+   "impresos": [
+    "FE VI (2C)",
+    "FE VI",
+    "FEVI"
+   ],
+   "buscar": [
+    "fracción de eyección",
+    "fraction d'éjection",
+    "fracció d'ejecció",
+    "ejection fraction",
+    "FEVG",
+    "FEVE",
+    "LVEF",
+    "FE"
+   ]
+  },
+  "eco_vd_basal": {
+   "n": 139,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "VD — diámetro basal",
+    "fr": "VD — diamètre basal",
+    "ca": "VD — diàmetre basal",
+    "en": "RV basal diameter"
+   },
+   "impresos": [
+    "Diám basal VD",
+    "Diam basal VD",
+    "Diam. basal VD",
+    "Diám. basal VD"
+   ]
+  },
+  "eco_vd_basal_idx": {
+   "n": 140,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/m²",
+   "curva": true,
+   "etiqueta": {
+    "es": "VD — diámetro basal indexado",
+    "fr": "VD — diamètre basal indexé",
+    "ca": "VD — diàmetre basal indexat",
+    "en": "RV basal diameter index"
+   },
+   "impresos": [
+    "Diám basal VD index",
+    "Diam basal VD index",
+    "Diam. basal VD index",
+    "Diám. basal VD index"
+   ]
+  },
+  "tapse": {
+   "n": 141,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "TAPSE",
+    "fr": "TAPSE",
+    "ca": "TAPSE",
+    "en": "TAPSE"
+   },
+   "impresos": [
+    "TAPSE"
+   ],
+   "buscar": [
+    "excursión sistólica",
+    "excursion systolique"
+   ]
+  },
+  "eco_s_vd": {
+   "n": 142,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/s",
+   "curva": true,
+   "etiqueta": {
+    "es": "VD — onda S′ (velocidad máxima)",
+    "fr": "VD — onde S′ (vitesse maximale)",
+    "ca": "VD — ona S′ (velocitat màxima)",
+    "en": "RV S′ wave (peak velocity)"
+   },
+   "impresos": [
+    "Vmáx S' VD",
+    "Vmax S' VD",
+    "Vmax S’ VD",
+    "Vmáx S’ VD"
+   ],
+   "buscar": [
+    "onda S",
+    "onde S"
+   ]
+  },
+  "eco_e_mitral": {
+   "n": 143,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/s",
+   "curva": true,
+   "etiqueta": {
+    "es": "Mitral — onda E (velocidad máxima)",
+    "fr": "Mitrale — onde E (vitesse maximale)",
+    "ca": "Mitral — ona E (velocitat màxima)",
+    "en": "Mitral E wave (peak velocity)"
+   },
+   "impresos": [
+    "Vmáx E VM",
+    "Vmax E VM"
+   ],
+   "buscar": [
+    "onda E",
+    "onde E"
+   ]
+  },
+  "eco_a_mitral": {
+   "n": 144,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/s",
+   "curva": true,
+   "etiqueta": {
+    "es": "Mitral — onda A (velocidad máxima)",
+    "fr": "Mitrale — onde A (vitesse maximale)",
+    "ca": "Mitral — ona A (velocitat màxima)",
+    "en": "Mitral A wave (peak velocity)"
+   },
+   "impresos": [
+    "Vmáx A VM",
+    "Vmax A VM"
+   ],
+   "buscar": [
+    "onda A",
+    "onde A"
+   ]
+  },
+  "eco_ea_mitral": {
+   "n": 145,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "",
+   "curva": true,
+   "etiqueta": {
+    "es": "Mitral — relación E/A",
+    "fr": "Mitrale — rapport E/A",
+    "ca": "Mitral — relació E/A",
+    "en": "Mitral E/A ratio"
+   },
+   "impresos": [
+    "E/A VM"
+   ],
+   "buscar": [
+    "E/A"
+   ]
+  },
+  "eco_gp_it": {
+   "n": 146,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "mmHg",
+   "curva": true,
+   "etiqueta": {
+    "es": "Insuficiencia tricuspídea — gradiente máximo",
+    "fr": "Insuffisance tricuspide — gradient maximal",
+    "ca": "Insuficiència tricuspídia — gradient màxim",
+    "en": "Tricuspid regurgitation — peak gradient"
+   },
+   "impresos": [
+    "GP máx IT",
+    "GP max IT"
+   ],
+   "buscar": [
+    "gradiente tricuspídeo",
+    "gradient tricuspide"
+   ]
+  },
+  "eco_vmax_it": {
+   "n": 147,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/s",
+   "curva": true,
+   "etiqueta": {
+    "es": "Insuficiencia tricuspídea — velocidad máxima",
+    "fr": "Insuffisance tricuspide — vitesse maximale",
+    "ca": "Insuficiència tricuspídia — velocitat màxima",
+    "en": "Tricuspid regurgitation — peak velocity"
+   },
+   "impresos": [
+    "Vmáx IT",
+    "Vmax IT"
+   ]
+  },
+  "eco_tac_ap": {
+   "n": 148,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "s",
+   "curva": true,
+   "etiqueta": {
+    "es": "Arteria pulmonar — tiempo de aceleración",
+    "fr": "Artère pulmonaire — temps d'accélération",
+    "ca": "Artèria pulmonar — temps d'acceleració",
+    "en": "Pulmonary artery acceleration time"
+   },
+   "impresos": [
+    "Tiempo acel AP"
+   ],
+   "buscar": [
+    "tiempo de aceleración",
+    "temps d'accélération",
+    "PAAT"
+   ]
+  },
+  "eco_ao_raiz": {
+   "n": 149,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "Aorta — diámetro de la raíz",
+    "fr": "Aorte — diamètre de la racine",
+    "ca": "Aorta — diàmetre de l'arrel",
+    "en": "Aortic root diameter"
+   },
+   "impresos": [
+    "Diám. raíz Ao",
+    "Diam raiz Ao",
+    "Diam raíz Ao",
+    "Diam. raiz Ao",
+    "Diam. raíz Ao",
+    "Diám raíz Ao"
+   ],
+   "buscar": [
+    "raíz aórtica",
+    "racine aortique"
+   ]
+  },
+  "eco_ao_raiz_idx": {
+   "n": 150,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/m²",
+   "curva": true,
+   "etiqueta": {
+    "es": "Aorta — diámetro de la raíz indexado",
+    "fr": "Aorte — diamètre de la racine indexé",
+    "ca": "Aorta — diàmetre de l'arrel indexat",
+    "en": "Aortic root diameter index"
+   },
+   "impresos": [
+    "Diám. raíz Ao index",
+    "Diam raiz Ao index",
+    "Diam raíz Ao index",
+    "Diam. raiz Ao index",
+    "Diam. raíz Ao index",
+    "Diám raíz Ao index"
+   ]
+  },
+  "eco_ao_asc": {
+   "n": 151,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm",
+   "curva": true,
+   "etiqueta": {
+    "es": "Aorta ascendente — diámetro",
+    "fr": "Aorte ascendante — diamètre",
+    "ca": "Aorta ascendent — diàmetre",
+    "en": "Ascending aorta diameter"
+   },
+   "impresos": [
+    "Diám. Ao asc.",
+    "Diam Ao asc.",
+    "Diam. Ao asc.",
+    "Diám Ao asc."
+   ],
+   "buscar": [
+    "aorta ascendente",
+    "aorte ascendante"
+   ]
+  },
+  "eco_ao_asc_idx": {
+   "n": 152,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "cm/m²",
+   "curva": true,
+   "etiqueta": {
+    "es": "Aorta ascendente — diámetro indexado",
+    "fr": "Aorte ascendante — diamètre indexé",
+    "ca": "Aorta ascendent — diàmetre indexat",
+    "en": "Ascending aorta diameter index"
+   },
+   "impresos": [
+    "Diám. Ao asc. index",
+    "Diam Ao asc. index",
+    "Diam. Ao asc. index",
+    "Diám Ao asc. index",
+    "Diám. Ao asc. index (cm/m2)",
+    "Diam Ao asc. index (cm/m2)",
+    "Diam. Ao asc. index (cm/m2)",
+    "Diám Ao asc. index (cm/m2)"
+   ]
+  },
+  "psap": {
+   "n": 153,
+   "grupo": "ECOCARDIOGRAFÍA",
+   "unidad": "mmHg",
+   "curva": true,
+   "etiqueta": {
+    "es": "Presión sistólica de la arteria pulmonar (PsAP)",
+    "fr": "Pression artérielle pulmonaire systolique (PAPs)",
+    "ca": "Pressió sistòlica de l'artèria pulmonar (PsAP)",
+    "en": "Systolic pulmonary artery pressure (sPAP)"
+   },
+   "impresos": [
+    "PsAP",
+    "PSAP",
+    "PAPs"
+   ],
+   "buscar": [
+    "presión pulmonar",
+    "pression pulmonaire",
+    "hipertensión pulmonar",
+    "sPAP",
+    "PASP"
+   ]
   }
  },
  "segun_grupo": {
@@ -2385,6 +2791,12 @@ var SF_SINONIMOS_PARAMETROS = window.SF_SINONIMOS_PARAMETROS = {
    "fr": "Tests",
    "ca": "Proves",
    "en": "Tests"
+  },
+  "ECOCARDIOGRAFÍA": {
+   "es": "Ecocardiografía",
+   "fr": "Échocardiographie",
+   "ca": "Ecocardiografia",
+   "en": "Echocardiography"
   }
  },
  "_n": "P-H, 04/11/2026 : « dans un coin du pavé d'une courbe, discrètement, un nº toujours le même — courbe 69, plus facile à commenter ». Cada clave tiene SU número, para siempre : no se reutiliza ni se recalcula. Una clave nueva toma el siguiente libre.",

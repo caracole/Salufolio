@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.11.26-11:21:15
+   escrito por herramientas/versiones.py el 2026.11.30-12:54:59
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.11.26-11:21:15",
+ "_ultima_pasada": "2026.11.30-12:54:59",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -2764,8 +2764,8 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.17-16:21:23"
   },
   "comun/sinonimos-parametros.js": {
-   "suma": "2d602f8b5796",
-   "version": "2026.11.11-11:39:07"
+   "suma": "7f1cf829da5c",
+   "version": "2026.11.29-16:59:21"
   },
   "comun/titulo.js": {
    "suma": "cebfb6736b6e",
@@ -2800,16 +2800,16 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-12:42:25"
   },
   "correlaciones/correlaciones.html": {
-   "suma": "babdc78f5ddb",
-   "version": "2026.11.05-15:36:20"
+   "suma": "9fe551a3cc00",
+   "version": "2026.11.30-12:36:17"
   },
   "correlaciones/correlaciones.idiomas.js": {
-   "suma": "9a2c507e48e8",
-   "version": "2026.11.05-15:36:20"
+   "suma": "0e7d1d164cb4",
+   "version": "2026.11.30-12:36:17"
   },
   "correlaciones/correlaciones.js": {
-   "suma": "ebaa491cc50e",
-   "version": "2026.11.05-15:36:20"
+   "suma": "7aad3563e64a",
+   "version": "2026.11.30-12:36:17"
   },
   "correlaciones/index.html": {
    "suma": "72f321289dad",
@@ -2840,16 +2840,16 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.06-00:25:52"
   },
   "curvas/curvas.html": {
-   "suma": "0674e96c00ee",
-   "version": "2026.11.17-17:47:37"
+   "suma": "be1245aa1e57",
+   "version": "2026.11.30-12:48:23"
   },
   "curvas/curvas.idiomas.js": {
-   "suma": "964057f35eaf",
-   "version": "2026.11.17-17:59:05"
+   "suma": "ded2c955ea0c",
+   "version": "2026.11.30-09:03:22"
   },
   "curvas/curvas.js": {
    "suma": "86410061000b",
-   "version": "2026.11.17-17:59:05"
+   "version": "2026.11.30-12:48:23"
   },
   "curvas/index.html": {
    "suma": "02d1b107ab70",
@@ -3593,6 +3593,23 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   "herramientas/limpiar_extracciones.py": {
    "suma": "75295438e3fc",
    "version": "2026.09.19-18:15:47"
+  },
+  "herramientas/maqueta-control/ejemplo/DEMO_ECO_20261015093000.pdf": {
+   "muda": true,
+   "suma": "3a9fe7e606ec",
+   "version": "2026.11.27-16:48:53"
+  },
+  "herramientas/maqueta-control/maqueta-control.html": {
+   "suma": "b87192cd7fdb",
+   "version": "2026.11.27-16:48:53"
+  },
+  "herramientas/maqueta-control/maqueta-control.idiomas.js": {
+   "suma": "38c87c05aebd",
+   "version": "2026.11.27-16:48:53"
+  },
+  "herramientas/maqueta-control/maqueta-control.js": {
+   "suma": "981a6ce092de",
+   "version": "2026.11.27-16:48:53"
   },
   "herramientas/maqueta_momentos.html": {
    "suma": "9c6be2dc601f",

@@ -9,6 +9,8 @@
 <!-- los sinónimos de los parámetros (P-H, 04/11/2026) : el motor y la tabla -->
 <script src="../comun/equivalencias.js"></script>
 <script src="../comun/sinonimos-parametros.js"></script>
+<!-- las especialidades y sus fichas (P-H, 30/11/2026) : la lista « Especialidad » de la barra -->
+<script src="../comun/especialidades.js"></script>
 <link rel="stylesheet" href="../comun/salufolio.css">
 <style>
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,system-ui,sans-serif)}
@@ -25,6 +27,26 @@ header .chip{font-size:var(--tam-min,11px);border:1px solid var(--muted);border-
 #aviso{padding:var(--pad-g,40px) var(--pad-m,20px);color:var(--muted);text-align:center;line-height:1.8}
 .module-version-corner{display:none}
 .corr-num{position:absolute;right:var(--cur-num-margen,10px);bottom:var(--cur-num-margen-b,6px);font-family:var(--mono);font-size:var(--cur-num-tam,10px);color:var(--muted);opacity:.7;cursor:default}
+.co-leer{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radio-s,6px);margin:var(--gap-m,12px) 0}
+.co-leer-cab{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;user-select:none;font-family:var(--mono);font-size:var(--tam-min,12px);color:var(--accent);font-weight:600}
+.co-leer-cab .flecha{width:1em;color:var(--muted)}
+.co-leer-cuerpo{padding:0 14px 10px;font-size:var(--tam-txt,13px);color:var(--muted);line-height:1.6}
+.co-leer-cuerpo p{margin:0 0 6px}.co-leer-cuerpo b{color:var(--text)}
+.co-leer.cerrado .co-leer-cuerpo{display:none}
+/* la lista « Especialidad » (P-H, 30/11/2026) : la misma que en Curvas, de la casa */
+.cur-esp{position:relative;display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.cur-esp-btn{cursor:pointer;font-size:var(--tam-min,12px);padding:4px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit}
+.cur-esp-btn.activa{border-color:var(--accent);color:var(--accent);font-weight:600}
+.cur-esp-x{cursor:pointer;font-size:var(--tam-min,11px);border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);padding:2px 8px}
+.cur-esp-pop{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:17em;margin-top:4px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:4px 0;font-size:11.5px}
+.cur-esp-pop.abierta{display:block}
+.cur-esp-op{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.cur-esp-op:hover{background:var(--surface2)}
+.cur-esp-op.elegida{color:var(--accent);font-weight:600}
+.cur-esp-op.vacia{color:var(--muted);cursor:default;opacity:.6}
+.cur-esp-op.vacia:hover{background:none}
+.cur-esp-n{margin-left:auto;color:var(--muted);font-weight:400}
+.cur-esp-sep{border-top:1px solid var(--border);margin:4px 0}
 .corr-esc{float:right;cursor:pointer;font-size:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--muted);padding:0 6px}
 </style>
 </head>
@@ -38,6 +60,9 @@ header .chip{font-size:var(--tam-min,11px);border:1px solid var(--muted);border-
 
 <!-- ===== PANEL CORRELACIONES ===== -->
 <div id="panel-correlaciones" class="panel">
+
+  <!-- « CÓMO LEER » (P-H, 30/11/2026) : el mismo cuadro que en el Resumen -->
+  <div id="co-leer"></div>
 
   <!-- Sélecteur de graphiques — sticky en haut -->
   <div id="corr-selector" style="display:none;position:sticky;top:0;z-index:10;margin-bottom:16px;padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-bottom:2px solid var(--accent);border-radius:var(--radius)">
@@ -71,7 +96,10 @@ header .chip{font-size:var(--tam-min,11px);border:1px solid var(--muted);border-
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
    CORRELACIONES — programa autónomo de Salufolio V2
-   Versión 2026.11.05-15:36:20
+   Versión 2026.11.30-12:36:17
+   (30/11/2026 : el doble clic agranda una tarjeta o la devuelve a su tamaño, como en Curvas — P-H.)
+   (30/11/2026 : la lista « Especialidad », como en Curvas — P-H.)
+   (30/11/2026 : el cuadro « CÓMO LEER », como en el Resumen — P-H.)
 
    Extraído de la V1: correlaciones-js.js + correlaciones-html.html.
 
@@ -1262,6 +1290,100 @@ function _corrCambiaEscala(n){
   redibuja();
 }
 
+/* ── « CÓMO LEER » (P-H, 30/11/2026 : « dans Correlaciones il manque Cómo leer ») : el cuadro del Resumen —
+   cerrado la primera vez, luego la página recuerda la elección ; los textos, en correlaciones.idiomas.js ── */
+function _coEsc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+function _coLeerClave(){ return 'sf_' + SF_CONFIG.id + '_leer'; }
+function _coLeerAbierto(){ try { return localStorage.getItem(_coLeerClave()) === '1'; } catch (e) { return false; } }
+function coLeerPinta(){
+  const z = document.getElementById('co-leer'); if (!z) return;
+  const ab = _coLeerAbierto();
+  const p = (t, x) => '<p><b>' + _coEsc(txc(t)) + '</b> ' + _coEsc(txc(x)) + '</p>';
+  z.innerHTML = '<div class="co-leer' + (ab ? '' : ' cerrado') + '"><div class="co-leer-cab" onclick="coLeerCambia(this)"><span class="flecha">' + (ab ? '▾' : '▸') + '</span>' + _coEsc(txc('comoleer_tit')) + '</div>'
+    + '<div class="co-leer-cuerpo">' + p('comoleer_ve_tit', 'comoleer_ve') + p('comoleer_hace_tit', 'comoleer_hace') + p('comoleer_ojo_tit', 'comoleer_ojo') + '</div></div>';
+  const cab = z.querySelector('.co-leer-cab');
+  if (cab && window.MF && MF.plegableTip) MF.plegableTip(cab, ab);   /* « Clic para cerrar / abrir » */
+}
+function coLeerCambia(cab){
+  const caja = cab.parentNode, cerrar = !caja.classList.contains('cerrado');
+  caja.classList.toggle('cerrado', cerrar);
+  cab.querySelector('.flecha').textContent = cerrar ? '▸' : '▾';
+  try { localStorage.setItem(_coLeerClave(), cerrar ? '0' : '1'); } catch (e) {}
+  if (window.MF && MF.plegableTip) MF.plegableTip(cab, !cerrar);
+}
+
+/* ══ LA LISTA « ESPECIALIDAD » (P-H, 30/11/2026 : « ajoute la listbox especialidad », como en Curvas) ══
+   Las líneas : las especialidades de comun/especialidades.js que tienen una « ficha ». Elegir una deja MARCADAS
+   las casillas de sus correlaciones y desmarca las demás ; ✕ las vuelve a marcar todas. Qué correlación es
+   « de » una especialidad lo dice correlaciones.js → especialidad_regla : « todas » = todos sus parámetros
+   están en la ficha ; « alguna » = al menos uno. Nada escrito aquí : ni nombres, ni iconos, ni claves. */
+let _coEsp = null, _coValidas = [];
+function _coEspDeLaFicha(corr, claves){
+  const ks = (corr.params || []).map(p => p.key), en = k => claves.indexOf(k) >= 0;
+  return (SF_CONFIG.especialidad_regla === 'alguna') ? ks.some(en) : (ks.length > 0 && ks.every(en));
+}
+function _coEspLista(){
+  const E = (window.SF_ESPECIALIDADES && SF_ESPECIALIDADES.especialidades) || [], lg = _lgC();
+  return E.filter(e => e && e.ficha && Array.isArray(e.ficha.parametros) && e.ficha.parametros.length).map(e => {
+    const claves = e.ficha.parametros.map(p => p && p.k).filter(Boolean);
+    return { id: e.id, icono: e.ficha.icono || '', nombre: (e.etiqueta && (e.etiqueta[lg] || e.etiqueta.es)) || e.id,
+             idx: _coValidas.map((c, i) => _coEspDeLaFicha(c, claves) ? i : -1).filter(i => i >= 0) };
+  });
+}
+function _coEspPinta(){
+  const z = document.getElementById('corr-esp'); if (!z) return;
+  const L = _coEspLista(); if (!L.length) { z.style.display = 'none'; z.innerHTML = ''; return; }
+  const el = L.find(e => e.id === _coEsp), nom = e => (e.icono ? e.icono + ' ' : '') + e.nombre;
+  z.innerHTML = '<button id="cur-esp-btn" class="cur-esp-btn' + (el ? ' activa' : '') + '" data-ptip="' + _coEsc(txc('tip_esp')) + '" onclick="_coEspAbre()">' + _coEsc(el ? nom(el) : txc('esp_btn')) + ' ▾</button>' +
+    (el ? '<button id="cur-esp-x" class="cur-esp-x" data-ptip="' + _coEsc(txc('esp_todas')) + '" onclick="_coEspElige(null)">✕</button>' : '') +
+    '<div id="cur-esp-pop" class="cur-esp-pop">' +
+    L.map(e => '<div class="cur-esp-op' + (e.id === _coEsp ? ' elegida' : '') + (e.idx.length ? '' : ' vacia') + '" data-esp="' + _coEsc(e.id) + '"' +
+      (e.idx.length ? ' onclick="_coEspElige(\'' + String(e.id).replace(/[^A-Za-z0-9_-]/g, '') + '\')"' : ' data-ptip="' + _coEsc(txc('esp_sin_datos')) + '"') + '>' +
+      '<span>' + _coEsc(nom(e)) + '</span><span class="cur-esp-n">' + e.idx.length + '</span></div>').join('') +
+    (el ? '<div class="cur-esp-sep"></div><div class="cur-esp-op" data-esp="" onclick="_coEspElige(null)">↩ ' + _coEsc(txc('esp_todas')) + '</div>' : '') + '</div>';
+}
+function _coEspAbre(){ const z = document.getElementById('cur-esp-pop'); if (z) z.classList.toggle('abierta'); }
+/* las casillas siguen a la especialidad elegida ; sin especialidad, todas marcadas */
+function _coEspAplica(){
+  const e = _coEsp ? _coEspLista().find(x => x.id === _coEsp) : null;
+  if (_coEsp && (!e || !e.idx.length)) _coEsp = null;
+  document.querySelectorAll('#corr-checkboxes input[type=checkbox]').forEach(cb => { cb.checked = !_coEsp || e.idx.indexOf(+cb.getAttribute('data-corr-idx')) >= 0; });
+  filterCorrGraphs(); _coEspPinta();
+}
+function _coEspElige(id){ _coEsp = id || null; _coEspAplica(); }
+/* marcar o desmarcar una casilla a mano : ya no es « la selección de la especialidad » — el botón vuelve a su nombre, las casillas no se tocan */
+function _coEspSale(){ if (_coEsp) { _coEsp = null; _coEspPinta(); } }
+document.addEventListener('click', function(e){ const z = document.getElementById('cur-esp-pop'); if (z && z.classList.contains('abierta') && !(e.target.closest && e.target.closest('.cur-esp'))) z.classList.remove('abierta'); });
+document.addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; const z = document.getElementById('cur-esp-pop'); if (z) z.classList.remove('abierta'); });
+
+/* ══ EL DOBLE CLIC AGRANDA (P-H, 30/11/2026 : « même comportement que dans Curvas : double-clic sur la feuille d'une
+   courbe, l'agrandit ou la restitue ») ══ La tarjeta toma todo el ancho ; otro doble clic la devuelve. Se hace EN SU
+   SITIO, sin reconstruir la página : las casillas y la especialidad no se tocan. La página lo recuerda, por el
+   número fijo de la correlación. Las proporciones : correlaciones.js → tarjeta. */
+function _corrGrandes(){ try { return JSON.parse(localStorage.getItem('sf_corr_grandes') || '[]'); } catch (e) { return []; } }
+function _corrEsGrande(n){ return _corrGrandes().indexOf(n) >= 0; }
+function _corrProporcion(grande){ const T = SF_CONFIG.tarjeta || {}; return grande ? (T.proporcion_grande || null) : (T.proporcion || null); }
+function _corrTamano(idx, n, grande){
+  const div = document.getElementById('corr-card-' + idx); if (div) div.style.gridColumn = grande ? '1 / -1' : '';
+  const ch = corrCharts[idx], pr = _corrProporcion(grande);
+  if (ch && pr) { ch.options.aspectRatio = pr; ch.resize(); }
+}
+function _corrDoble(e, idx, n){
+  if (e.target.closest && e.target.closest('button,input,label')) return;
+  const ch = corrCharts[idx];
+  if (ch && e.target === ch.canvas && ch.legend) {   /* en la leyenda no : ahí un clic oculta o enseña una curva */
+    const r = ch.canvas.getBoundingClientRect(), f = (r.width / (ch.canvas.offsetWidth || r.width)) || 1;
+    const x = (e.clientX - r.left) / f, y = (e.clientY - r.top) / f, L = ch.legend;
+    if (x >= L.left && x <= L.left + L.width && y >= L.top && y <= L.top + L.height) return;
+  }
+  let G = _corrGrandes(); const i = G.indexOf(n);
+  if (i >= 0) G.splice(i, 1); else G.push(n);
+  try { localStorage.setItem('sf_corr_grandes', JSON.stringify(G)); } catch (er) {}
+  try { window.getSelection().removeAllRanges(); } catch (er) {}
+  _corrTamano(idx, n, i < 0);
+  setTimeout(function(){ const c = document.getElementById('corr-card-' + idx); if (c) c.scrollIntoView({ block: 'nearest' }); }, 150);
+}
+
 function buildCorrelaciones(data) {
   if (!data) data = loadData();
   const grid = document.getElementById('corr-grid');
@@ -1292,9 +1414,10 @@ function buildCorrelaciones(data) {
   var checkboxes = document.getElementById('corr-checkboxes');
   if (selector && checkboxes) {
     selector.style.display = 'block';
-    checkboxes.innerHTML = validCorrs.map(function(corr, idx) {
+    _coValidas = validCorrs;
+    checkboxes.innerHTML = '<span id="corr-esp" class="cur-esp"></span>' + validCorrs.map(function(corr, idx) {
       return '<label class="corr-tip" data-ptip="' + (corr.desc || corr.title).replace(/"/g,'&quot;') + '" style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 8px;background:var(--surface2);border-radius:var(--radius)">' +
-        '<input type="checkbox" checked data-corr-idx="' + idx + '" onchange="filterCorrGraphs()" style="accent-color:var(--accent)">' +
+        '<input type="checkbox" checked data-corr-idx="' + idx + '" onchange="_coEspSale();filterCorrGraphs()" style="accent-color:var(--accent)">' +
         corr.title + '</label>';
     }).join('');
   }
@@ -1304,6 +1427,8 @@ function buildCorrelaciones(data) {
     div.className = 'corr-card';
     div.style.position = 'relative';
     div.id = 'corr-card-' + idx;
+    const _gr = _corrEsGrande(corr.n); if (_gr) div.style.gridColumn = '1 / -1';
+    div.addEventListener('dblclick', e => _corrDoble(e, idx, corr.n));   /* agrandar / devolver (P-H, 30/11/2026) */
     div.innerHTML = `
       <span class="corr-num" data-ptip="${txc('tip_num_corr')}">${txc('lbl_num_corr')} ${corr.n}</span>
       <div class="chart-title">${corr.title}<button class="corr-esc" data-ptip="${txc('tip_escala')}" onclick="_corrCambiaEscala(${corr.n})">⇄ ${_corrEscala(corr.n) === 'logarithmic' ? txc('btn_lin') : txc('btn_log')}</button></div>
@@ -1373,7 +1498,7 @@ function buildCorrelaciones(data) {
       corrCharts[idx] = new Chart(canvas, {
         type: 'line',
         data: { labels, datasets },
-        options: {
+        options: Object.assign((_gr && _corrProporcion(true)) ? { aspectRatio: _corrProporcion(true) } : {}, {
           responsive: true,
           interaction: { mode: 'index', intersect: false },
           plugins: {
@@ -1386,17 +1511,18 @@ function buildCorrelaciones(data) {
           }, corr.params.some(p => p.yAxis === 'y2') ? {
             y2: { type: _corrEscala(corr.n), position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { size: 9 }, maxTicksLimit: 5 } }
           } : {})
-        }
+        })
       });
     }, idx * 100);
   });
+  _coEspAplica();   /* tras reconstruir (lengua, paleta, escala) : la especialidad elegida sigue puesta */
 }
 
 
 
 
 /* la casa cambia la lengua o la paleta : se vuelve a construir lo que se ve */
-function redibuja(){ aplicaColoresCurvas(); if(_DATOS) try{ buildCorrelaciones(loadData()); }catch(e){ console.warn(e); } }
+function redibuja(){ aplicaColoresCurvas(); coLeerPinta(); if(_DATOS) try{ buildCorrelaciones(loadData()); }catch(e){ console.warn(e); } }
 MF.arranca({
   alIdioma:  redibuja,
   alPaleta:  redibuja,
@@ -1407,6 +1533,7 @@ MF.arranca({
     document.getElementById('c-pac').textContent = pa.etiqueta || pa.matricula || '';
     document.getElementById('c-est').textContent = (d.mesures||[]).length + ' ' + txc('extracciones');
     document.getElementById('aviso').style.display='none';
+    coLeerPinta();
     try{
       buildCorrelaciones(loadData());
       MF.ponVersion();

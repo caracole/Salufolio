@@ -1,5 +1,5 @@
 /* Los textos de Correlaciones
-   Versión 2026.11.05-15:36:20 */
+   Versión 2026.11.30-12:36:17 */
 var SF_TEXTOS = window.SF_TEXTOS = {
   "_doctrina": "Los textos de Correlaciones, en su propia carpeta.",
   "textos": {
@@ -16,7 +16,18 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "btn_log": "Log",
       "btn_lin": "Lin",
       "tip_escala": "Escala lineal o logarítmica",
-      "vista": "vista"
+      "vista": "vista",
+      "comoleer_tit": "CÓMO LEER",
+      "comoleer_ve_tit": "Lo que se ve:",
+      "comoleer_ve": "Cada tarjeta pone juntos dos o tres parámetros a lo largo del tiempo, para ver si se mueven a la vez. La línea fina de puntos es un umbral de referencia: su nombre está en la leyenda. Algunas curvas van multiplicadas o divididas (« ×50 », « ÷10 ») para caber en la misma escala: la leyenda lo dice, y el valor que se lee en ellas es el transformado, no el del análisis. Solo aparecen las correlaciones que tienen datos.",
+      "comoleer_hace_tit": "Lo que se puede hacer:",
+      "comoleer_hace": "Las casillas de arriba enseñan u ocultan cada tarjeta; al pasar el ratón por una casilla se lee su explicación. « ⇄ Log » cambia la escala de una tarjeta, útil cuando un valor muy alto aplasta los demás. Un clic en un nombre de la leyenda oculta o enseña su curva. El « corr. nº » de cada tarjeta y el « nº » de cada curva sirven para citarlas. La lista « Especialidad » deja marcadas solo las correlaciones de una especialidad; ✕ las vuelve a marcar todas. Doble clic en una tarjeta: se agranda; otro doble clic: vuelve a su tamaño.",
+      "comoleer_ojo_tit": "Leer con cuidado:",
+      "comoleer_ojo": "que dos valores se muevan juntos no significa que uno cause el otro. Es una pista, no una prueba.",
+      "esp_btn": "Especialidad",
+      "tip_esp": "Dejar marcadas solo las correlaciones de una especialidad.",
+      "esp_todas": "Todas las correlaciones",
+      "esp_sin_datos": "Ninguna correlación de esta especialidad tiene datos."
     },
     "fr": {
       "corr_title": "🔗 Corrélations cliniques",
@@ -31,7 +42,18 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "btn_log": "Log",
       "btn_lin": "Lin",
       "tip_escala": "Échelle linéaire ou logarithmique",
-      "vista": "vue"
+      "vista": "vue",
+      "comoleer_tit": "COMMENT LIRE",
+      "comoleer_ve_tit": "Ce qu'on voit :",
+      "comoleer_ve": "Chaque carte met ensemble deux ou trois paramètres dans le temps, pour voir s'ils bougent en même temps. La fine ligne pointillée est un seuil de référence : son nom est dans la légende. Certaines courbes sont multipliées ou divisées (« ×50 », « ÷10 ») pour tenir sur la même échelle : la légende le dit, et la valeur qu'on y lit est la valeur transformée, pas celle de l'analyse. Seules les corrélations qui ont des données apparaissent.",
+      "comoleer_hace_tit": "Ce qu'on peut faire :",
+      "comoleer_hace": "Les cases du haut montrent ou cachent chaque carte ; en passant la souris sur une case, on lit son explication. « ⇄ Log » change l'échelle d'une carte, utile quand une valeur très haute écrase les autres. Un clic sur un nom de la légende cache ou montre sa courbe. Le « corr. nº » de chaque carte et le « nº » de chaque courbe servent à les citer. La liste « Spécialité » ne laisse cochées que les corrélations d'une spécialité ; ✕ les recoche toutes. Double-clic sur une carte : elle s'agrandit ; un autre double-clic : elle reprend sa taille.",
+      "comoleer_ojo_tit": "Lire avec prudence :",
+      "comoleer_ojo": "que deux valeurs bougent ensemble ne veut pas dire que l'une cause l'autre. C'est une piste, pas une preuve.",
+      "esp_btn": "Spécialité",
+      "tip_esp": "Ne laisser cochées que les corrélations d'une spécialité.",
+      "esp_todas": "Toutes les corrélations",
+      "esp_sin_datos": "Aucune corrélation de cette spécialité n'a de données."
     },
     "ca": {
       "corr_title": "🔗 Correlacions clíniques",
@@ -46,7 +68,18 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "btn_log": "Log",
       "btn_lin": "Lin",
       "tip_escala": "Escala lineal o logarítmica",
-      "vista": "vista"
+      "vista": "vista",
+      "comoleer_tit": "COM LLEGIR",
+      "comoleer_ve_tit": "El que es veu:",
+      "comoleer_ve": "Cada targeta posa junts dos o tres paràmetres al llarg del temps, per a veure si es mouen alhora. La línia fina de punts és un llindar de referència: el seu nom és a la llegenda. Algunes corbes van multiplicades o dividides (« ×50 », « ÷10 ») per a cabre en la mateixa escala: la llegenda ho diu, i el valor que s'hi llig és el transformat, no el de l'anàlisi. Només apareixen les correlacions que tenen dades.",
+      "comoleer_hace_tit": "El que es pot fer:",
+      "comoleer_hace": "Les caselles de dalt mostren o amaguen cada targeta; en passar el ratolí per una casella es llig la seua explicació. « ⇄ Log » canvia l'escala d'una targeta, útil quan un valor molt alt aixafa els altres. Un clic en un nom de la llegenda amaga o mostra la seua corba. El « corr. núm. » de cada targeta i el « núm. » de cada corba servixen per a citar-les. La llista « Especialitat » deixa marcades només les correlacions d'una especialitat; ✕ les torna a marcar totes. Doble clic en una targeta: s'agranda; un altre doble clic: torna a la seua mida.",
+      "comoleer_ojo_tit": "Llegir amb cura:",
+      "comoleer_ojo": "que dos valors es moguen junts no vol dir que l'un cause l'altre. És una pista, no una prova.",
+      "esp_btn": "Especialitat",
+      "tip_esp": "Deixar marcades només les correlacions d'una especialitat.",
+      "esp_todas": "Totes les correlacions",
+      "esp_sin_datos": "Cap correlació d'aquesta especialitat té dades."
     },
     "en": {
       "corr_title": "🔗 Clinical correlations",
@@ -61,7 +94,18 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "btn_log": "Log",
       "btn_lin": "Lin",
       "tip_escala": "Linear or logarithmic scale",
-      "vista": "view"
+      "vista": "view",
+      "comoleer_tit": "HOW TO READ",
+      "comoleer_ve_tit": "What you see:",
+      "comoleer_ve": "Each card puts two or three parameters together over time, to see whether they move at the same time. The thin dotted line is a reference threshold: its name is in the legend. Some curves are multiplied or divided (“×50”, “÷10”) to fit the same scale: the legend says so, and the value you read on them is the transformed one, not the test result. Only correlations that have data appear.",
+      "comoleer_hace_tit": "What you can do:",
+      "comoleer_hace": "The boxes at the top show or hide each card; hover over a box to read its explanation. “⇄ Log” changes a card's scale, useful when one very high value flattens the others. Clicking a name in the legend hides or shows its curve. Each card's “corr. No.” and each curve's “No.” let you refer to them. The “Specialty” list keeps only one specialty's correlations ticked; ✕ ticks them all again. Double-click a card: it grows; double-click again: it returns to its size.",
+      "comoleer_ojo_tit": "Read with care:",
+      "comoleer_ojo": "two values moving together does not mean one causes the other. It is a lead, not a proof.",
+      "esp_btn": "Specialty",
+      "tip_esp": "Keep only one specialty's correlations ticked.",
+      "esp_todas": "All correlations",
+      "esp_sin_datos": "No correlation of this specialty has data."
     }
   }
 };
