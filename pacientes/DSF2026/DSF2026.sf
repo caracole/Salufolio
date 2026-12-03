@@ -10,14 +10,15 @@
   "historial": "modificacion = se había escrito falso · actualizacion = se enriquece con algo nuevo",
   "fechas": "AAAA-MM-DD-HH:MM:SS, hora de donde se trabaja",
   "referencias": "Cada centro, servicio y profesional se escribe UNA vez, con su código (CNT001, SER001, PRO001). Una procedencia (PRC001) junta centro + servicio + profesional firmante; cada dato lleva solo su prc_id. No confundir: « fuente » (A·X·P·S) dice CÓMO entró el dato; « procedencia » dice DE DÓNDE viene el documento.",
-  "el_patron": "comun/patron-comentado.txt — cada campo explicado"
+  "el_patron": "comun/patron-comentado.txt — cada campo explicado",
+  "firma": "Regla SF-1 : SHA-256 del expediente entero salvo « firma » y « exported », escrito en JSON sin espacios, con las claves por orden alfabético, en UTF-8. Dice que el fichero no ha cambiado desde que Salufolio lo escribió."
  },
  "formato": "SF1",
  "version": "Salufolio-2026",
  "data_type": "demo",
- "original_data_type": null,
- "date_anonymized": null,
- "exported": "2026-11-24T16:59:49.653Z",
+ "original_data_type": "real",
+ "date_anonymized": "2026-12-03-22:13:01",
+ "exported": "2026-12-03T20:21:58.496Z",
  "paciente": {
   "nombre": "DEMO",
   "apellidos": "SALU FOLIO",
@@ -120,6 +121,11 @@
     "src": "A",
     "fecha": "2026-11-24-17:59:48",
     "razon": "nueva versión de HCR_17072026065532.pdf (PDF001) — 90 entradas sustituidas"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-03-22:13:01",
+    "razon": "data_type : real → demo"
    }
   ],
   "actualizacion": [
@@ -330,6 +336,36 @@
    {
     "src": "A",
     "fecha": "2026-11-24-17:59:48"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-02-23:30:00",
+    "razon": "Enrichissement LOINC sur mesures + ATC sur medicaments (test compatibilité)"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-02-23:37:00",
+    "razon": "Enrichissement complet : LOINC+unités, examens_imagerie, alertes_incoherences, medicaments ATC"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-03-09:40:00",
+    "razon": "Extension du mapping LOINC (couverture améliorée)"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-03-09:50:00",
+    "razon": "LOINC étendu + alertes supplémentaires"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-03-10:25:00",
+    "razon": "LOINC v4 + alertes supplémentaires + tooltip numéroté"
+   },
+   {
+    "src": "S",
+    "fecha": "2026-12-03-10:32:00",
+    "razon": "LOINC maximum coverage attempt"
    }
   ]
  },
@@ -454,6 +490,269 @@
     "PLAQUETAS (EN SANGRE)": "x",
     "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": "fL",
     "VELOCIDAD DE SEDIMENTACIÓN GLOBULAR": "mm/h"
+   },
+   "vals_enriched": {
+    "GLUCOSA (SANGRE)": {
+     "valeur": 100,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "UREA": {
+     "valeur": 30,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA (SANGRE)": {
+     "valeur": 0.67,
+     "unite": "mg/dL",
+     "loinc": "2160-0"
+    },
+    "FILTRADO GLOMERULAR ESTIMADO MDRD-4": {
+     "valeur": 84.41,
+     "unite": "mL/min",
+     "loinc": "33914-3"
+    },
+    "SODIO": {
+     "valeur": 139,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.86,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORURO": {
+     "valeur": 106,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "PROTEÍNAS TOTALES": {
+     "valeur": 6.38,
+     "unite": "g/dL",
+     "loinc": "2885-2"
+    },
+    "ALBÚMINA": {
+     "valeur": 3.83,
+     "unite": "g/dL",
+     "loinc": "1751-7"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.46,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "URATO": {
+     "valeur": 3.9,
+     "unite": "mg/dL",
+     "loinc": "3084-1"
+    },
+    "COLESTEROL TOTAL": {
+     "valeur": 207,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "COLESTEROL HDL": {
+     "valeur": 59,
+     "unite": "mg/dL",
+     "loinc": "2085-9"
+    },
+    "COLESTEROL LDL CALCULADO": {
+     "valeur": 127,
+     "unite": "mg/dL",
+     "loinc": "13457-7"
+    },
+    "TRIGLICERIDOS (SANGRE)": {
+     "valeur": 105,
+     "unite": "mg/dL",
+     "loinc": "2571-8"
+    },
+    "ALANINA-AMINOTRANSFERASA (GPT)": {
+     "valeur": 23,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GAMMA-GLUTAMIL-TRANSPEPTIDASA (gGT)": {
+     "valeur": 102,
+     "unite": ""
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 156,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CREATINCINASA (CK)": {
+     "valeur": 37,
+     "unite": "U/L",
+     "loinc": "2157-6"
+    },
+    "LACTATO-DESHIDROGENASA (LDH)": {
+     "valeur": 346,
+     "unite": "U/L",
+     "loinc": "2532-0"
+    },
+    "HIERRO": {
+     "valeur": 91,
+     "unite": "µg/dL",
+     "loinc": "2498-4"
+    },
+    "CAPACIDAD FIJACIÓN HIERRO LIBRE": {
+     "valeur": 197,
+     "unite": ""
+    },
+    "CAPACIDAD TOTAL DE FIJACION DEL HIERRO": {
+     "valeur": 288,
+     "unite": ""
+    },
+    "TRANSFERRINA: ÍNDICE DE SATURACIÓN (EN SANGRE)": {
+     "valeur": 32,
+     "unite": ""
+    },
+    "FERRITINA": {
+     "valeur": 211,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 0.424,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "TIROXINA LIBRE (T4 LIBRE)": {
+     "valeur": 1.2,
+     "unite": "ng/dL",
+     "loinc": "3024-7"
+    },
+    "ACIDO FOLICO (FOLATO)": {
+     "valeur": 8.75,
+     "unite": "ng/mL",
+     "loinc": "2284-8"
+    },
+    "VITAMINA B12 (CIANOCOBALAMINA)": {
+     "valeur": 379,
+     "unite": "pg/mL",
+     "loinc": "2132-9"
+    },
+    "DIMERO D DE LA FIBRINA": {
+     "valeur": 465,
+     "unite": "ng/mL",
+     "loinc": "48065-7"
+    },
+    "TIEMPO DE PROTROMBINA": {
+     "valeur": 15.2,
+     "unite": "s",
+     "loinc": "5902-2"
+    },
+    "TIEMPO DE TROMBOPLASTINA PARCIAL ACTIVADO (TTPA)": {
+     "valeur": 36.6,
+     "unite": "s",
+     "loinc": "3173-2"
+    },
+    "FIBRINÓGENO, ACTIVIDAD": {
+     "valeur": 406,
+     "unite": "mg/dL",
+     "loinc": "3255-7"
+    },
+    "ÍNDICE DE QUICK (EN SANGRE)": {
+     "valeur": 57,
+     "unite": ""
+    },
+    "TIEMPO DE PROTROMBINA EN RATIO (INR) (EN SANGRE)": {
+     "valeur": 1.51,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TIEMPO DE TROMBOPLASTINA PARCIAL ACTIVADO (TTPA) EN RATIO (EN SANGRE)": {
+     "valeur": 1.14,
+     "unite": ""
+    },
+    "HEMATÍES (EN SANGRE)": {
+     "valeur": 4.26,
+     "unite": "10^6/µL",
+     "loinc": "789-8"
+    },
+    "HEMOGLOBINA (EN SANGRE)": {
+     "valeur": 12.9,
+     "unite": "g/dL",
+     "loinc": "718-7"
+    },
+    "HEMATOCRITO (EN SANGRE)": {
+     "valeur": 40.5,
+     "unite": "%",
+     "loinc": "4544-3"
+    },
+    "VOLUMEN CORPUSCULAR MEDIO (EN SANGRE)": {
+     "valeur": 95.3,
+     "unite": ""
+    },
+    "HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 30.3,
+     "unite": ""
+    },
+    "CONCENTRACIÓN HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 31.9,
+     "unite": ""
+    },
+    "ÍNDICE DISTRIBUCIÓN HEMATÍES (CV) (EN SANGRE)": {
+     "valeur": 12.8,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN SANGRE)": {
+     "valeur": 8.39,
+     "unite": ""
+    },
+    "NEUTRÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 4.7,
+     "unite": ""
+    },
+    "LINFOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 2.54,
+     "unite": ""
+    },
+    "MONOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.57,
+     "unite": ""
+    },
+    "EOSINÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.27,
+     "unite": ""
+    },
+    "BASOFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.05,
+     "unite": ""
+    },
+    "NEUTRÓFILOS (EN SANGRE)": {
+     "valeur": 56,
+     "unite": ""
+    },
+    "LINFOCITOS (EN SANGRE)": {
+     "valeur": 30.2,
+     "unite": ""
+    },
+    "MONOCITOS (EN SANGRE)": {
+     "valeur": 6.7,
+     "unite": ""
+    },
+    "EOSINÓFILOS (EN SANGRE)": {
+     "valeur": 3.3,
+     "unite": ""
+    },
+    "BASÓFILOS (EN SANGRE)": {
+     "valeur": 0.6,
+     "unite": ""
+    },
+    "PLAQUETAS (EN SANGRE)": {
+     "valeur": 361,
+     "unite": ""
+    },
+    "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": {
+     "valeur": 7.3,
+     "unite": ""
+    },
+    "VELOCIDAD DE SEDIMENTACIÓN GLOBULAR": {
+     "valeur": 34,
+     "unite": ""
+    }
    }
   },
   {
@@ -596,6 +895,307 @@
     "BASÓFILOS (EN SANGRE)": "%",
     "PLAQUETAS (EN SANGRE)": "x10^9/L",
     "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": "fL"
+   },
+   "vals_enriched": {
+    "GLUCOSA (SANGRE)": {
+     "valeur": 96,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "UREA": {
+     "valeur": 45,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA (SANGRE)": {
+     "valeur": 0.62,
+     "unite": "mg/dL",
+     "loinc": "2160-0"
+    },
+    "FILTRADO GLOMERULAR ESTIMADO MDRD-4": {
+     "valeur": 86.04,
+     "unite": "mL/min",
+     "loinc": "33914-3"
+    },
+    "SODIO": {
+     "valeur": 144,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.67,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORURO": {
+     "valeur": 110,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "DIÓXIDO DE CARBONO (CO2 TOTAL)": {
+     "valeur": 29.5,
+     "unite": ""
+    },
+    "CALCIO": {
+     "valeur": 9.8,
+     "unite": "mg/dL",
+     "loinc": "17861-6"
+    },
+    "FOSFATO": {
+     "valeur": 2.7,
+     "unite": ""
+    },
+    "MAGNESIO": {
+     "valeur": 2.1,
+     "unite": ""
+    },
+    "PROTEÍNAS TOTALES": {
+     "valeur": 6.34,
+     "unite": "g/dL",
+     "loinc": "2885-2"
+    },
+    "ALBÚMINA": {
+     "valeur": 3.9,
+     "unite": "g/dL",
+     "loinc": "1751-7"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.64,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "URATO": {
+     "valeur": 3.8,
+     "unite": "mg/dL",
+     "loinc": "3084-1"
+    },
+    "COLESTEROL TOTAL": {
+     "valeur": 300,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "COLESTEROL HDL": {
+     "valeur": 69,
+     "unite": "mg/dL",
+     "loinc": "2085-9"
+    },
+    "COLESTEROL LDL CALCULADO": {
+     "valeur": 200,
+     "unite": "mg/dL",
+     "loinc": "13457-7"
+    },
+    "TRIGLICERIDOS (SANGRE)": {
+     "valeur": 151,
+     "unite": "mg/dL",
+     "loinc": "2571-8"
+    },
+    "ALANINA-AMINOTRANSFERASA (GPT)": {
+     "valeur": 18,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GAMMA-GLUTAMIL-TRANSPEPTIDASA (gGT)": {
+     "valeur": 104,
+     "unite": ""
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 122,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CREATINCINASA (CK)": {
+     "valeur": 52,
+     "unite": "U/L",
+     "loinc": "2157-6"
+    },
+    "LACTATO-DESHIDROGENASA (LDH)": {
+     "valeur": 309,
+     "unite": "U/L",
+     "loinc": "2532-0"
+    },
+    "HIERRO": {
+     "valeur": 119,
+     "unite": "µg/dL",
+     "loinc": "2498-4"
+    },
+    "CAPACIDAD FIJACIÓN HIERRO LIBRE": {
+     "valeur": 164,
+     "unite": ""
+    },
+    "CAPACIDAD TOTAL DE FIJACION DEL HIERRO": {
+     "valeur": 283,
+     "unite": ""
+    },
+    "TRANSFERRINA: ÍNDICE DE SATURACIÓN (EN SANGRE)": {
+     "valeur": 42,
+     "unite": ""
+    },
+    "FERRITINA": {
+     "valeur": 130,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "ALBÚMINA (%) (EN SANGRE)": {
+     "valeur": 58,
+     "unite": ""
+    },
+    "ALFA 1 GLOBULINA (%) (EN SANGRE)": {
+     "valeur": 2.3,
+     "unite": ""
+    },
+    "ALFA 2 GLOBULINA (%) (EN SANGRE)": {
+     "valeur": 13.2,
+     "unite": ""
+    },
+    "BETA 1 GLOBULINA (%) (EN SANGRE)": {
+     "valeur": 15.4,
+     "unite": ""
+    },
+    "GAMMA GLOBULINA (%) (EN SANGRE)": {
+     "valeur": 11.1,
+     "unite": ""
+    },
+    "ALBÚMINA (EN SANGRE)": {
+     "valeur": 3.7,
+     "unite": ""
+    },
+    "ALFA 1 GLOBULINA (EN SANGRE)": {
+     "valeur": 0.1,
+     "unite": ""
+    },
+    "ALFA 2 GLOBULINA (EN SANGRE)": {
+     "valeur": 0.8,
+     "unite": ""
+    },
+    "BETA 1 GLOBULINA (EN SANGRE)": {
+     "valeur": 1,
+     "unite": ""
+    },
+    "GAMMA GLOBULINAS (EN SANGRE)": {
+     "valeur": 0.7,
+     "unite": ""
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 0.775,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "TIROXINA LIBRE (T4 LIBRE)": {
+     "valeur": 0.85,
+     "unite": "ng/dL",
+     "loinc": "3024-7"
+    },
+    "TIEMPO DE PROTROMBINA": {
+     "valeur": 10.6,
+     "unite": "s",
+     "loinc": "5902-2"
+    },
+    "TIEMPO DE TROMBOPLASTINA PARCIAL ACTIVADO (TTPA)": {
+     "valeur": 32.6,
+     "unite": "s",
+     "loinc": "3173-2"
+    },
+    "FIBRINÓGENO, ACTIVIDAD": {
+     "valeur": 316,
+     "unite": "mg/dL",
+     "loinc": "3255-7"
+    },
+    "ÍNDICE DE QUICK (EN SANGRE)": {
+     "valeur": 92,
+     "unite": ""
+    },
+    "TIEMPO DE PROTROMBINA EN RATIO (INR) (EN SANGRE)": {
+     "valeur": 1.06,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TIEMPO DE TROMBOPLASTINA PARCIAL ACTIVADO (TTPA) EN RATIO (EN SANGRE)": {
+     "valeur": 1.01,
+     "unite": ""
+    },
+    "HEMATÍES (EN SANGRE)": {
+     "valeur": 4.3,
+     "unite": "10^6/µL",
+     "loinc": "789-8"
+    },
+    "HEMOGLOBINA (EN SANGRE)": {
+     "valeur": 13.4,
+     "unite": "g/dL",
+     "loinc": "718-7"
+    },
+    "HEMATOCRITO (EN SANGRE)": {
+     "valeur": 41.2,
+     "unite": "%",
+     "loinc": "4544-3"
+    },
+    "VOLUMEN CORPUSCULAR MEDIO (EN SANGRE)": {
+     "valeur": 95.8,
+     "unite": ""
+    },
+    "HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 31.1,
+     "unite": ""
+    },
+    "CONCENTRACIÓN HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 32.4,
+     "unite": ""
+    },
+    "ÍNDICE DISTRIBUCIÓN HEMATÍES (CV) (EN SANGRE)": {
+     "valeur": 13.3,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN SANGRE)": {
+     "valeur": 7.88,
+     "unite": ""
+    },
+    "NEUTRÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 3.94,
+     "unite": ""
+    },
+    "LINFOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 2.85,
+     "unite": ""
+    },
+    "MONOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.57,
+     "unite": ""
+    },
+    "EOSINÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.23,
+     "unite": ""
+    },
+    "BASOFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.03,
+     "unite": ""
+    },
+    "NEUTRÓFILOS (EN SANGRE)": {
+     "valeur": 50,
+     "unite": ""
+    },
+    "LINFOCITOS (EN SANGRE)": {
+     "valeur": 36.2,
+     "unite": ""
+    },
+    "MONOCITOS (EN SANGRE)": {
+     "valeur": 7.2,
+     "unite": ""
+    },
+    "EOSINÓFILOS (EN SANGRE)": {
+     "valeur": 2.9,
+     "unite": ""
+    },
+    "BASÓFILOS (EN SANGRE)": {
+     "valeur": 0.4,
+     "unite": ""
+    },
+    "PLAQUETAS (EN SANGRE)": {
+     "valeur": 291,
+     "unite": ""
+    },
+    "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": {
+     "valeur": 8,
+     "unite": ""
+    }
    }
   },
   {
@@ -696,6 +1296,230 @@
     "BASÓFILOS (EN SANGRE)": "%",
     "PLAQUETAS (EN SANGRE)": "x10^9/L",
     "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": "fL"
+   },
+   "vals_enriched": {
+    "GLUCOSA (SANGRE)": {
+     "valeur": 119,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "CREATININA (SANGRE)": {
+     "valeur": 0.57,
+     "unite": "mg/dL",
+     "loinc": "2160-0"
+    },
+    "FILTRADO GLOMERULAR ESTIMADO MDRD-4": {
+     "valeur": 87.86,
+     "unite": "mL/min",
+     "loinc": "33914-3"
+    },
+    "SODIO": {
+     "valeur": 140,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.54,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORURO": {
+     "valeur": 106,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.71,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "URATO": {
+     "valeur": 3.1,
+     "unite": "mg/dL",
+     "loinc": "3084-1"
+    },
+    "COLESTEROL TOTAL": {
+     "valeur": 176,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "COLESTEROL HDL": {
+     "valeur": 61,
+     "unite": "mg/dL",
+     "loinc": "2085-9"
+    },
+    "COLESTEROL LDL CALCULADO": {
+     "valeur": 94,
+     "unite": "mg/dL",
+     "loinc": "13457-7"
+    },
+    "TRIGLICERIDOS (SANGRE)": {
+     "valeur": 108,
+     "unite": "mg/dL",
+     "loinc": "2571-8"
+    },
+    "ALANINA-AMINOTRANSFERASA (GPT)": {
+     "valeur": 37,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "ASPARTATO-AMINOTRANSFERASA (GOT)": {
+     "valeur": 27,
+     "unite": "U/L",
+     "loinc": "1920-8"
+    },
+    "GAMMA-GLUTAMIL-TRANSPEPTIDASA (gGT)": {
+     "valeur": 107,
+     "unite": ""
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 115,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "HIERRO": {
+     "valeur": 101,
+     "unite": "µg/dL",
+     "loinc": "2498-4"
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 1.53,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "ACIDO FOLICO (FOLATO)": {
+     "valeur": 11.57,
+     "unite": "ng/mL",
+     "loinc": "2284-8"
+    },
+    "VITAMINA B12 (CIANOCOBALAMINA)": {
+     "valeur": 180,
+     "unite": "pg/mL",
+     "loinc": "2132-9"
+    },
+    "DENSIDAD (EN ORINA)": {
+     "valeur": 1.021,
+     "unite": ""
+    },
+    "PH (EN ORINA)": {
+     "valeur": 5,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "NITRITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "PROTEÍNAS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "GLUCOSA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "CUERPOS CETÓNICOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "UROBILINÓGENO (EN ORINA)": {
+     "valeur": "Normal",
+     "unite": ""
+    },
+    "BILIRRUBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "HEMOGLOBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "HEMATÍES (EN SANGRE)": {
+     "valeur": 4.15,
+     "unite": "10^6/µL",
+     "loinc": "789-8"
+    },
+    "HEMOGLOBINA (EN SANGRE)": {
+     "valeur": 13.3,
+     "unite": "g/dL",
+     "loinc": "718-7"
+    },
+    "HEMATOCRITO (EN SANGRE)": {
+     "valeur": 40.5,
+     "unite": "%",
+     "loinc": "4544-3"
+    },
+    "VOLUMEN CORPUSCULAR MEDIO (EN SANGRE)": {
+     "valeur": 97.6,
+     "unite": ""
+    },
+    "HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 32,
+     "unite": ""
+    },
+    "CONCENTRACIÓN HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 32.8,
+     "unite": ""
+    },
+    "ÍNDICE DISTRIBUCIÓN HEMATÍES (CV) (EN SANGRE)": {
+     "valeur": 13.7,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN SANGRE)": {
+     "valeur": 8.24,
+     "unite": ""
+    },
+    "NEUTRÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 4.32,
+     "unite": ""
+    },
+    "LINFOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 2.79,
+     "unite": ""
+    },
+    "MONOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.65,
+     "unite": ""
+    },
+    "EOSINÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.24,
+     "unite": ""
+    },
+    "BASOFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.02,
+     "unite": ""
+    },
+    "NEUTRÓFILOS (EN SANGRE)": {
+     "valeur": 52.5,
+     "unite": ""
+    },
+    "LINFOCITOS (EN SANGRE)": {
+     "valeur": 33.8,
+     "unite": ""
+    },
+    "MONOCITOS (EN SANGRE)": {
+     "valeur": 8,
+     "unite": ""
+    },
+    "EOSINÓFILOS (EN SANGRE)": {
+     "valeur": 2.9,
+     "unite": ""
+    },
+    "BASÓFILOS (EN SANGRE)": {
+     "valeur": 0.3,
+     "unite": ""
+    },
+    "PLAQUETAS (EN SANGRE)": {
+     "valeur": 275,
+     "unite": ""
+    },
+    "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": {
+     "valeur": 7.6,
+     "unite": ""
+    }
    }
   },
   {
@@ -715,6 +1539,24 @@
     "Tª": "ºC",
     "FC": "lat/min",
     "Sat. O2": "%"
+   },
+   "vals_enriched": {
+    "TA": {
+     "valeur": "151/75",
+     "unite": ""
+    },
+    "Tª": {
+     "valeur": 37.5,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 66,
+     "unite": ""
+    },
+    "Sat. O2": {
+     "valeur": 97,
+     "unite": ""
+    }
    }
   },
   {
@@ -728,7 +1570,27 @@
    "pdf_id": "PDF017",
    "prc_id": "PRC002",
    "condicion": "O2 con gafas nasales a 1l",
-   "grupo": "gasometria"
+   "grupo": "gasometria",
+   "vals_enriched": {
+    "pH": {
+     "valeur": 7.42,
+     "unite": ""
+    },
+    "pO2": {
+     "valeur": 63,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "pCO2": {
+     "valeur": 38,
+     "unite": "mmHg",
+     "loinc": "2019-8"
+    },
+    "HCO3": {
+     "valeur": 25.3,
+     "unite": ""
+    }
+   }
   },
   {
    "date": "2021-07-18",
@@ -778,6 +1640,105 @@
     "EOSINOFILOS": "x 10^3/µL",
     "BASOFILOS": "x 10^3/µL",
     "PLAQUETAS": "x 10^3/µL"
+   },
+   "vals_enriched": {
+    "DIMEROS D": {
+     "valeur": 466,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 115,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 0.94,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 0.94,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 0.96,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 30.3,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 375,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.11,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 13.2,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 38.7,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 94.2,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 32.2,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 34.2,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 9.8,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 6.2,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 2.4,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.1,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "PLAQUETAS": {
+     "valeur": 230,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "Detección antígeno SARS-CoV-2": {
+     "valeur": "NEGATIVO",
+     "unite": ""
+    }
    }
   },
   {
@@ -912,6 +1873,295 @@
     "INDICE DE QUICK (hemostasia básica)": "%",
     "T.TROMBOPLASTINA PARCIAL ACTIV (hemostasia básica)": "seg",
     "FIBRINOGENO (hemostasia básica)": "mg/dL"
+   },
+   "vals_enriched": {
+    "glucemia": {
+     "valeur": 108,
+     "unite": ""
+    },
+    "TA": {
+     "valeur": "142/57",
+     "unite": ""
+    },
+    "Tª (Timpánica)": {
+     "valeur": 36.9,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 50,
+     "unite": ""
+    },
+    "Sat. O2": {
+     "valeur": 100,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 120,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 25,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.68,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 81.23,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 139,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.02,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 108,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 9.77,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "T. PROTROMBINA": {
+     "valeur": 10.8,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 112,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 0.94,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 0.94,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 0.92,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 28.9,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 327,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.14,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 13.3,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 38.9,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 94.1,
+     "unite": ""
+    },
+    "LEUCOCITOS": {
+     "valeur": 9.7,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 5.2,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 3,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.3,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.2,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "PLAQUETAS": {
+     "valeur": 213,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "CALCIO": {
+     "valeur": 8.9,
+     "unite": "mg/dL",
+     "loinc": "17861-6"
+    },
+    "CALCIO CORREGIDO": {
+     "valeur": 9.5,
+     "unite": "mg/dL",
+     "loinc": "17861-6"
+    },
+    "FOSFORO": {
+     "valeur": 2.2,
+     "unite": ""
+    },
+    "PROTEINAS TOTALES": {
+     "valeur": 5.74,
+     "unite": ""
+    },
+    "ALBUMINA": {
+     "valeur": 3.3,
+     "unite": "g/dL",
+     "loinc": "1751-7"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.58,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "COLESTEROL": {
+     "valeur": 243,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "HDL COLESTEROL": {
+     "valeur": 51,
+     "unite": ""
+    },
+    "LDL COLESTEROL CALCULADO": {
+     "valeur": 160,
+     "unite": ""
+    },
+    "TRIGLICERIDOS": {
+     "valeur": 155,
+     "unite": ""
+    },
+    "GPT": {
+     "valeur": 12,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GGT": {
+     "valeur": 66,
+     "unite": "U/L",
+     "loinc": "2324-2"
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 80,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CPK": {
+     "valeur": 278,
+     "unite": ""
+    },
+    "LDH": {
+     "valeur": 147,
+     "unite": ""
+    },
+    "GLICOHEMOGLOBINA A1C (%)": {
+     "valeur": 6.11,
+     "unite": ""
+    },
+    "TSH 3ª GENERACIÓN": {
+     "valeur": 0.673,
+     "unite": ""
+    },
+    "T4 LIBRE": {
+     "valeur": 0.98,
+     "unite": ""
+    },
+    "FOLICO": {
+     "valeur": 17.17,
+     "unite": ""
+    },
+    "VITAMINA B12 (COBALAMINA)": {
+     "valeur": 207,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 32.1,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 34.1,
+     "unite": ""
+    },
+    "NEUTROFILOS %": {
+     "valeur": 58.9,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 28.9,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 10.2,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 1.4,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.6,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "T. PROTROMBINA (hemostasia básica)": {
+     "valeur": 10.4,
+     "unite": ""
+    },
+    "INDICE DE QUICK (hemostasia básica)": {
+     "valeur": 120,
+     "unite": ""
+    },
+    "INR (hemostasia básica)": {
+     "valeur": 0.9,
+     "unite": ""
+    },
+    "TP RATIO (hemostasia básica)": {
+     "valeur": 0.9,
+     "unite": ""
+    },
+    "TTPA RATIO (hemostasia básica)": {
+     "valeur": 0.9,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV (hemostasia básica)": {
+     "valeur": 28.3,
+     "unite": ""
+    },
+    "FIBRINOGENO (hemostasia básica)": {
+     "valeur": 306,
+     "unite": ""
+    }
    }
   },
   {
@@ -948,6 +2198,66 @@
     "CARBOXIHEMOGLOBINA": "%",
     "METAHEMOGLOBINA": "%",
     "HEMOGLOBINA REDUCIDA": "%"
+   },
+   "vals_enriched": {
+    "PH SANGUINEO": {
+     "valeur": 7.37,
+     "unite": "",
+     "loinc": "2744-1"
+    },
+    "PCO2 SANGUINEO": {
+     "valeur": 39,
+     "unite": "mmHg",
+     "loinc": "2019-8"
+    },
+    "PO2 SANGUINEO": {
+     "valeur": 83,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "CO2 total": {
+     "valeur": 23.7,
+     "unite": ""
+    },
+    "EXCESO BASE ACTUAL": {
+     "valeur": -2.5,
+     "unite": ""
+    },
+    "EXCESO BASE STANDARD": {
+     "valeur": -2.8,
+     "unite": ""
+    },
+    "BICARBONATO ACTUAL": {
+     "valeur": 22.5,
+     "unite": "mmol/L",
+     "loinc": "1960-4"
+    },
+    "BICARBONATO STD": {
+     "valeur": 22.9,
+     "unite": "mmol/L",
+     "loinc": "1960-4"
+    },
+    "SATURACION OXIGENO": {
+     "valeur": 97.8,
+     "unite": "%",
+     "loinc": "2708-6"
+    },
+    "OXIHEMOGLOBINA": {
+     "valeur": 95.7,
+     "unite": ""
+    },
+    "CARBOXIHEMOGLOBINA": {
+     "valeur": 1.4,
+     "unite": ""
+    },
+    "METAHEMOGLOBINA": {
+     "valeur": 0.7,
+     "unite": ""
+    },
+    "HEMOGLOBINA REDUCIDA": {
+     "valeur": 2.2,
+     "unite": ""
+    }
    }
   },
   {
@@ -961,6 +2271,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 6.5,
+     "unite": ""
+    }
    }
   },
   {
@@ -976,6 +2292,16 @@
    "unidades": {
     "BARTHEL": "/100",
     "BRADEN - BERGSTROM": "/23"
+   },
+   "vals_enriched": {
+    "BARTHEL": {
+     "valeur": 15,
+     "unite": ""
+    },
+    "BRADEN - BERGSTROM": {
+     "valeur": 15,
+     "unite": ""
+    }
    }
   },
   {
@@ -989,6 +2315,12 @@
    "grupo": "escalas",
    "unidades": {
     "J.H. DOWNTON HGC": "/12"
+   },
+   "vals_enriched": {
+    "J.H. DOWNTON HGC": {
+     "valeur": 5,
+     "unite": ""
+    }
    }
   },
   {
@@ -1002,6 +2334,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 5.5,
+     "unite": ""
+    }
    }
   },
   {
@@ -1015,6 +2353,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 7.5,
+     "unite": ""
+    }
    }
   },
   {
@@ -1084,6 +2428,146 @@
     "EOSINOFILOS": "x 10^3/µL",
     "BASOFILOS": "x 10^3/µL",
     "PLAQUETAS": "x 10^3/µL"
+   },
+   "vals_enriched": {
+    "glucemia": {
+     "valeur": 108,
+     "unite": ""
+    },
+    "TA": {
+     "valeur": "142/57",
+     "unite": ""
+    },
+    "Tª": {
+     "valeur": 36.9,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 50,
+     "unite": ""
+    },
+    "Sat. O2": {
+     "valeur": 100,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 117,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 30,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.66,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 81.99,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 138,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 3.98,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 105,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 6.97,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "T. PROTROMBINA": {
+     "valeur": 10.4,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 120,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 0.9,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 0.9,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 0.9,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 28.3,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 306,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.31,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 13.8,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 40.3,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 93.6,
+     "unite": ""
+    },
+    "LEUCOCITOS": {
+     "valeur": 9.7,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 5.2,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 3,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.3,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.2,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "PLAQUETAS": {
+     "valeur": 211,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    }
    }
   },
   {
@@ -1100,6 +2584,20 @@
     "TA": "mmHg",
     "FC": "lpm",
     "Tª": "ºC"
+   },
+   "vals_enriched": {
+    "TA": {
+     "valeur": "116/45",
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 50,
+     "unite": ""
+    },
+    "Tª": {
+     "valeur": 36.2,
+     "unite": ""
+    }
    }
   },
   {
@@ -1113,6 +2611,12 @@
    "grupo": "constantes",
    "unidades": {
     "Sat O2": "%"
+   },
+   "vals_enriched": {
+    "Sat O2": {
+     "valeur": 97,
+     "unite": ""
+    }
    }
   },
   {
@@ -1126,6 +2630,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 6,
+     "unite": ""
+    }
    }
   },
   {
@@ -1139,6 +2649,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 6.5,
+     "unite": ""
+    }
    }
   },
   {
@@ -1152,6 +2668,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 7.5,
+     "unite": ""
+    }
    }
   },
   {
@@ -1165,6 +2687,12 @@
    "grupo": "escalas",
    "unidades": {
     "ESCALA NEUROLÓGICA CANADIENSE": "/10"
+   },
+   "vals_enriched": {
+    "ESCALA NEUROLÓGICA CANADIENSE": {
+     "valeur": 3.5,
+     "unite": ""
+    }
    }
   },
   {
@@ -1177,6 +2705,12 @@
    "grupo": "constantes",
    "unidades": {
     "MMSE": "/30"
+   },
+   "vals_enriched": {
+    "MMSE": {
+     "valeur": 16,
+     "unite": ""
+    }
    }
   },
   {
@@ -1234,6 +2768,111 @@
     "CLORO": "mEq/L",
     "CREATININA": "mg/dL",
     "HORMONA TIROESTIMULANTE (TSH) ULTRASENSIBLE": "mcU/mL"
+   },
+   "vals_enriched": {
+    "LEUCOCITOS": {
+     "valeur": 7,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTRÓFILOS": {
+     "valeur": 3.35,
+     "unite": ""
+    },
+    "LINFOCITOS": {
+     "valeur": 2.79,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 0.61,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINÓFILOS": {
+     "valeur": 0.19,
+     "unite": ""
+    },
+    "BASÓFILOS": {
+     "valeur": 0.03,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "HEMATÍES": {
+     "valeur": 4.71,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 14.2,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 44.1,
+     "unite": ""
+    },
+    "V.C.M.": {
+     "valeur": 94,
+     "unite": "fL",
+     "loinc": "787-2"
+    },
+    "H.C.M.": {
+     "valeur": 30.2,
+     "unite": "pg",
+     "loinc": "785-6"
+    },
+    "C.H.C.M.": {
+     "valeur": 32.2,
+     "unite": "g/dL",
+     "loinc": "786-4"
+    },
+    "IDE": {
+     "valeur": 13,
+     "unite": ""
+    },
+    "PLAQUETAS": {
+     "valeur": 271,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "IDP (Ancho de distribución plaquetar)": {
+     "valeur": 16,
+     "unite": ""
+    },
+    "VPM (Volumen Plaquetar Medio)": {
+     "valeur": 9.2,
+     "unite": ""
+    },
+    "PCT (Plaquetocrito)": {
+     "valeur": 0.249,
+     "unite": ""
+    },
+    "DÍMERO 'D'": {
+     "valeur": 1.22,
+     "unite": ""
+    },
+    "SODIO": {
+     "valeur": 139,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 5,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 105.6,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "CREATININA": {
+     "valeur": 1.07,
+     "unite": ""
+    },
+    "HORMONA TIROESTIMULANTE (TSH) ULTRASENSIBLE": {
+     "valeur": 0.174,
+     "unite": ""
+    }
    }
   },
   {
@@ -1249,6 +2888,16 @@
    "unidades": {
     "Temperatura": "ºC",
     "FC": "lat/min"
+   },
+   "vals_enriched": {
+    "Temperatura": {
+     "valeur": 35.6,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 97,
+     "unite": ""
+    }
    }
   },
   {
@@ -1263,6 +2912,12 @@
    "grupo": "constantes",
    "unidades": {
     "Sat. O2": "%"
+   },
+   "vals_enriched": {
+    "Sat. O2": {
+     "valeur": 70,
+     "unite": ""
+    }
    }
   },
   {
@@ -1278,7 +2933,34 @@
    "pdf_id": "PDF010",
    "prc_id": "PRC002",
    "condicion": "aire ambiente (aa)",
-   "grupo": "gasometria"
+   "grupo": "gasometria",
+   "vals_enriched": {
+    "pH": {
+     "valeur": 7.46,
+     "unite": ""
+    },
+    "pO2": {
+     "valeur": 45,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "satO2": {
+     "valeur": 74.1,
+     "unite": ""
+    },
+    "CO2": {
+     "valeur": 24,
+     "unite": ""
+    },
+    "HCO3": {
+     "valeur": 20.4,
+     "unite": ""
+    },
+    "AG": {
+     "valeur": 15,
+     "unite": ""
+    }
+   }
   },
   {
    "date": "2022-01-06",
@@ -1381,6 +3063,226 @@
     "FERRITINA": "ng/mL",
     "NT- PROBNP": "pg/mL",
     "TROPONINA ULTRASENSIBLE (2ª)": "ng/L"
+   },
+   "vals_enriched": {
+    "T. PROTROMBINA": {
+     "valeur": 11.7,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 97,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 1.02,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 1.02,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 1.01,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 31.7,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 777,
+     "unite": ""
+    },
+    "DIMEROS D": {
+     "valeur": 3831,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 5.09,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 15.2,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 47.3,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 92.9,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 29.8,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 32,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13.6,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 14.3,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 8.9,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 3.4,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.8,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 62.7,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 23.7,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 12.3,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 0.6,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.7,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 305,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "PROCALCITONINA": {
+     "valeur": 0.05,
+     "unite": ""
+    },
+    "TROPONINA ULTRASENSIBLE": {
+     "valeur": 76.68,
+     "unite": ""
+    },
+    "MIOGLOBINA": {
+     "valeur": 46,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 264,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 51,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 1.01,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 51.52,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 137,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.37,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 102,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.62,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "GPT": {
+     "valeur": 47,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GOT": {
+     "valeur": 55,
+     "unite": "U/L",
+     "loinc": "1920-8"
+    },
+    "GGT": {
+     "valeur": 219,
+     "unite": "U/L",
+     "loinc": "2324-2"
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 175,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CPK": {
+     "valeur": 48,
+     "unite": ""
+    },
+    "LDH": {
+     "valeur": 274,
+     "unite": ""
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 66.44,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "FERRITINA": {
+     "valeur": 222,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "NT- PROBNP": {
+     "valeur": 11924,
+     "unite": ""
+    },
+    "TROPONINA ULTRASENSIBLE (2ª)": {
+     "valeur": 65.34,
+     "unite": ""
+    }
    }
   },
   {
@@ -1396,6 +3298,16 @@
    "unidades": {
     "Tª": "ºC",
     "FC": "lat/min"
+   },
+   "vals_enriched": {
+    "Tª": {
+     "valeur": 35.6,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 97,
+     "unite": ""
+    }
    }
   },
   {
@@ -1410,6 +3322,12 @@
    "grupo": "constantes",
    "unidades": {
     "Sat. O2": "%"
+   },
+   "vals_enriched": {
+    "Sat. O2": {
+     "valeur": 70,
+     "unite": ""
+    }
    }
   },
   {
@@ -1425,7 +3343,34 @@
    "pdf_id": "PDF015",
    "prc_id": "PRC005",
    "condicion": "Sin Oxígeno",
-   "grupo": "gasometria"
+   "grupo": "gasometria",
+   "vals_enriched": {
+    "pH": {
+     "valeur": 7.46,
+     "unite": ""
+    },
+    "pO2": {
+     "valeur": 45,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "satO2": {
+     "valeur": 74.1,
+     "unite": ""
+    },
+    "CO2": {
+     "valeur": 24,
+     "unite": ""
+    },
+    "HCO3": {
+     "valeur": 20.4,
+     "unite": ""
+    },
+    "AG": {
+     "valeur": 15,
+     "unite": ""
+    }
+   }
   },
   {
    "date": "2022-01-06",
@@ -1528,6 +3473,226 @@
     "FERRITINA": "ng/mL",
     "NT- PROBNP": "pg/mL",
     "TROPONINA ULTRASENSIBLE (2ª)": "ng/L"
+   },
+   "vals_enriched": {
+    "T. PROTROMBINA": {
+     "valeur": 11.7,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 97,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 1.02,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 1.02,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 1.01,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 31.7,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 777,
+     "unite": ""
+    },
+    "DIMEROS D": {
+     "valeur": 3831,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 5.09,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 15.2,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 47.3,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 92.9,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 29.8,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 32,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13.6,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 14.3,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 8.9,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 3.4,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.8,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 62.7,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 23.7,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 12.3,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 0.6,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.7,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 305,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "PROCALCITONINA": {
+     "valeur": 0.05,
+     "unite": ""
+    },
+    "TROPONINA ULTRASENSIBLE": {
+     "valeur": 76.68,
+     "unite": ""
+    },
+    "MIOGLOBINA": {
+     "valeur": 46,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 264,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 51,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 1.01,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 51.52,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 137,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.37,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 102,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.62,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "GPT": {
+     "valeur": 47,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GOT": {
+     "valeur": 55,
+     "unite": "U/L",
+     "loinc": "1920-8"
+    },
+    "GGT": {
+     "valeur": 219,
+     "unite": "U/L",
+     "loinc": "2324-2"
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 175,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CPK": {
+     "valeur": 48,
+     "unite": ""
+    },
+    "LDH": {
+     "valeur": 274,
+     "unite": ""
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 66.44,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "FERRITINA": {
+     "valeur": 222,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "NT- PROBNP": {
+     "valeur": 11924,
+     "unite": ""
+    },
+    "TROPONINA ULTRASENSIBLE (2ª)": {
+     "valeur": 65.34,
+     "unite": ""
+    }
    }
   },
   {
@@ -1541,6 +3706,12 @@
    "grupo": "constantes",
    "unidades": {
     "SatO2": "%"
+   },
+   "vals_enriched": {
+    "SatO2": {
+     "valeur": 95,
+     "unite": ""
+    }
    }
   },
   {
@@ -1554,6 +3725,12 @@
    "grupo": "constantes",
    "unidades": {
     "SatO2": "%"
+   },
+   "vals_enriched": {
+    "SatO2": {
+     "valeur": 94,
+     "unite": ""
+    }
    }
   },
   {
@@ -1590,6 +3767,66 @@
     "CARBOXIHEMOGLOBINA": "%",
     "METAHEMOGLOBINA": "%",
     "HEMOGLOBINA REDUCIDA": "%"
+   },
+   "vals_enriched": {
+    "PH SANGUINEO": {
+     "valeur": 7.51,
+     "unite": "",
+     "loinc": "2744-1"
+    },
+    "PCO2 SANGUINEO": {
+     "valeur": 42,
+     "unite": "mmHg",
+     "loinc": "2019-8"
+    },
+    "PO2 SANGUINEO": {
+     "valeur": 53,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "CO2 total": {
+     "valeur": 34.8,
+     "unite": ""
+    },
+    "EXCESO BASE ACTUAL": {
+     "valeur": 9.5,
+     "unite": ""
+    },
+    "EXCESO BASE STANDARD": {
+     "valeur": 10.5,
+     "unite": ""
+    },
+    "BICARBONATO ACTUAL": {
+     "valeur": 33.5,
+     "unite": "mmol/L",
+     "loinc": "1960-4"
+    },
+    "BICARBONATO STD": {
+     "valeur": 31.8,
+     "unite": "mmol/L",
+     "loinc": "1960-4"
+    },
+    "SATURACION OXIGENO": {
+     "valeur": 86.9,
+     "unite": "%",
+     "loinc": "2708-6"
+    },
+    "OXIHEMOGLOBINA": {
+     "valeur": 84.6,
+     "unite": ""
+    },
+    "CARBOXIHEMOGLOBINA": {
+     "valeur": 2.2,
+     "unite": ""
+    },
+    "METAHEMOGLOBINA": {
+     "valeur": 0.6,
+     "unite": ""
+    },
+    "HEMOGLOBINA REDUCIDA": {
+     "valeur": 12.7,
+     "unite": ""
+    }
    }
   },
   {
@@ -1693,6 +3930,226 @@
     "FERRITINA": "ng/mL",
     "TROPONINA ULTRASENSIBLE": "ng/L",
     "NT- PROBNP": "pg/mL"
+   },
+   "vals_enriched": {
+    "T. PROTROMBINA": {
+     "valeur": 11.5,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 100,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 1,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 1,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 1.3,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 40.8,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 807,
+     "unite": ""
+    },
+    "DIMEROS D": {
+     "valeur": 1631,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.84,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 14.5,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 43.5,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 90,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 30,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 33.4,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 12.7,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 8.3,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 4.9,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 2,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.3,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 58.4,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 24.7,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 12.6,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 3.5,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.8,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 347,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "MPV": {
+     "valeur": 8.4,
+     "unite": ""
+    },
+    "PDW": {
+     "valeur": 17.1,
+     "unite": ""
+    },
+    "PCT": {
+     "valeur": 0.29,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 120,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 56,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.62,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 83.56,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 138,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 3.8,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 96,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.4,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "GPT": {
+     "valeur": 42,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GOT": {
+     "valeur": 36,
+     "unite": "U/L",
+     "loinc": "1920-8"
+    },
+    "GGT": {
+     "valeur": 301,
+     "unite": "U/L",
+     "loinc": "2324-2"
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 261,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CPK": {
+     "valeur": 15,
+     "unite": ""
+    },
+    "LDH": {
+     "valeur": 168,
+     "unite": ""
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 56.5,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "FERRITINA": {
+     "valeur": 285,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "TROPONINA ULTRASENSIBLE": {
+     "valeur": 20.4,
+     "unite": ""
+    },
+    "NT- PROBNP": {
+     "valeur": 114,
+     "unite": ""
+    }
    }
   },
   {
@@ -1822,6 +4279,291 @@
     "TSH (TIROTROPINA)": "mUI/L",
     "VITAMINA B12 (CIANOCOBALAMINA)": "pg/mL",
     "PÉPTIDO NATRIURÉTICO CEREBRAL (BNP)": "pg/mL"
+   },
+   "vals_enriched": {
+    "BASOFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0,
+     "unite": ""
+    },
+    "BASÓFILOS (EN SANGRE)": {
+     "valeur": 0.5,
+     "unite": ""
+    },
+    "CONCENTRACIÓN HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 32.7,
+     "unite": ""
+    },
+    "EOSINÓFILOS (EN SANGRE)": {
+     "valeur": 1.8,
+     "unite": ""
+    },
+    "EOSINÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.1,
+     "unite": ""
+    },
+    "HEMATOCRITO (EN SANGRE)": {
+     "valeur": 43,
+     "unite": "%",
+     "loinc": "4544-3"
+    },
+    "HEMATÍES (EN SANGRE)": {
+     "valeur": 4.52,
+     "unite": "10^6/µL",
+     "loinc": "789-8"
+    },
+    "HEMOGLOBINA (EN SANGRE)": {
+     "valeur": 14.1,
+     "unite": "g/dL",
+     "loinc": "718-7"
+    },
+    "HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 31.1,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN SANGRE)": {
+     "valeur": 6.9,
+     "unite": ""
+    },
+    "LINFOCITOS (EN SANGRE)": {
+     "valeur": 30.5,
+     "unite": ""
+    },
+    "LINFOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 2.1,
+     "unite": ""
+    },
+    "MONOCITOS (EN SANGRE)": {
+     "valeur": 9,
+     "unite": ""
+    },
+    "MONOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.6,
+     "unite": ""
+    },
+    "NEUTRÓFILOS (EN SANGRE)": {
+     "valeur": 58.2,
+     "unite": ""
+    },
+    "NEUTRÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 4,
+     "unite": ""
+    },
+    "PLAQUETAS (EN SANGRE)": {
+     "valeur": 239,
+     "unite": ""
+    },
+    "VELOCIDAD DE SEDIMENTACIÓN GLOBULAR": {
+     "valeur": 9,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO (EN SANGRE)": {
+     "valeur": 95.2,
+     "unite": ""
+    },
+    "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": {
+     "valeur": 8.9,
+     "unite": ""
+    },
+    "ÍNDICE DISTRIBUCIÓN HEMATÍES (CV) (EN SANGRE)": {
+     "valeur": 13.5,
+     "unite": ""
+    },
+    "FERRITINA": {
+     "valeur": 66,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "PROTEÍNA C REACTIVA (PCR)": {
+     "valeur": 0.62,
+     "unite": ""
+    },
+    "TRANSFERRINA: ÍNDICE DE SATURACIÓN (EN SANGRE)": {
+     "valeur": 47,
+     "unite": ""
+    },
+    "BILIRRUBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "CUERPOS CETÓNICOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "DENSIDAD (EN ORINA)": {
+     "valeur": 1.021,
+     "unite": ""
+    },
+    "GLUCOSA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "HEMOGLOBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "LEUCOCITOS (EN ORINA)": {
+     "valeur": 75,
+     "unite": ""
+    },
+    "NITRITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "PH (EN ORINA)": {
+     "valeur": 6,
+     "unite": ""
+    },
+    "PROTEÍNAS (EN ORINA)": {
+     "valeur": 25,
+     "unite": ""
+    },
+    "UROBILINÓGENO (EN ORINA)": {
+     "valeur": "Normal",
+     "unite": ""
+    },
+    "ALANINA-AMINOTRANSFERASA (GPT)": {
+     "valeur": 13,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "ALBÚMINA": {
+     "valeur": 3.6,
+     "unite": "g/dL",
+     "loinc": "1751-7"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.66,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "CALCIO": {
+     "valeur": 9.74,
+     "unite": "mg/dL",
+     "loinc": "17861-6"
+    },
+    "CAPACIDAD FIJACIÓN HIERRO LIBRE": {
+     "valeur": 154.3,
+     "unite": ""
+    },
+    "CAPACIDAD TOTAL DE FIJACION DEL HIERRO": {
+     "valeur": 290,
+     "unite": ""
+    },
+    "CLORURO": {
+     "valeur": 107,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "COLESTEROL HDL": {
+     "valeur": 54.09,
+     "unite": "mg/dL",
+     "loinc": "2085-9"
+    },
+    "COLESTEROL LDL CALCULADO": {
+     "valeur": 151,
+     "unite": "mg/dL",
+     "loinc": "13457-7"
+    },
+    "COLESTEROL TOTAL": {
+     "valeur": 230.2,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "CREATININA (SANGRE)": {
+     "valeur": 0.77,
+     "unite": "mg/dL",
+     "loinc": "2160-0"
+    },
+    "FILTRADO GLOMERULAR ESTIMADO CKD - EPI": {
+     "valeur": 71.27,
+     "unite": ""
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 83,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "FOSFATO": {
+     "valeur": 2.38,
+     "unite": ""
+    },
+    "GAMMA-GLUTAMIL-TRANSPEPTIDASA (gGT)": {
+     "valeur": 56,
+     "unite": ""
+    },
+    "GLUCOSA (SANGRE)": {
+     "valeur": 120.6,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "HEMOGLOBINA GLICADA A1c (HbA1c)": {
+     "valeur": 5.66,
+     "unite": ""
+    },
+    "HIERRO": {
+     "valeur": 136,
+     "unite": "µg/dL",
+     "loinc": "2498-4"
+    },
+    "POTASIO": {
+     "valeur": 4.22,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "PROTEÍNAS TOTALES": {
+     "valeur": 6.05,
+     "unite": "g/dL",
+     "loinc": "2885-2"
+    },
+    "SODIO": {
+     "valeur": 142,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "TRIGLICERIDOS (SANGRE)": {
+     "valeur": 124.8,
+     "unite": "mg/dL",
+     "loinc": "2571-8"
+    },
+    "URATO": {
+     "valeur": 3.98,
+     "unite": "mg/dL",
+     "loinc": "3084-1"
+    },
+    "UREA": {
+     "valeur": 40.48,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "ACIDO FOLICO (FOLATO)": {
+     "valeur": 10.24,
+     "unite": "ng/mL",
+     "loinc": "2284-8"
+    },
+    "CALCIDIOL (25 HIDROXICOLECALCIFEROL)": {
+     "valeur": 27.1,
+     "unite": "ng/mL",
+     "loinc": "1989-3"
+    },
+    "TIROXINA LIBRE (T4 LIBRE)": {
+     "valeur": 0.94,
+     "unite": "ng/dL",
+     "loinc": "3024-7"
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 0.6,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "VITAMINA B12 (CIANOCOBALAMINA)": {
+     "valeur": 152,
+     "unite": "pg/mL",
+     "loinc": "2132-9"
+    },
+    "PÉPTIDO NATRIURÉTICO CEREBRAL (BNP)": {
+     "valeur": 95.3,
+     "unite": ""
+    }
    }
   },
   {
@@ -1840,7 +4582,49 @@
    },
    "pdf_id": "PDF030",
    "prc_id": "PRC021",
-   "grupo": "laboratorio"
+   "grupo": "laboratorio",
+   "vals_enriched": {
+    "BILIRRUBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "CUERPOS CETÓNICOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "DENSIDAD (EN ORINA)": {
+     "valeur": 1.015,
+     "unite": ""
+    },
+    "GLUCOSA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "HEMOGLOBINA (EN ORINA)": {
+     "valeur": 0.06,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "NITRITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "PH (EN ORINA)": {
+     "valeur": 7,
+     "unite": ""
+    },
+    "PROTEÍNAS (EN ORINA)": {
+     "valeur": 25,
+     "unite": ""
+    },
+    "UROBILINÓGENO (EN ORINA)": {
+     "valeur": "Normal",
+     "unite": ""
+    }
+   }
   },
   {
    "date": "2022-09-13",
@@ -1853,6 +4637,12 @@
    "grupo": "laboratorio",
    "unidades": {
     "hipoecogenicidad (lesión fibrótica residual en región glútea izquierda)": "mm"
+   },
+   "vals_enriched": {
+    "hipoecogenicidad (lesión fibrótica residual en región glútea izquierda)": {
+     "valeur": "9.5 x 3.2",
+     "unite": ""
+    }
    }
   },
   {
@@ -1928,6 +4718,160 @@
     "EOSINOFILOS": "x10^3/µL",
     "BASOFILOS": "x10^3/µL",
     "PLAQUETAS": "x10^3/µL"
+   },
+   "vals_enriched": {
+    "TA sistólica": {
+     "valeur": 119,
+     "unite": ""
+    },
+    "TA diastólica": {
+     "valeur": 57,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 55,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 156,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 48,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.81,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 66.89,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 137,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.77,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 101,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "GPT": {
+     "valeur": 13,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 22.9,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "NT- PROBNP": {
+     "valeur": 101,
+     "unite": ""
+    },
+    "T. PROTROMBINA": {
+     "valeur": 14.3,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 74,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 1.24,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 1.24,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 0.98,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 31,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 701,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.57,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 13.9,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 42.3,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 92.6,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 30.5,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 32.9,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13.7,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 6.2,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 4.7,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 1.1,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 0.4,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "PLAQUETAS": {
+     "valeur": 214,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    }
    }
   },
   {
@@ -1941,6 +4885,13 @@
    "grupo": "constantes",
    "unidades": {
     "SaO2": "%"
+   },
+   "vals_enriched": {
+    "SaO2": {
+     "valeur": 92,
+     "unite": "%",
+     "loinc": "2708-6"
+    }
    }
   },
   {
@@ -1965,6 +4916,36 @@
     "POC EXCESO BASE ACTUAL": "mmol/L",
     "POC BICARBONATO STD": "mmol/L",
     "POC HEMATOCRITO": "%"
+   },
+   "vals_enriched": {
+    "POC SATURACION OXIGENO": {
+     "valeur": 97.7,
+     "unite": ""
+    },
+    "POC PH SANGUINEO": {
+     "valeur": 7.36,
+     "unite": ""
+    },
+    "POC PCO2 SANGUINEO": {
+     "valeur": 43,
+     "unite": ""
+    },
+    "POC PO2 SANGUINEO": {
+     "valeur": 94,
+     "unite": ""
+    },
+    "POC EXCESO BASE ACTUAL": {
+     "valeur": -1.3,
+     "unite": ""
+    },
+    "POC BICARBONATO STD": {
+     "valeur": 23.9,
+     "unite": ""
+    },
+    "POC HEMATOCRITO": {
+     "valeur": 45,
+     "unite": ""
+    }
    }
   },
   {
@@ -1989,6 +4970,42 @@
     "TSH (TIROTROPINA)": "mUI/L",
     "VITAMINA B12 (CIANOCOBALAMINA)": "pg/mL",
     "DIMERO D DE LA FIBRINA": "ng/mL"
+   },
+   "vals_enriched": {
+    "GLUCOSA (SANGRE)": {
+     "valeur": 101.4,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "HEMOGLOBINA GLICADA A1c (HbA1c)": {
+     "valeur": 6.17,
+     "unite": ""
+    },
+    "CALCIDIOL (25 HIDROXICOLECALCIFEROL)": {
+     "valeur": 15.11,
+     "unite": "ng/mL",
+     "loinc": "1989-3"
+    },
+    "TIROXINA LIBRE (T4 LIBRE)": {
+     "valeur": 0.99,
+     "unite": "ng/dL",
+     "loinc": "3024-7"
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 1.25,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "VITAMINA B12 (CIANOCOBALAMINA)": {
+     "valeur": 520,
+     "unite": "pg/mL",
+     "loinc": "2132-9"
+    },
+    "DIMERO D DE LA FIBRINA": {
+     "valeur": 335,
+     "unite": "ng/mL",
+     "loinc": "48065-7"
+    }
    }
   },
   {
@@ -2008,6 +5025,24 @@
     "Tª": "ºC",
     "FC": "lat/min",
     "Sat. O2": "%"
+   },
+   "vals_enriched": {
+    "TA": {
+     "valeur": "150/62",
+     "unite": ""
+    },
+    "Tª": {
+     "valeur": 36.5,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 71,
+     "unite": ""
+    },
+    "Sat. O2": {
+     "valeur": 95,
+     "unite": ""
+    }
    }
   },
   {
@@ -2122,6 +5157,260 @@
     "TSH (TIROTROPINA)": "mUI/L",
     "VITAMINA B12 (CIANOCOBALAMINA)": "pg/mL",
     "PÉPTIDO NATRIURÉTICO CEREBRAL (BNP)": "pg/mL"
+   },
+   "vals_enriched": {
+    "BASOFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.1,
+     "unite": ""
+    },
+    "BASÓFILOS (EN SANGRE)": {
+     "valeur": 0.8,
+     "unite": ""
+    },
+    "CONCENTRACIÓN HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 33,
+     "unite": ""
+    },
+    "EOSINÓFILOS (EN SANGRE)": {
+     "valeur": 2.7,
+     "unite": ""
+    },
+    "EOSINÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.2,
+     "unite": ""
+    },
+    "HEMATOCRITO (EN SANGRE)": {
+     "valeur": 41.7,
+     "unite": "%",
+     "loinc": "4544-3"
+    },
+    "HEMATÍES (EN SANGRE)": {
+     "valeur": 4.53,
+     "unite": "10^6/µL",
+     "loinc": "789-8"
+    },
+    "HEMOGLOBINA (EN SANGRE)": {
+     "valeur": 13.8,
+     "unite": "g/dL",
+     "loinc": "718-7"
+    },
+    "HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 30.4,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN SANGRE)": {
+     "valeur": 8.4,
+     "unite": ""
+    },
+    "LINFOCITOS (EN SANGRE)": {
+     "valeur": 41,
+     "unite": ""
+    },
+    "LINFOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 3.4,
+     "unite": ""
+    },
+    "MONOCITOS (EN SANGRE)": {
+     "valeur": 11.5,
+     "unite": ""
+    },
+    "MONOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 1,
+     "unite": ""
+    },
+    "NEUTRÓFILOS (EN SANGRE)": {
+     "valeur": 44,
+     "unite": ""
+    },
+    "NEUTRÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 3.7,
+     "unite": ""
+    },
+    "PLAQUETAS (EN SANGRE)": {
+     "valeur": 236,
+     "unite": ""
+    },
+    "VELOCIDAD DE SEDIMENTACIÓN GLOBULAR": {
+     "valeur": 20,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO (EN SANGRE)": {
+     "valeur": 92.1,
+     "unite": ""
+    },
+    "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": {
+     "valeur": 9,
+     "unite": ""
+    },
+    "ÍNDICE DISTRIBUCIÓN HEMATÍES (CV) (EN SANGRE)": {
+     "valeur": 13.5,
+     "unite": ""
+    },
+    "FERRITINA": {
+     "valeur": 77,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "PROTEÍNA C REACTIVA (PCR)": {
+     "valeur": 4.16,
+     "unite": ""
+    },
+    "ALANINA-AMINOTRANSFERASA (GPT)": {
+     "valeur": 11,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "ALBÚMINA": {
+     "valeur": 3.7,
+     "unite": "g/dL",
+     "loinc": "1751-7"
+    },
+    "CLORURO": {
+     "valeur": 104,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "COLESTEROL HDL": {
+     "valeur": 54.93,
+     "unite": "mg/dL",
+     "loinc": "2085-9"
+    },
+    "COLESTEROL LDL CALCULADO": {
+     "valeur": 202,
+     "unite": "mg/dL",
+     "loinc": "13457-7"
+    },
+    "COLESTEROL TOTAL": {
+     "valeur": 281.7,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "CREATININA (SANGRE)": {
+     "valeur": 0.85,
+     "unite": "mg/dL",
+     "loinc": "2160-0"
+    },
+    "FILTRADO GLOMERULAR ESTIMADO CKD - EPI": {
+     "valeur": 62.45,
+     "unite": ""
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 89,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "GAMMA-GLUTAMIL-TRANSPEPTIDASA (gGT)": {
+     "valeur": 46,
+     "unite": ""
+    },
+    "GLUCOSA (SANGRE)": {
+     "valeur": 102.2,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "HEMOGLOBINA GLICADA A1c (HbA1c)": {
+     "valeur": 6.01,
+     "unite": ""
+    },
+    "HIERRO": {
+     "valeur": 105,
+     "unite": "µg/dL",
+     "loinc": "2498-4"
+    },
+    "POTASIO": {
+     "valeur": 4.26,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "PROTEÍNAS TOTALES": {
+     "valeur": 6.12,
+     "unite": "g/dL",
+     "loinc": "2885-2"
+    },
+    "SODIO": {
+     "valeur": 139,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "TRIGLICERIDOS (SANGRE)": {
+     "valeur": 126.2,
+     "unite": "mg/dL",
+     "loinc": "2571-8"
+    },
+    "URATO": {
+     "valeur": 4.82,
+     "unite": "mg/dL",
+     "loinc": "3084-1"
+    },
+    "UREA": {
+     "valeur": 45.3,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "ACIDO FOLICO (FOLATO)": {
+     "valeur": 9.55,
+     "unite": "ng/mL",
+     "loinc": "2284-8"
+    },
+    "CALCIDIOL (25 HIDROXICOLECALCIFEROL)": {
+     "valeur": 15.96,
+     "unite": "ng/mL",
+     "loinc": "1989-3"
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 1.16,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "VITAMINA B12 (CIANOCOBALAMINA)": {
+     "valeur": 234,
+     "unite": "pg/mL",
+     "loinc": "2132-9"
+    },
+    "PÉPTIDO NATRIURÉTICO CEREBRAL (BNP)": {
+     "valeur": 73.6,
+     "unite": ""
+    },
+    "BILIRRUBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "CUERPOS CETÓNICOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "DENSIDAD (EN ORINA)": {
+     "valeur": 1.018,
+     "unite": ""
+    },
+    "GLUCOSA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "HEMOGLOBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "LEUCOCITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "NITRITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "PH (EN ORINA)": {
+     "valeur": 5.5,
+     "unite": ""
+    },
+    "PROTEÍNAS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "UROBILINÓGENO (EN ORINA)": {
+     "valeur": "normal",
+     "unite": ""
+    }
    }
   },
   {
@@ -2236,6 +5525,260 @@
     "TSH (TIROTROPINA)": "mUI/L",
     "VITAMINA B12 (CIANOCOBALAMINA)": "pg/mL",
     "PÉPTIDO NATRIURÉTICO CEREBRAL (BNP)": "pg/mL"
+   },
+   "vals_enriched": {
+    "BASOFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.1,
+     "unite": ""
+    },
+    "BASÓFILOS (EN SANGRE)": {
+     "valeur": 0.8,
+     "unite": ""
+    },
+    "CONCENTRACIÓN HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 33,
+     "unite": ""
+    },
+    "EOSINÓFILOS (EN SANGRE)": {
+     "valeur": 2.7,
+     "unite": ""
+    },
+    "EOSINÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 0.2,
+     "unite": ""
+    },
+    "HEMATOCRITO (EN SANGRE)": {
+     "valeur": 41.7,
+     "unite": "%",
+     "loinc": "4544-3"
+    },
+    "HEMATÍES (EN SANGRE)": {
+     "valeur": 4.53,
+     "unite": "10^6/µL",
+     "loinc": "789-8"
+    },
+    "HEMOGLOBINA (EN SANGRE)": {
+     "valeur": 13.8,
+     "unite": "g/dL",
+     "loinc": "718-7"
+    },
+    "HEMOGLOBINA CORPUSCULAR MEDIA (EN SANGRE)": {
+     "valeur": 30.4,
+     "unite": ""
+    },
+    "LEUCOCITOS (EN SANGRE)": {
+     "valeur": 8.4,
+     "unite": ""
+    },
+    "LINFOCITOS (EN SANGRE)": {
+     "valeur": 41,
+     "unite": ""
+    },
+    "LINFOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 3.4,
+     "unite": ""
+    },
+    "MONOCITOS (EN SANGRE)": {
+     "valeur": 11.5,
+     "unite": ""
+    },
+    "MONOCITOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 1,
+     "unite": ""
+    },
+    "NEUTRÓFILOS (EN SANGRE)": {
+     "valeur": 44,
+     "unite": ""
+    },
+    "NEUTRÓFILOS ABSOLUTOS (EN SANGRE)": {
+     "valeur": 3.7,
+     "unite": ""
+    },
+    "PLAQUETAS (EN SANGRE)": {
+     "valeur": 236,
+     "unite": ""
+    },
+    "VELOCIDAD DE SEDIMENTACIÓN GLOBULAR": {
+     "valeur": 20,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO (EN SANGRE)": {
+     "valeur": 92.1,
+     "unite": ""
+    },
+    "VOLUMEN PLAQUETAR MEDIO (EN SANGRE)": {
+     "valeur": 9,
+     "unite": ""
+    },
+    "ÍNDICE DISTRIBUCIÓN HEMATÍES (CV) (EN SANGRE)": {
+     "valeur": 13.5,
+     "unite": ""
+    },
+    "FERRITINA": {
+     "valeur": 77,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "PROTEÍNA C REACTIVA (PCR)": {
+     "valeur": 4.16,
+     "unite": ""
+    },
+    "ALANINA-AMINOTRANSFERASA (GPT)": {
+     "valeur": 11,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "ALBÚMINA": {
+     "valeur": 3.7,
+     "unite": "g/dL",
+     "loinc": "1751-7"
+    },
+    "CLORURO": {
+     "valeur": 104,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "COLESTEROL HDL": {
+     "valeur": 54.93,
+     "unite": "mg/dL",
+     "loinc": "2085-9"
+    },
+    "COLESTEROL LDL CALCULADO": {
+     "valeur": 202,
+     "unite": "mg/dL",
+     "loinc": "13457-7"
+    },
+    "COLESTEROL TOTAL": {
+     "valeur": 281.7,
+     "unite": "mg/dL",
+     "loinc": "2093-3"
+    },
+    "CREATININA (SANGRE)": {
+     "valeur": 0.85,
+     "unite": "mg/dL",
+     "loinc": "2160-0"
+    },
+    "FILTRADO GLOMERULAR ESTIMADO CKD - EPI": {
+     "valeur": 62.45,
+     "unite": ""
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 89,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "GAMMA-GLUTAMIL-TRANSPEPTIDASA (gGT)": {
+     "valeur": 46,
+     "unite": ""
+    },
+    "GLUCOSA (SANGRE)": {
+     "valeur": 102.2,
+     "unite": "mg/dL",
+     "loinc": "2345-7"
+    },
+    "HEMOGLOBINA GLICADA A1c (HbA1c)": {
+     "valeur": 6.01,
+     "unite": ""
+    },
+    "HIERRO": {
+     "valeur": 105,
+     "unite": "µg/dL",
+     "loinc": "2498-4"
+    },
+    "POTASIO": {
+     "valeur": 4.26,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "PROTEÍNAS TOTALES": {
+     "valeur": 6.12,
+     "unite": "g/dL",
+     "loinc": "2885-2"
+    },
+    "SODIO": {
+     "valeur": 139,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "TRIGLICERIDOS (SANGRE)": {
+     "valeur": 126.2,
+     "unite": "mg/dL",
+     "loinc": "2571-8"
+    },
+    "URATO": {
+     "valeur": 4.82,
+     "unite": "mg/dL",
+     "loinc": "3084-1"
+    },
+    "UREA": {
+     "valeur": 45.3,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "ACIDO FOLICO (FOLATO)": {
+     "valeur": 9.55,
+     "unite": "ng/mL",
+     "loinc": "2284-8"
+    },
+    "CALCIDIOL (25 HIDROXICOLECALCIFEROL)": {
+     "valeur": 15.96,
+     "unite": "ng/mL",
+     "loinc": "1989-3"
+    },
+    "TSH (TIROTROPINA)": {
+     "valeur": 1.16,
+     "unite": "mclU/mL",
+     "loinc": "3016-3"
+    },
+    "VITAMINA B12 (CIANOCOBALAMINA)": {
+     "valeur": 234,
+     "unite": "pg/mL",
+     "loinc": "2132-9"
+    },
+    "PÉPTIDO NATRIURÉTICO CEREBRAL (BNP)": {
+     "valeur": 73.6,
+     "unite": ""
+    },
+    "BILIRRUBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "CUERPOS CETÓNICOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "DENSIDAD (EN ORINA)": {
+     "valeur": 1.018,
+     "unite": ""
+    },
+    "GLUCOSA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "HEMOGLOBINA (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "LEUCOCITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "NITRITOS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "PH (EN ORINA)": {
+     "valeur": 5.5,
+     "unite": ""
+    },
+    "PROTEÍNAS (EN ORINA)": {
+     "valeur": "Negativo",
+     "unite": ""
+    },
+    "UROBILINÓGENO (EN ORINA)": {
+     "valeur": "normal",
+     "unite": ""
+    }
    }
   },
   {
@@ -2328,6 +5871,200 @@
     "CLORO": "mmol/L",
     "PROTEINA C REACTIVA": "mg/L",
     "NT- PROBNP": "pg/mL"
+   },
+   "vals_enriched": {
+    "Sat. O2 (Sin Oxígeno)": {
+     "valeur": 87,
+     "unite": ""
+    },
+    "TA sistólica": {
+     "valeur": 141,
+     "unite": ""
+    },
+    "TA diastólica": {
+     "valeur": 75,
+     "unite": ""
+    },
+    "Tª (Timpánica)": {
+     "valeur": 37.6,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 69,
+     "unite": ""
+    },
+    "T. PROTROMBINA": {
+     "valeur": 10.8,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 100,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 0.94,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 0.94,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 0.88,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 27.7,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 556,
+     "unite": ""
+    },
+    "T.TROMBINA": {
+     "valeur": 21,
+     "unite": ""
+    },
+    "DIMEROS D": {
+     "valeur": 2583,
+     "unite": ""
+    },
+    "Tiempo de trombina Ratio": {
+     "valeur": 0.91,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.4,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 13.8,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 40.7,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 92.3,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 31.3,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 33.9,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13.5,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 9.7,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 5.8,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 2.5,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.2,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 59.9,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 26.3,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 11.9,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 1.3,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.6,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 235,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "GLUCOSA": {
+     "valeur": 116,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 37,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.95,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 53.85,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 142,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.52,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 108,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 14.9,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "NT- PROBNP": {
+     "valeur": 220,
+     "unite": ""
+    }
    }
   },
   {
@@ -2341,6 +6078,12 @@
    "grupo": "constantes",
    "unidades": {
     "SpO2": "%"
+   },
+   "vals_enriched": {
+    "SpO2": {
+     "valeur": 96,
+     "unite": ""
+    }
    }
   },
   {
@@ -2433,6 +6176,200 @@
     "CLORO": "mmol/L",
     "PROTEINA C REACTIVA": "mg/L",
     "NT- PROBNP": "pg/mL"
+   },
+   "vals_enriched": {
+    "Sat. O2 (Sin Oxígeno)": {
+     "valeur": 87,
+     "unite": ""
+    },
+    "TA sistólica": {
+     "valeur": 141,
+     "unite": ""
+    },
+    "TA diastólica": {
+     "valeur": 75,
+     "unite": ""
+    },
+    "Tª (Timpánica)": {
+     "valeur": 37.6,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 69,
+     "unite": ""
+    },
+    "T. PROTROMBINA": {
+     "valeur": 10.8,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 100,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 0.94,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 0.94,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 0.88,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 27.7,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 556,
+     "unite": ""
+    },
+    "T.TROMBINA": {
+     "valeur": 21,
+     "unite": ""
+    },
+    "DIMEROS D": {
+     "valeur": 2583,
+     "unite": ""
+    },
+    "Tiempo de trombina Ratio": {
+     "valeur": 0.91,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 4.4,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 13.8,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 40.7,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 92.3,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 31.3,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 33.9,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13.5,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 9.7,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 5.8,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 2.5,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.2,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0.1,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 59.9,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 26.3,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 11.9,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 1.3,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.6,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 235,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "GLUCOSA": {
+     "valeur": 116,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 37,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.95,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 53.85,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 142,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.52,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 108,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 14.9,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "NT- PROBNP": {
+     "valeur": 220,
+     "unite": ""
+    }
    }
   },
   {
@@ -2446,6 +6383,12 @@
    "grupo": "constantes",
    "unidades": {
     "SpO2 con GN 2.5lpm (IC Neumología)": "%"
+   },
+   "vals_enriched": {
+    "SpO2 con GN 2.5lpm (IC Neumología)": {
+     "valeur": 96,
+     "unite": ""
+    }
    }
   },
   {
@@ -2456,7 +6399,13 @@
    "pdf_id": "PDF005",
    "prc_id": "PRC005",
    "condicion": "FiO2 21%",
-   "grupo": "gasometria"
+   "grupo": "gasometria",
+   "vals_enriched": {
+    "insuficiencia respiratoria parcial crónica (no agudizada)": {
+     "valeur": "",
+     "unite": ""
+    }
+   }
   },
   {
    "date": "2025-07-19",
@@ -2472,6 +6421,20 @@
     "FG": "ml/min/sup",
     "dimero-D": "ng/mL",
     "SpO2": "%"
+   },
+   "vals_enriched": {
+    "FG": {
+     "valeur": 53.85,
+     "unite": ""
+    },
+    "dimero-D": {
+     "valeur": 2583,
+     "unite": ""
+    },
+    "SpO2": {
+     "valeur": 82,
+     "unite": ""
+    }
    }
   },
   {
@@ -2487,6 +6450,16 @@
    "unidades": {
     "BARTHEL": "/100",
     "BRADEN - BERGSTROM": "/23"
+   },
+   "vals_enriched": {
+    "BARTHEL": {
+     "valeur": 5,
+     "unite": ""
+    },
+    "BRADEN - BERGSTROM": {
+     "valeur": 14,
+     "unite": ""
+    }
    }
   },
   {
@@ -2500,6 +6473,12 @@
    "grupo": "constantes",
    "unidades": {
     "J.H. DOWNTON HGC": "/12"
+   },
+   "vals_enriched": {
+    "J.H. DOWNTON HGC": {
+     "valeur": 7,
+     "unite": ""
+    }
    }
   },
   {
@@ -2521,6 +6500,28 @@
     "FC": "lat/min",
     "Sat. O2": "%",
     "Vol. O2": "L/m"
+   },
+   "vals_enriched": {
+    "TA": {
+     "valeur": "172/81",
+     "unite": ""
+    },
+    "Tª": {
+     "valeur": 36.4,
+     "unite": ""
+    },
+    "FC": {
+     "valeur": 91,
+     "unite": ""
+    },
+    "Sat. O2": {
+     "valeur": 86,
+     "unite": ""
+    },
+    "Vol. O2": {
+     "valeur": 8,
+     "unite": ""
+    }
    }
   },
   {
@@ -2543,6 +6544,34 @@
     "HCO3": "mmol/L",
     "EBA": "mmol/L",
     "Láctico": "mmol/L"
+   },
+   "vals_enriched": {
+    "PH": {
+     "valeur": 7.29,
+     "unite": ""
+    },
+    "pCO2": {
+     "valeur": 65,
+     "unite": "mmHg",
+     "loinc": "2019-8"
+    },
+    "pO2": {
+     "valeur": 76,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "HCO3": {
+     "valeur": 26.8,
+     "unite": ""
+    },
+    "EBA": {
+     "valeur": "+4.7",
+     "unite": ""
+    },
+    "Láctico": {
+     "valeur": 1.8,
+     "unite": ""
+    }
    }
   },
   {
@@ -2577,6 +6606,57 @@
     "K": "mmol/L",
     "Na": "mmol/L",
     "Ca": "mg/dL"
+   },
+   "vals_enriched": {
+    "pH": {
+     "valeur": 7.43,
+     "unite": ""
+    },
+    "pO2": {
+     "valeur": 62,
+     "unite": "mmHg",
+     "loinc": "2703-7"
+    },
+    "satO2": {
+     "valeur": 94.7,
+     "unite": ""
+    },
+    "CO2": {
+     "valeur": 46,
+     "unite": ""
+    },
+    "HCO3": {
+     "valeur": 30.5,
+     "unite": ""
+    },
+    "AG": {
+     "valeur": 6,
+     "unite": ""
+    },
+    "Hb": {
+     "valeur": 14.7,
+     "unite": ""
+    },
+    "Glu": {
+     "valeur": 182,
+     "unite": ""
+    },
+    "Lactato": {
+     "valeur": 1.1,
+     "unite": ""
+    },
+    "K": {
+     "valeur": 5.3,
+     "unite": ""
+    },
+    "Na": {
+     "valeur": 133,
+     "unite": ""
+    },
+    "Ca": {
+     "valeur": 5.46,
+     "unite": ""
+    }
    }
   },
   {
@@ -2680,7 +6760,227 @@
     "TROPONINA ULTRASENSIBLE": "ng/L",
     "MIOGLOBINA": "ng/mL"
    },
-   "src": ""
+   "src": "",
+   "vals_enriched": {
+    "HEMATIES": {
+     "valeur": 4.85,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 14.6,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 44.9,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 92.5,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 30.1,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 32.5,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13.3,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 12.8,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 10.7,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 0.8,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.2,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 83.8,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 6.3,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 9.4,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 0.2,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.3,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 239,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    },
+    "T. PROTROMBINA": {
+     "valeur": 18.9,
+     "unite": ""
+    },
+    "INDICE DE QUICK": {
+     "valeur": 47,
+     "unite": ""
+    },
+    "INR": {
+     "valeur": 1.66,
+     "unite": "",
+     "loinc": "6301-6"
+    },
+    "TP RATIO": {
+     "valeur": 1.64,
+     "unite": ""
+    },
+    "TTPA RATIO": {
+     "valeur": 1.16,
+     "unite": ""
+    },
+    "T.TROMBOPLASTINA PARCIAL ACTIV": {
+     "valeur": 36.4,
+     "unite": ""
+    },
+    "FIBRINOGENO": {
+     "valeur": 565,
+     "unite": ""
+    },
+    "T.TROMBINA": {
+     "valeur": 19.4,
+     "unite": ""
+    },
+    "Tiempo de trombina Ratio": {
+     "valeur": 0.69,
+     "unite": ""
+    },
+    "GLUCOSA": {
+     "valeur": 219,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 31,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.71,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 76.71,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 136,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.95,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 100,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "BILIRRUBINA TOTAL": {
+     "valeur": 0.36,
+     "unite": "mg/dL",
+     "loinc": "1975-2"
+    },
+    "GPT": {
+     "valeur": 18,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "GOT": {
+     "valeur": 26,
+     "unite": "U/L",
+     "loinc": "1920-8"
+    },
+    "GGT": {
+     "valeur": 85,
+     "unite": "U/L",
+     "loinc": "2324-2"
+    },
+    "FOSFATASA ALCALINA": {
+     "valeur": 115,
+     "unite": "U/L",
+     "loinc": "6768-6"
+    },
+    "CPK": {
+     "valeur": 56,
+     "unite": ""
+    },
+    "LDH": {
+     "valeur": 218,
+     "unite": ""
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 45.2,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "FERRITINA": {
+     "valeur": 125,
+     "unite": "ng/mL",
+     "loinc": "2276-4"
+    },
+    "NT- PROBNP": {
+     "valeur": 220,
+     "unite": ""
+    },
+    "PROCALCITONINA": {
+     "valeur": 0.03,
+     "unite": ""
+    },
+    "TROPONINA ULTRASENSIBLE": {
+     "valeur": 9.74,
+     "unite": ""
+    },
+    "MIOGLOBINA": {
+     "valeur": 48,
+     "unite": ""
+    }
+   }
   },
   {
    "date": "2026-01-13",
@@ -2717,6 +7017,64 @@
     "Bicarbonato standard": "mmol/L",
     "Bicarbonato calculado": "mmol/L",
     "Exceso de base en sangre": "mmol/L"
+   },
+   "vals_enriched": {
+    "Ph sanguíneo": {
+     "valeur": 7.44,
+     "unite": ""
+    },
+    "Ph corregido": {
+     "valeur": 7.45,
+     "unite": ""
+    },
+    "PCO2 sanguíneo": {
+     "valeur": 46,
+     "unite": ""
+    },
+    "PCO2 sanguíneo corregido": {
+     "valeur": 44,
+     "unite": ""
+    },
+    "PO2 sanguíneo": {
+     "valeur": 69,
+     "unite": ""
+    },
+    "PO2 sanguíneo corregido": {
+     "valeur": 65,
+     "unite": ""
+    },
+    "Saturación oxígeno": {
+     "valeur": 95.7,
+     "unite": ""
+    },
+    "Oxihemoglobina": {
+     "valeur": 93.8,
+     "unite": ""
+    },
+    "Carboxihemoglobina": {
+     "valeur": 1.3,
+     "unite": ""
+    },
+    "Metahemoglobina": {
+     "valeur": 0.6,
+     "unite": ""
+    },
+    "Hemoglobina reducida": {
+     "valeur": 4.2,
+     "unite": ""
+    },
+    "Bicarbonato standard": {
+     "valeur": 29.4,
+     "unite": ""
+    },
+    "Bicarbonato calculado": {
+     "valeur": 31.2,
+     "unite": ""
+    },
+    "Exceso de base en sangre": {
+     "valeur": 5.9,
+     "unite": ""
+    }
    }
   },
   {
@@ -2786,7 +7144,145 @@
     "BASOFILOS %": "%",
     "PLAQUETAS": "x 10^3/µL"
    },
-   "src": ""
+   "src": "",
+   "vals_enriched": {
+    "GLUCOSA": {
+     "valeur": 140,
+     "unite": ""
+    },
+    "UREA": {
+     "valeur": 76,
+     "unite": "mg/dL",
+     "loinc": "3094-0"
+    },
+    "CREATININA": {
+     "valeur": 0.7,
+     "unite": ""
+    },
+    "FILTRADO GLOM.ESTIMADO CKD-EPI": {
+     "valeur": 77.76,
+     "unite": "mL/min",
+     "loinc": "62238-1"
+    },
+    "SODIO": {
+     "valeur": 141,
+     "unite": "mmol/L",
+     "loinc": "2951-2"
+    },
+    "POTASIO": {
+     "valeur": 4.15,
+     "unite": "mmol/L",
+     "loinc": "2823-3"
+    },
+    "CLORO": {
+     "valeur": 99,
+     "unite": "mmol/L",
+     "loinc": "2075-0"
+    },
+    "GPT": {
+     "valeur": 250,
+     "unite": "U/L",
+     "loinc": "1742-6"
+    },
+    "PROTEINA C REACTIVA": {
+     "valeur": 1.42,
+     "unite": "mg/L",
+     "loinc": "1988-5"
+    },
+    "NT- PROBNP": {
+     "valeur": 177,
+     "unite": ""
+    },
+    "HEMATIES": {
+     "valeur": 5.06,
+     "unite": ""
+    },
+    "HEMOGLOBINA": {
+     "valeur": 15.5,
+     "unite": ""
+    },
+    "HEMATOCRITO": {
+     "valeur": 45.2,
+     "unite": ""
+    },
+    "VOLUMEN CORPUSCULAR MEDIO": {
+     "valeur": 89.5,
+     "unite": ""
+    },
+    "HBG CORPUSCULAR MEDIA": {
+     "valeur": 30.6,
+     "unite": ""
+    },
+    "CONC. HBG CORPUSCULAR MEDIA": {
+     "valeur": 34.2,
+     "unite": ""
+    },
+    "RDW-CV": {
+     "valeur": 13,
+     "unite": "%",
+     "loinc": "788-0"
+    },
+    "LEUCOCITOS": {
+     "valeur": 14.3,
+     "unite": "10^3/µL",
+     "loinc": "6690-2"
+    },
+    "NEUTROFILOS": {
+     "valeur": 11.6,
+     "unite": "10^3/µL",
+     "loinc": "751-8"
+    },
+    "LINFOCITOS": {
+     "valeur": 1.4,
+     "unite": "10^3/µL",
+     "loinc": "731-0"
+    },
+    "MONOCITOS": {
+     "valeur": 1.3,
+     "unite": "10^3/µL",
+     "loinc": "742-7"
+    },
+    "EOSINOFILOS": {
+     "valeur": 0,
+     "unite": "10^3/µL",
+     "loinc": "711-2"
+    },
+    "BASOFILOS": {
+     "valeur": 0,
+     "unite": "10^3/µL",
+     "loinc": "704-7"
+    },
+    "NEUTROFILOS %": {
+     "valeur": 80.9,
+     "unite": "%",
+     "loinc": "770-8"
+    },
+    "LINFOCITOS %": {
+     "valeur": 9.8,
+     "unite": "%",
+     "loinc": "736-9"
+    },
+    "MONOCITOS %": {
+     "valeur": 9.1,
+     "unite": "%",
+     "loinc": "5905-5"
+    },
+    "EOSINOFILOS %": {
+     "valeur": 0.1,
+     "unite": "%",
+     "loinc": "713-8"
+    },
+    "BASOFILOS %": {
+     "valeur": 0.1,
+     "unite": "%",
+     "loinc": "706-2"
+    },
+    "PLAQUETAS": {
+     "valeur": 245,
+     "unite": "10^3/µL",
+     "loinc": "777-3"
+    }
+   }
   },
   {
    "date": "2026-11-09",
@@ -2800,6 +7296,16 @@
    "unidades": {
     "Índice de Barthel": "Dependiente Moderado",
     "Test de Pfeiffer": "Deterioro cognitivo importante (Patológico)"
+   },
+   "vals_enriched": {
+    "Índice de Barthel": {
+     "valeur": 50,
+     "unite": ""
+    },
+    "Test de Pfeiffer": {
+     "valeur": 9,
+     "unite": ""
+    }
    }
   }
  ],
@@ -3817,7 +8323,7 @@
    "date": "2021-09-03",
    "type": "ingreso",
    "title": "Interconsulta Trabajo Social",
-   "text": "Viven en masía en Les Useres. Hasta el episodio actual era autónoma. Problemas de acceso a recursos sanitarios. Necesitarían servicios de ayuda a domicilio. Pareja (Pierre) comenta posible traslado a Navarra al alta.",
+   "text": "Viven en masía en anonymized. Hasta el episodio actual era autónoma. Problemas de acceso a recursos sanitarios. Necesitarían servicios de ayuda a domicilio. Pareja (anonymized) comenta posible traslado a Navarra al alta.",
    "pdf_id": "PDF011",
    "prc_id": "PRC010",
    "fecha_informe": "2021-09-14"
@@ -5802,7 +10308,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF005",
@@ -5835,7 +10341,9 @@
    "estado": "en_cours",
    "estado_fecha": "2026-11-05",
    "prescriptor": "PR2",
-   "prescriptor_origen": "deducido"
+   "prescriptor_origen": "deducido",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "ATROVENT 20MCG/DOS 200 DOSIS 10ML SOLUCION INHALACION ENV A PRESION",
@@ -5863,14 +10371,16 @@
    "prc_id": "PRC005",
    "estado": "terminado",
    "prescriptor": "PR2",
-   "prescriptor_origen": "deducido"
+   "prescriptor_origen": "deducido",
+   "principio_activo": "FUROSEMIDA",
+   "atc": "C03CA01"
   },
   {
    "nombre": "OCD (Oxigenoterapia crónica domiciliaria)",
    "dosis": "2 LPM",
    "frecuencia": "según necesidad",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF005",
@@ -5882,7 +10392,7 @@
    "dosis": "",
    "frecuencia": "2 PAÑAL DIA cada día CRÓNICO",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-08-31",
    "pdf_id": "PDF006",
@@ -5899,7 +10409,9 @@
    "pdf_id": "PDF006",
    "prc_id": "PRC006",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "XARELTO 20MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA (BAYER) [RIVAROXABAN]",
@@ -5912,14 +10424,16 @@
    "pdf_id": "PDF006",
    "prc_id": "PRC006",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT",
    "dosis": "",
    "frecuencia": "1 Envase cada 60 día/s CRÓNICO",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2027-01-21",
    "pdf_id": "PDF006",
@@ -5936,7 +10450,9 @@
    "pdf_id": "PDF009",
    "prc_id": "PRC009",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "LIXBEN 10MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA EFG — Donepezilo",
@@ -5949,7 +10465,9 @@
    "pdf_id": "PDF009",
    "prc_id": "PRC009",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT — Absorbente incontinencia orina super noche pants",
@@ -5978,7 +10496,7 @@
    "dosis": "100 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF010",
@@ -5990,7 +10508,7 @@
    "dosis": "10 MG / 0,5 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF010",
@@ -6002,20 +10520,22 @@
    "dosis": "5 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF010",
    "prc_id": "PRC002",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "BROMURO DE TIOTROPIO CAPSULAS + DISPOSITIVO",
    "dosis": "18 MCG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF010",
@@ -6027,7 +10547,7 @@
    "dosis": "1,33 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF010",
@@ -6039,7 +10559,7 @@
    "dosis": "20 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF010",
@@ -6051,7 +10571,7 @@
    "dosis": "",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF010",
@@ -6078,7 +10598,7 @@
    "dosis": "2 l/min",
    "frecuencia": "24 horas al día hasta valoración en consultas externas",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "2022-01-14",
    "hasta": "",
    "pdf_id": "PDF010",
@@ -6149,7 +10669,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF011",
@@ -6162,7 +10682,7 @@
    "dosis": "",
    "frecuencia": "ocasional",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF011",
@@ -6185,7 +10705,7 @@
    "dosis": "",
    "frecuencia": "nocturna",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF011",
@@ -6196,7 +10716,7 @@
    "dosis": "",
    "frecuencia": "ocasional",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF012",
@@ -6208,7 +10728,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF012",
@@ -6220,7 +10740,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF012",
@@ -6231,7 +10751,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF012",
@@ -6242,7 +10762,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF012",
@@ -6266,7 +10786,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF005",
@@ -6297,7 +10817,9 @@
    "pdf_id": "PDF005",
    "prc_id": "PRC005",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "ATROVENT 20MCG/DOS 200 DOSIS 10ML SOLUCION INHALACION ENV A PRESION",
@@ -6325,14 +10847,16 @@
    "prc_id": "PRC005",
    "estado": "terminado",
    "prescriptor": "PR2",
-   "prescriptor_origen": "deducido"
+   "prescriptor_origen": "deducido",
+   "principio_activo": "FUROSEMIDA",
+   "atc": "C03CA01"
   },
   {
    "nombre": "hidrocortisona combiprasal",
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF005",
@@ -6344,7 +10868,7 @@
    "dosis": "",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF005",
@@ -6356,7 +10880,7 @@
    "dosis": "2 LPM",
    "frecuencia": "según necesidad",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF005",
@@ -6386,7 +10910,9 @@
    "pdf_id": "PDF013",
    "prc_id": "PRC005",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "XUMADOL",
@@ -6471,7 +10997,7 @@
    "dosis": "10 MG",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF014",
@@ -6527,7 +11053,9 @@
    "pdf_id": "PDF014",
    "prc_id": "PRC005",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "SALBUTAMOL",
@@ -6582,7 +11110,7 @@
    "dosis": "100 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6594,7 +11122,7 @@
    "dosis": "10 MG / 0,5 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6606,13 +11134,15 @@
    "dosis": "5 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF015",
    "prc_id": "PRC005",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "BROMURO DE TIOTROPIO CAPSULAS + DISPOSITIVO",
@@ -6631,7 +11161,7 @@
    "dosis": "1,33 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6643,7 +11173,7 @@
    "dosis": "20 MG",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6655,7 +11185,7 @@
    "dosis": "",
    "frecuencia": "habitual",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6667,7 +11197,7 @@
    "dosis": "",
    "frecuencia": "una temporada",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6680,7 +11210,7 @@
    "dosis": "125 mg",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6692,7 +11222,7 @@
    "dosis": "60 mg",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
@@ -6729,12 +11259,14 @@
    "dosis": "1 ampolla",
    "frecuencia": "",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF015",
    "prc_id": "PRC005",
-   "estado": "terminado"
+   "estado": "terminado",
+   "principio_activo": "FUROSEMIDA",
+   "atc": "C03CA01"
   },
   {
    "nombre": "filtamask (oxígeno)",
@@ -6755,7 +11287,7 @@
    "dosis": "",
    "frecuencia": "ocasional",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-11-04",
    "pdf_id": "PDF016",
@@ -6827,7 +11359,7 @@
    "dosis": "",
    "frecuencia": "2 PAÑAL DIA cada día CRÓNICO",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2026-08-31",
    "pdf_id": "PDF006",
@@ -6844,7 +11376,9 @@
    "pdf_id": "PDF006",
    "prc_id": "PRC006",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "XARELTO 20MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA (BAYER) [RIVAROXABAN]",
@@ -6857,14 +11391,16 @@
    "pdf_id": "PDF006",
    "prc_id": "PRC006",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT",
    "dosis": "",
    "frecuencia": "1 Envase cada 60 día/s CRÓNICO",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "2027-01-21",
    "pdf_id": "PDF006",
@@ -6875,7 +11411,7 @@
    "dosis": "",
    "frecuencia": "Duración del envase 60 días",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "2026-06-13",
    "hasta": "2026-08-12",
    "pdf_id": "PDF020",
@@ -6886,7 +11422,7 @@
    "dosis": "",
    "frecuencia": "Duración del envase 40 días",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "2026-06-10",
    "hasta": "2026-08-29",
    "pdf_id": "PDF020",
@@ -6903,7 +11439,9 @@
    "pdf_id": "PDF020",
    "prc_id": "PRC012",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "XARELTO (19)",
@@ -6935,7 +11473,9 @@
    "pdf_id": "PDF009",
    "prc_id": "PRC009",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "RIVAROXABAN",
+   "atc": "B01AF01"
   },
   {
    "nombre": "DONEPEZILO (LIXBEN 10MG 28 COMPRIMIDOS RECUBIERTOS CON PELICULA EFG)",
@@ -6948,7 +11488,9 @@
    "pdf_id": "PDF009",
    "prc_id": "PRC009",
    "estado": "en_cours",
-   "estado_fecha": "2026-11-05"
+   "estado_fecha": "2026-11-05",
+   "principio_activo": "DONEPEZILO",
+   "atc": "N06DA02"
   },
   {
    "nombre": "ABSORBENTE (8)",
@@ -7165,7 +11707,7 @@
    "dosis": "0.5 lpm",
    "frecuencia": "las 24h",
    "cronico": false,
-   "via": "",
+   "via": "oral",
    "desde": "",
    "hasta": "",
    "pdf_id": "PDF002",
@@ -7218,7 +11760,7 @@
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT",
    "dosis": "",
    "frecuencia": "1 envase cada 60 días CRÓNICO",
-   "via": "",
+   "via": "oral",
    "desde": "2025-12-12",
    "hasta": "2027-01-21",
    "pdf_id": "PDF036",
@@ -7229,7 +11771,7 @@
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA DIA ANAT",
    "dosis": "",
    "frecuencia": "2 pañal día cada día CRÓNICO",
-   "via": "",
+   "via": "oral",
    "desde": "2024-05-16",
    "hasta": "2027-08-11",
    "pdf_id": "PDF036",
@@ -7266,7 +11808,7 @@
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA DIA ANAT",
    "dosis": "",
    "frecuencia": "2 PAÑAL DIA cada día CRÓNICO",
-   "via": "",
+   "via": "oral",
    "desde": "2024-05-16",
    "hasta": "2026-08-31",
    "pdf_id": "PDF001",
@@ -7277,7 +11819,7 @@
    "nombre": "INCOPACK PANTS T. MEDIA 80 U ABSORB INC ORINA SUP-NOC ANAT",
    "dosis": "",
    "frecuencia": "1 Envase cada 60 día/s CRÓNICO",
-   "via": "",
+   "via": "oral",
    "desde": "2025-12-12",
    "hasta": "2027-01-21",
    "pdf_id": "PDF001",
@@ -8325,7 +12867,7 @@
  "centros": [],
  "prescriptores": {
   "PR1": "médico de centro de salud",
-  "PR2": "QUEROL RIPOLL, ROSER"
+  "PR2": "anonymized"
  },
  "referencias": {
   "centros": {
@@ -8366,39 +12908,39 @@
     "rol": "medico"
    },
    "PRO004": {
-    "nombre": "QUEROL RIPOLL, ROSER",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO005": {
-    "nombre": "COMPANY VALDEOLIVAS, ARANZAZU",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO006": {
-    "nombre": "AMBIT CAPDEVILA, SILVIA",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO007": {
-    "nombre": "BORDON FERRE, MARIA FERNANDA",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO008": {
-    "nombre": "GOMEZ VALENCIA, DIANA PATRICIA",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO009": {
-    "nombre": "DE LAZARO Y DE MOLINA, SUSANA",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO010": {
-    "nombre": "MARCO DOMENECH, SANTIAGO",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO011": {
-    "nombre": "HECTOR L. SALES SAFONT",
+    "nombre": "anonymized",
     "rol": "medico"
    },
    "PRO012": {
-    "nombre": "Dr. D. Jesús Calderón",
+    "nombre": "anonymized",
     "rol": "medico"
    }
   },
@@ -8600,5 +13142,134 @@
    "texto": "• ¿Cómo ha evolucionado el ictus vertebrobasilar de enero de 2026 y qué seguimiento necesita?\n• ¿Es adecuada la dosis de donepezilo y se ha podido valorar el estado cognitivo desde que se inició?\n• Con el LDL en 202 mg/dL y el antecedente de ictus, ¿debería iniciar tratamiento con estatinas?\n• ¿La tensión sistólica elevada (172 mmHg) está suficientemente controlada para reducir el riesgo de nuevos episodios vasculares?\n• ¿Conviene repetir la vitamina B12 y el ácido fólico, dado que han oscilado y pueden afectar al estado cognitivo?",
    "fecha": "2026-11-05"
   }
+ },
+ "examens_imagerie": [
+  {
+   "id": "img001",
+   "pdf_id": "PDF007",
+   "date": "2026-01-06",
+   "type": "TC Cerebro sin contraste",
+   "indication": "Somnolencia aguda marcada",
+   "findings": [
+    "No hemorragia intracraneal ni isquemia aguda",
+    "Leucoaraiosis periventricular",
+    "Ventricules et sillons adaptés à l'âge"
+   ],
+   "radiologue": "anonymized"
+  },
+  {
+   "id": "img002",
+   "pdf_id": "PDF021",
+   "date": "2025-07-19",
+   "type": "Angio-TC arterias pulmonares",
+   "indication": "Sospecha TEP",
+   "findings": [
+    "Defectos de repleción compatibles con tromboembolismo pulmonar",
+    "Atelectasias laminares",
+    "Bocio endotorácico izquierdo",
+    "Atrofia renal derecha"
+   ],
+   "radiologue": "anonymized"
+  },
+  {
+   "id": "img003",
+   "pdf_id": "PDF022",
+   "date": "2025-07-19",
+   "type": "RX Tórax",
+   "findings": [
+    "Atelectasias laminares",
+    "Elevación hemidiafragma derecho",
+    "Derrame pleural izquierdo",
+    "Bocio endotorácico"
+   ],
+   "radiologue": "anonymized"
+  },
+  {
+   "id": "img004",
+   "pdf_id": "PDF023",
+   "date": "2023-02-09",
+   "type": "TC Cervico-torácico",
+   "findings": [
+    "Goitre endothoracique gauche ~4.2x4.3x6.25 cm",
+    "Compression trachéale (calibre réduit à 1.15 cm)"
+   ],
+   "radiologue": "anonymized"
+  }
+ ],
+ "alertes_incoherences": [
+  {
+   "type": "pharmacovigilance",
+   "niveau": "info",
+   "description": "Rivaroxaban mentionné comme arrêté volontairement par la famille dans certains épisodes, puis repris.",
+   "pdf_ids": [
+    "PDF005",
+    "PDF001"
+   ]
+  },
+  {
+   "type": "diagnostic",
+   "niveau": "info",
+   "description": "Multiples diagnostics de démence / Alzheimer / déterioration cognitive qui se chevauchent dans le temps.",
+   "pdf_ids": [
+    "PDF001"
+   ]
+  },
+  {
+   "type": "interaction",
+   "niveau": "attention",
+   "description": "Rivaroxaban + possible AINS ou autres anticoagulants dans certains épisodes (à vérifier).",
+   "pdf_ids": [
+    "PDF005",
+    "PDF001"
+   ]
+  },
+  {
+   "type": "chevauchement",
+   "niveau": "info",
+   "description": "Diagnostics de démence / trouble cognitif multiples et chevauchants sur plusieurs années.",
+   "pdf_ids": [
+    "PDF001",
+    "PDF005"
+   ]
+  },
+  {
+   "type": "anomalie_date",
+   "niveau": "info",
+   "description": "Certaines dates de problèmes actifs dans les PDF sont postérieures à la date de génération du document.",
+   "pdf_ids": [
+    "PDF001"
+   ]
+  },
+  {
+   "type": "pharmacovigilance",
+   "niveau": "attention",
+   "description": "Arrêt volontaire de Rivaroxaban mentionné, risque de récidive de TEP.",
+   "pdf_ids": [
+    "PDF005",
+    "PDF001"
+   ]
+  },
+  {
+   "type": "incoherence",
+   "niveau": "info",
+   "description": "Sexe codifié M dans un labo alors que le patient est une femme (convention M=Mujer).",
+   "pdf_ids": [
+    "PDF005"
+   ]
+  }
+ ],
+ "ia": {
+  "proveedor": "xAI",
+  "modelo": "Grok 4.7",
+  "version": "2026.12.03-20:24:27",
+  "fecha_extraccion": "2026-12-03T16:44:00+01:00",
+  "fecha_modificacion": "2026-12-03T16:44:00+01:00"
+ },
+ "firma": {
+  "algoritmo": "SHA-256",
+  "regla": "SF-1",
+  "valor": "74c8ccb1511f6159328f2d9b6d4b4d761490d48a9758889d4c36daa3b4796c52",
+  "fecha": "2026-12-03-22:13:01",
+  "por": "herramienta firma_sf.py"
  }
 }

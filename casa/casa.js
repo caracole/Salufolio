@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_LANZADOR = {
   "id": "casa",
-  "version": "2026.11.24-16:18:47",
+  "version": "2026.12.03-21:36:31",
   "nombre": "Salufolio",
   "_arquitectura": "ARQUITECTURA V2 (dibujo de P-H, 04/09/2026):\n  · 1 lanzador, 1 configuracion — apunta hacia los programas por su ID\n  · N programas, N carpetas — V2/resumen/, V2/curvas/…\n  · cada programa tiene su <id>.js que declara SF_CONFIG\n  · lo comun esta en V2/comun/ (mf.js, salufolio.css, las tablas)\nSIN JSON (P-H, 05/09): un navegador no puede leer un fichero local con fetch, pero si cargar un script. Asi todo funciona sin servidor.",
   "idioma_defecto": "es",
@@ -34,6 +34,10 @@ var SF_LANZADOR = {
   "ayuda_modulo": "{id}.help.html",
   "_ayuda": "Las ayudas viven junto a su programa (rangement du 04/10/2026) : <carpeta>/<id>.help.html. « ayuda » es la de la casa, relativa a casa/ ; « ayuda_modulo » dice como se llama la de cada programa cuando el no declara la suya.",
   "paleta_defecto": "papel",
+  "firma": {
+    "_porque": "CONTROL DE LA FIRMA (P-H, 03/12/2026). Al abrir un expediente la Casa comprueba su firma (regla SF-1, comun/plantilla-mf.js). « control »: true = si la firma no es conforme, avisa y pregunta ; false = no pregunta (taller). Desactivado, el estado se sigue viendo, la apertura queda apuntada en historial.control_firma y la banda de arriba lo recuerda.",
+    "control": true
+  },
   "acceso_defecto": "todos",
   "tablas": {
     "glosario": "../comun/glosario-datos.js",
@@ -137,6 +141,12 @@ var SF_LANZADOR = {
         "paciente",
         "profesional",
         "cuidador"
+      ]
+    },
+    {
+      "id": "viewer",
+      "acceso": [
+        "todos"
       ]
     },
     {

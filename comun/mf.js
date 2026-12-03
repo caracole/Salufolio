@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Versión 2026.11.24-12:30:45
+   Versión 2026.12.03-22:13:01
+   (03/12/2026 : MF.firma() — el estado de la firma del .sf, tal como la Casa lo juzgó al abrirlo.)
+   (03/12/2026 : MF.fichero() — el nombre del .sf abierto, que la Casa manda con el expediente.)
    (12/11/2026 : OBSOLETO — un medicamento marcado « obsoleto » no lo ve ningún módulo de solo lectura ; MF.esObsoleto.)
    (10/11/2026 : MF.procedenciaMedida — de dónde viene un valor, en una línea corta : servicio — centro.)
    (05/11/2026 : MF.esCronico y MF.medNuevo, por fin en mf.js — la instalación « Crónica » no los había puesto.)
@@ -52,7 +54,7 @@
 
 var MF = (function(){
 
-  var datos=null, matricula=null, ruta=null;
+  var datos=null, matricula=null, ruta=null, fichero=null, firmaCasa=null;   /* fichero : el nombre del .sf abierto (P-H, 03/12/2026) */
 
   /* ── les paramètres de l'adresse ── */
   function params(){
@@ -2609,7 +2611,7 @@ async function _archivaViejas(hist){
           /* l'infobulle du 📂 dit désormais QUEL dossier est chargé (P-H, 08/09) */
           if(btopen) btopen.title = f.name;
           datos=JSON.parse(r.result);
-          matricula=matriculaDe(f.name);
+          matricula=matriculaDe(f.name); fichero=f.name; firmaCasa=null;
           ruta=f.name; carpetaH=null; limpio();
           reanuda();
           if(alCargar) alCargar(datos);
@@ -2778,7 +2780,7 @@ async function _archivaViejas(hist){
           return;
         }
         if(d.tipo==='expediente'){ setTimeout(ponFuente, 60);
-          datos = d.datos; matricula = d.nombre || 'expediente';
+          datos = d.datos; matricula = d.nombre || 'expediente'; fichero = d.fichero || null; firmaCasa = d.firma || null;   /* el estado de la firma, juzgado por la Casa al abrir */
           if(opciones&&opciones.alCargar) opciones.alCargar(datos, p);
         }
       });
@@ -3071,7 +3073,7 @@ async function _archivaViejas(hist){
            ponFuente:ponFuente,
            aplicaIdioma:aplicaIdioma, idioma:idioma, formaPlural:formaPlural, clavePlural:clavePlural,
            datos:function(){return vista(datos);}, esObsoleto:esObsoleto,
-           pdfAlta:pdfAlta, pdfBaja:pdfBaja, pdfCitas:pdfCitas, pdfNumero:pdfNumero, pdfContador:function(p){ return pdfContador(p || _pdfTabla(datos)); }, matricula:function(){return matricula;},
+           pdfAlta:pdfAlta, pdfBaja:pdfBaja, pdfCitas:pdfCitas, pdfNumero:pdfNumero, pdfContador:function(p){ return pdfContador(p || _pdfTabla(datos)); }, matricula:function(){return matricula;}, fichero:function(){return fichero;}, firma:function(){return firmaCasa;},
            paciente:paciente, ponPaciente:ponPaciente, mesures:mesures, claves:claves,
            mesuresCanon:mesuresCanon, parametro:parametro, parametros:parametros,
            procedencia:procedencia, procedenciaMedida:procedenciaMedida, profesional:profesional, aliasMeds:aliasMeds, esCronico:esCronico, medNuevo:medNuevo,

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Versión 2026.11.24-16:18:47 -->
+<!-- Versión 2026.12.03-21:36:31 -->
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Salufolio</title>
@@ -429,6 +429,9 @@ var SIP_OCULTO='';
 var PALETAS=[], PALETA='oscuro', PAL_MOD=null, MODULOS=[];
 var T=null, LANG='es', PERFIL=null, DATOS=null, NOMBRE=null,
     SUCIO=false, ACTUAL=null, CARPETA=null, _versiones=[];
+/* EL NOMBRE DEL FICHERO ABIERTO (P-H, 03/12/2026) : « DSF2026_loinc.sf » y « DSF2026.sf » dan la misma matrícula —
+   sin su nombre no se sabía cuál se miraba. La Casa lo guarda, lo enseña y lo manda a los módulos. */
+var FICHERO=null;
 
 /* ══ DOS COSAS, DOS VARIABLES (P-H, 18/09/2026) ══
    « Quand je clique sur ❔ ça va vers /casa/ et 404. »
@@ -1597,8 +1600,9 @@ function pintaVersiones(dir, nombres){
    es una app SIN servidor : el expediente se lee de la carpeta del
    paciente, con el mismo permiso que sirve para guardar. Si el navegador
    ya la conoce y tiene permiso, se lee sola ; si no, un clic la da. */
-function ponExpediente(d, n){
-  DATOS=d; NOMBRE=matriculaDeFichero(n); SUCIO=false;
+function ponExpediente(d, n){ controlFirma(d, n, function(){ _ponExpediente(d, n); }); }   /* primero, el control de la firma */
+function _ponExpediente(d, n){
+  DATOS=d; NOMBRE=matriculaDeFichero(n); FICHERO=n; SUCIO=false;
   try{ sessionStorage.setItem('mf_datos', JSON.stringify(d)); sessionStorage.setItem('mf_nombre', NOMBRE); }catch(e){}
   var z=document.getElementById('exp-nota'); if(z) z.textContent='';
   muestraExpediente();
@@ -1650,12 +1654,15 @@ function abrirFichero(){
     var r=new FileReader();
     r.onload=function(){
       try{
-        DATOS=JSON.parse(r.result);
-        NOMBRE=matriculaDeFichero(f.name);
+        var leido = JSON.parse(r.result);
+        controlFirma(leido, f.name, function(){
+        DATOS = leido;
+        NOMBRE=matriculaDeFichero(f.name); FICHERO=f.name;
         CARPETA=null; SUCIO=false;
         try{ sessionStorage.setItem('mf_datos', r.result); sessionStorage.setItem('mf_nombre', NOMBRE); }catch(e){}
         muestraExpediente();
         mandaAlModulo(); setTimeout(mandaAlModulo, 150);
+        });
       }catch(e){ alert('No es un JSON válido: '+e.message); }
     };
     r.readAsText(f);
@@ -1670,10 +1677,13 @@ function leeCarpeta(input){
   var r=new FileReader();
   r.onload=function(){
     try{
-      DATOS=JSON.parse(r.result);
-      NOMBRE=matriculaDeFichero(f[0].name); CARPETA=null;
+      var leido = JSON.parse(r.result);
+      controlFirma(leido, f[0].name, function(){
+      DATOS = leido;
+      NOMBRE=matriculaDeFichero(f[0].name); FICHERO=f[0].name; CARPETA=null;
       try{ sessionStorage.setItem('mf_datos', r.result); sessionStorage.setItem('mf_nombre', NOMBRE); }catch(e){}
       muestraExpediente();
+      });
     }catch(e){ alert('No es un JSON válido'); }
   };
   r.readAsText(f[0]);
@@ -1694,9 +1704,7 @@ function muestraExpediente(){
   document.getElementById('exp-ok').style.display='block';
   var _p=DATOS.paciente||{};
   document.getElementById('exp-nom').textContent = _p.etiqueta || DATOS.patient_label || NOMBRE;
-  var n=(DATOS.mesures||[]).length, e=(DATOS.events||[]).length, m=(DATOS.medicaments||[]).length;
-  var det=' · '+n+' '+tx('extracciones')+' · '+e+' '+tx('eventos')+' · '+m+' '+tx('medicamentos');
-  document.getElementById('exp-det').textContent=det;
+  pintaDetalle();        /* el fichero, el signo de su firma y las cuentas */
 
   /* ══ LA DEMOSTRACIÓN SE DICE (P-H, 18/09/2026) ══
      « Il faut signaler que c'est une démonstration à partir d'un cas
@@ -1721,6 +1729,8 @@ function muestraExpediente(){
 }
 function ponEstado(extra){
   var base = DATOS? ((DATOS.mesures||[]).length+' '+tx('extracciones')+' · '+(DATOS.events||[]).length+' '+tx('eventos')) : '';
+  if(!controlActivo()) base = tx('firma_sin_control') + (base ? ' · ' + base : '');   /* que no se olvide desactivado */
+  if(DATOS && FICHERO) base = textoFichero() + ' · ' + base;   /* el fichero abierto, siempre a la vista (P-H, 03/12/2026) */
   document.getElementById('b-est').textContent = base + (extra? ' · '+extra : '');
 }
 
@@ -1782,7 +1792,7 @@ function creaDesdeCuadro(){
                                etiqueta:entero, sip:sip })
         : { formato:'SF1', paciente:{matricula:mat, etiqueta:nom, sip:sip},
             mesures:[], events:[], medicaments:[] };
-  NOMBRE = mat; CARPETA = null; SUCIO = true; PACIENTE_ACTUAL = p;
+  NOMBRE = mat; FICHERO = null; FIRMA = null; CARPETA = null; SUCIO = true; PACIENTE_ACTUAL = p;
   SIP_OCULTO = sip;
 
   cierraNuevo();
@@ -1803,12 +1813,15 @@ function _cargaSuelto(f){
   var r = new FileReader();
   r.onload = function(){
     try{
-      DATOS = JSON.parse(r.result);
-      NOMBRE = matriculaDeFichero(f.name);
+      var leido = JSON.parse(r.result);
+      controlFirma(leido, f.name, function(){
+      DATOS = leido;
+      NOMBRE = matriculaDeFichero(f.name); FICHERO = f.name;
       CARPETA = null; SUCIO = false;
       document.getElementById('caja-expedientes').style.display = 'none';
       muestraExpediente(); pintaModulos();
       _situaListaEn(NOMBRE);
+      });
     }catch(e){
       ponNota('<span style="color:var(--danger)">Ese fichero no se ha podido leer.</span>');
     }
@@ -1893,7 +1906,7 @@ function mandaAlModulo(){
   var p=PALETAS.filter(function(x){return x.id===_pid})[0];
   if(p) f.contentWindow.postMessage({de:'lanzador', tipo:'paleta', v:p.v, id:_pid}, '*');
   if(!DATOS){ f.contentWindow.postMessage({de:'lanzador', tipo:'sin-expediente'}, '*'); return; }
-  f.contentWindow.postMessage({de:'lanzador', tipo:'expediente', nombre:NOMBRE, datos:DATOS}, '*');
+  f.contentWindow.postMessage({de:'lanzador', tipo:'expediente', nombre:NOMBRE, fichero:FICHERO, firma:(FIRMA ? FIRMA.estado : null), datos:DATOS}, '*');
 }
 document.getElementById('marco-mod').addEventListener('load', function(){ setTimeout(mandaAlModulo, 60); });
 
@@ -2453,6 +2466,121 @@ function avisoSf(msg){
   window._sfAvisoT = setTimeout(function(){ d.style.display = 'none'; }, 4500);
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   LA FIRMA AL GUARDAR (P-H, 03/12/2026)
+
+   « lorsque l'on enregistre MATRICULE.sf il faut aussi recalculer la
+     signature »
+
+   Justo antes de escribir, la Casa firma con la regla de la matriz
+   (SF_PLANTILLA.firma, regla SF-1). Si nada ha cambiado desde la última
+   firma, la firma se deja como está : rehacerla cambiaría su fecha, y un
+   guardado sin cambios dejaría de ser « igual ».
+   ══════════════════════════════════════════════════════════════════════ */
+function firmaExpediente(d){
+  try{
+    if(typeof SF_PLANTILLA === 'undefined' || !SF_PLANTILLA.firma || !d) return false;
+    if(SF_PLANTILLA.verifica(d).estado === 'conforme') return true;
+    SF_PLANTILLA.firma(d, 'Salufolio casa v' + ((T && T.version) || '?'));
+    return true;
+  }catch(e){ console.error('[Salufolio] firma', e); return false; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   EL CONTROL DE LA FIRMA AL ABRIR (P-H, 03/12/2026)
+
+   « à l'ouverture d'un MATRICULE.sf il faut donc recalculer et vérifier
+     et alerter si erreur ; on peut aussi faire un bypass sur le contrôle »
+
+   Cada expediente que entra en la Casa —por la lista, por el 📂, por una
+   carpeta— pasa por aquí ANTES de abrirse :
+
+       conforme            se abre, sin decir nada
+       sin firma           se abre ; se dice junto al nombre del fichero
+       no conforme         se avisa : « Abrir de todos modos » o « Cancelar »
+
+   EL AVISO PREVIENE, NUNCA CIERRA : es un expediente médico, y es suyo.
+
+   Abrir de todos modos deja una línea en historial.control_firma : así,
+   el día que se guarde —y la Casa lo vuelva a firmar— queda escrito que
+   llegó cambiado. Si el control está desactivado en la tabla (casa.js,
+   « firma.control »: false) no se pregunta, pero la línea se apunta igual
+   y la banda de arriba lo dice.
+   ══════════════════════════════════════════════════════════════════════ */
+var FIRMA = null;      /* el estado de la firma del expediente abierto : { estado, saltada } */
+
+function controlActivo(){ return !(T && T.firma && T.firma.control === false); }
+
+function controlFirma(d, nombre, sigue){
+  var v = { estado:'sin_control' };
+  try{ if(typeof SF_PLANTILLA !== 'undefined' && SF_PLANTILLA.verifica) v = SF_PLANTILLA.verifica(d); }catch(e){ v = { estado:'sin_control' }; }
+  var mala = (v.estado === 'no_conforme' || v.estado === 'regla_desconocida');
+  if(!mala){ FIRMA = { estado:v.estado }; sigue(); return; }
+  if(!controlActivo()){ apuntaControl(d, v, nombre, false); FIRMA = { estado:v.estado }; sigue(); return; }
+  avisoFirma(v, nombre,
+    function(){ apuntaControl(d, v, nombre, true); FIRMA = { estado:v.estado, saltada:true }; sigue(); },
+    function(){
+      ponNota(esc(tx('firma_no_abierto', { nombre:nombre })));
+      var s = document.getElementById('sel-pac');
+      if(s && !DATOS){ s.value = ''; PAC_PREVIO = ''; ponSuprime(false); }   /* para poder volver a elegirlo */
+    });
+}
+
+/* la línea que queda en el historial del expediente */
+function apuntaControl(d, v, nombre, preguntado){
+  try{
+    if(!d.historial || typeof d.historial !== 'object') d.historial = {};
+    if(!Array.isArray(d.historial.control_firma)) d.historial.control_firma = [];
+    var f = v.firma || {};
+    d.historial.control_firma.push({
+      fecha: SF_PLANTILLA.sello(), estado: v.estado,
+      que: preguntado ? 'abierto de todos modos' : 'abierto sin preguntar (control desactivado)',
+      fichero: nombre || '', firmado_el: f.fecha || '', firmado_por: f.por || '',
+      esperado: f.valor || '', calculado: v.calculado || ''
+    });
+  }catch(e){ console.error('[Salufolio] control de firma', e); }
+}
+
+/* el signo junto al nombre del fichero */
+function signoFirma(){
+  if(!FIRMA) return '';
+  if(FIRMA.estado === 'conforme')          return ' ✓';
+  if(FIRMA.estado === 'no_conforme')       return ' ✗ ' + tx('firma_ko');
+  if(FIRMA.estado === 'regla_desconocida') return ' ✗ ' + tx('firma_regla');
+  if(FIRMA.estado === 'sin_firma')         return ' (' + tx('firma_sin') + ')';
+  return '';
+}
+function textoFichero(){ return FICHERO ? '📄 ' + FICHERO + signoFirma() : ''; }
+function pintaDetalle(){
+  var z = document.getElementById('exp-det'); if(!z || !DATOS) return;
+  var n=(DATOS.mesures||[]).length, e=(DATOS.events||[]).length, m=(DATOS.medicaments||[]).length;
+  z.textContent = (FICHERO ? ' · ' + textoFichero() : '') + ' · '+n+' '+tx('extracciones')+' · '+e+' '+tx('eventos')+' · '+m+' '+tx('medicamentos');
+}
+
+/* la ventana del aviso — modal : un clic al lado no decide nada */
+function avisoFirma(v, nombre, si, no){
+  var o = document.getElementById('sf-firma'); if(o) o.remove();
+  o = document.createElement('div'); o.id = 'sf-firma';
+  o.style.cssText = 'position:fixed;inset:0;z-index:9900;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px';
+  var c = document.createElement('div');
+  c.style.cssText = 'max-width:500px;width:100%;background:var(--surface,#161b27);color:var(--text,#e8eaf0);'
+    + 'border:1px solid var(--warn,#e0a23c);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.5;box-shadow:0 10px 40px rgba(0,0,0,.6)';
+  var f = v.firma || {};
+  var cuerpo = v.estado === 'regla_desconocida'
+    ? tx('firma_cuerpo_regla', { nombre:nombre, regla:f.regla || '?' })
+    : tx('firma_cuerpo', { nombre:nombre, fecha:f.fecha || '?' });
+  c.innerHTML = '<div style="font-weight:600;font-size:15px;margin-bottom:10px;color:var(--warn,#e0a23c)">⚠ ' + esc(tx('firma_titulo')) + '</div>'
+    + '<div style="margin-bottom:8px">' + esc(cuerpo) + '</div>'
+    + '<div style="margin-bottom:14px;color:var(--muted,#9aa3b5);font-size:12.5px">' + esc(tx('firma_apunte')) + '</div>'
+    + '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">'
+    + '<button class="bmini" id="sf-firma-si" style="border-color:var(--warn,#e0a23c);color:var(--warn,#e0a23c)">' + esc(tx('firma_abrir')) + '</button>'
+    + '<button class="bmini" id="sf-firma-no">' + esc(tx('cancelar')) + '</button></div>';
+  o.appendChild(c); document.body.appendChild(o);
+  c.querySelector('#sf-firma-si').onclick = function(){ o.remove(); si(); };
+  c.querySelector('#sf-firma-no').onclick = function(){ o.remove(); no(); };
+  c.querySelector('#sf-firma-no').focus();
+}
+
 /* ── el 💾 y la escritura automática ── */
 var autoT=null;
 function guardaAuto(){ if(carpetaH){ clearTimeout(autoT); autoT=setTimeout(function(){ guarda(true); }, 900); } }
@@ -2476,6 +2604,7 @@ function guarda(callado){
     SF_PLANTILLA.paraExportar(DATOS);
   }
   delete DATOS.modificado;
+  var firmado = firmaExpediente(DATOS);      /* la firma, lo último antes de escribir */
   var txt = JSON.stringify(DATOS, null, 1);
   (async function(){
     try{
@@ -2486,9 +2615,10 @@ function guarda(callado){
       }
       var r = await escribeCarpeta(dir, txt);
       SUCIO = false; marcaSucio(false);
+      if(firmado){ FIRMA = { estado:'conforme' }; ponEstado(''); pintaDetalle(); }   /* recién firmado por la Casa */
       try{ sessionStorage.setItem('mf_datos', txt); }catch(e){}
       if(!callado)
-        avisoSf(tx('sf_guardado', { carpeta:dir.name }) +
+        avisoSf(tx('sf_guardado', { carpeta:dir.name }) + (firmado ? tx('sf_firmado') : '') +
           (r.copia ? tx('sf_copia', { hist:SF_GUARDA.carpeta, nombre:r.copia }) : '') +
           (r.movidas ? tx('sf_archivadas', { n:r.movidas, arch:SF_GUARDA.carpeta_archivo }) : ''));
       if(!_avisoVarios){
@@ -2899,6 +3029,7 @@ async function vaciaPaciente(mat, dir){
     var n = _vaciaDatos(d, S.vaciar_conservar || ['paciente', 'historial']);
     if(typeof SF_PLANTILLA !== 'undefined' && SF_PLANTILLA.modifica)
       SF_PLANTILLA.modifica(d, SF_GUARDA.src, tx('vac_historial', { n:n }));
+    firmaExpediente(d);                         /* el expediente vaciado también va firmado */
     var w = await fh.createWritable();
     await w.write(JSON.stringify(d, null, 1)); await w.close();
     /* 4. se vuelve a abrir — vacío — con EL MISMO GESTO que elegirlo en la lista (P-H, 13/11 :
@@ -3208,7 +3339,7 @@ function eligeDeLista(){
      anterior — y guardar habría escrito en la carpeta equivocada. */
   if(i !== PAC_PREVIO){
     if(SUCIO && DATOS && !confirm(tx('sf_sucio'))){ sel.value = PAC_PREVIO; return; }
-    DATOS = null; NOMBRE = null; SUCIO = false; carpetaH = null; carpetaMat = null;
+    DATOS = null; NOMBRE = null; FICHERO = null; FIRMA = null; SUCIO = false; carpetaH = null; carpetaMat = null;
     try{ sessionStorage.removeItem('mf_datos'); sessionStorage.removeItem('mf_nombre'); }catch(e){}
     document.getElementById('exp-ok').style.display = 'none';
     ponNota('');
@@ -3529,6 +3660,32 @@ function imprimeCasa(caja, titulo){
   var pal = ((T && T.paletas) || []).filter(function(x){ return x && x.id === id; })[0];
   SF_IMPRIME(caja, { titulo:titulo, centro:'', marca:tx('imp_marca'), pagina:tx('imp_pagina'), vars:pal ? pal.v : {}, lang:LANG, raiz_simple:true });
 }
+/* ══ LA FIRMA (P-H, 03/12/2026) — los textos ══ */
+Object.assign(TX.es, { sf_firmado:' · firmado' });
+Object.assign(TX.fr, { sf_firmado:' · signé' });
+Object.assign(TX.ca, { sf_firmado:' · signat' });
+Object.assign(TX.en, { sf_firmado:' · signed' });
+/* ══ EL CONTROL DE LA FIRMA (P-H, 03/12/2026) — los textos ══ */
+Object.assign(TX.es, { firma_ko:'firma no conforme', firma_sin:'sin firma', firma_regla:'firma de regla desconocida', firma_sin_control:'control de firma desactivado',
+  firma_titulo:'Este expediente ha cambiado fuera de Salufolio',
+  firma_cuerpo:'« {nombre} » no está como Salufolio lo guardó la última vez ({fecha}). Puede haberlo cambiado otro programa, una herramienta o una corrección a mano. Sus datos se pueden leer igual : es un aviso, no un cierre.',
+  firma_cuerpo_regla:'« {nombre} » lleva una firma hecha con una regla que esta versión de Salufolio no conoce ({regla}) : no se puede comprobar.',
+  firma_apunte:'Si lo abre, quedará apuntado en su historial.', firma_abrir:'Abrir de todos modos', firma_no_abierto:'« {nombre} » no se ha abierto.' });
+Object.assign(TX.fr, { firma_ko:'signature non conforme', firma_sin:'sans signature', firma_regla:'signature de règle inconnue', firma_sin_control:'contrôle de signature désactivé',
+  firma_titulo:'Ce dossier a changé en dehors de Salufolio',
+  firma_cuerpo:'« {nombre} » n’est pas tel que Salufolio l’a enregistré la dernière fois ({fecha}). Un autre programme, un outil ou une correction à la main a pu le modifier. Ses données restent lisibles : c’est un avertissement, pas un verrou.',
+  firma_cuerpo_regla:'« {nombre} » porte une signature faite avec une règle que cette version de Salufolio ne connaît pas ({regla}) : elle ne peut pas être vérifiée.',
+  firma_apunte:'Si vous l’ouvrez, ce sera noté dans son historique.', firma_abrir:'Ouvrir quand même', firma_no_abierto:'« {nombre} » n’a pas été ouvert.' });
+Object.assign(TX.ca, { firma_ko:'firma no conforme', firma_sin:'sense firma', firma_regla:'firma de regla desconeguda', firma_sin_control:'control de firma desactivat',
+  firma_titulo:'Este expedient ha canviat fora de Salufolio',
+  firma_cuerpo:'« {nombre} » no està com Salufolio el va guardar l’última vegada ({fecha}). Pot haver-lo canviat un altre programa, una ferramenta o una correcció a mà. Les seues dades es poden llegir igualment : és un avís, no un tancament.',
+  firma_cuerpo_regla:'« {nombre} » porta una firma feta amb una regla que esta versió de Salufolio no coneix ({regla}) : no es pot comprovar.',
+  firma_apunte:'Si l’obri, quedarà apuntat al seu historial.', firma_abrir:'Obrir de totes maneres', firma_no_abierto:'« {nombre} » no s’ha obert.' });
+Object.assign(TX.en, { firma_ko:'signature does not match', firma_sin:'not signed', firma_regla:'signature of unknown rule', firma_sin_control:'signature check turned off',
+  firma_titulo:'This record was changed outside Salufolio',
+  firma_cuerpo:'“{nombre}” is not as Salufolio last saved it ({fecha}). Another program, a tool or a manual correction may have changed it. Its data can still be read: this is a warning, not a lock.',
+  firma_cuerpo_regla:'“{nombre}” carries a signature made with a rule this version of Salufolio does not know ({regla}): it cannot be checked.',
+  firma_apunte:'If you open it, this will be noted in its history.', firma_abrir:'Open anyway', firma_no_abierto:'“{nombre}” was not opened.' });
 function tx(k, v){
   var t = (TX[LANG]&&TX[LANG][k]) || TX.es[k] || k;
   if(!v) return t;

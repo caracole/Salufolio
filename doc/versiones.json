@@ -1,6 +1,6 @@
 {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.11.30-12:54:59",
+ "_ultima_pasada": "2026.12.03-23:16:57",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -182,12 +182,12 @@
    "version": "2026.11.04-12:42:25"
   },
   "casa/casa.js": {
-   "suma": "b88f2b99c525",
-   "version": "2026.11.24-16:18:47"
+   "suma": "c97fa6198700",
+   "version": "2026.12.03-21:36:31"
   },
   "casa/index.html": {
-   "suma": "8dca3605939c",
-   "version": "2026.11.24-16:18:47"
+   "suma": "a1b5d681120d",
+   "version": "2026.12.03-21:36:31"
   },
   "casa/novedades.js": {
    "suma": "67214ce90a41",
@@ -2698,8 +2698,8 @@
    "version": "2026.11.17-16:21:23"
   },
   "comun/mf.js": {
-   "suma": "def6e5fb6047",
-   "version": "2026.11.24-12:30:45"
+   "suma": "9c075edd2df8",
+   "version": "2026.12.03-22:13:01"
   },
   "comun/mf_save.js": {
    "suma": "b4d6ecaa1510",
@@ -2727,8 +2727,8 @@
    "version": "2026.11.05-22:03:57"
   },
   "comun/plantilla-mf.js": {
-   "suma": "fc9d018cc9a3",
-   "version": "2026.11.03-17:42:20"
+   "suma": "e99d7dd153d8",
+   "version": "2026.12.03-22:13:01"
   },
   "comun/prompt-cardio.js": {
    "suma": "43a08119d0dd",
@@ -3473,6 +3473,14 @@
    "suma": "d9b9552c54f2",
    "version": "2026.09.19-18:15:47"
   },
+  "herramientas/firma/firma_sf.py": {
+   "suma": "798cca6f0ad4",
+   "version": "2026.12.03-22:13:01"
+  },
+  "herramientas/firma/maqueta-firma.html": {
+   "suma": "4c6dd425069d",
+   "version": "2026.12.03-21:14:13"
+  },
   "herramientas/fusionar_medicos/fusionar_medicos.py": {
    "suma": "025bcaf5792a",
    "version": "2026.11.17-18:35:23"
@@ -3685,6 +3693,21 @@
    "suma": "d5c6dc98a6c5",
    "version": "2026.11.13-17:33:33"
   },
+  "herramientas/pdf_anonymizer/travail/CDM_20260324000000/source.pdf": {
+   "muda": true,
+   "suma": "fafa39d99809",
+   "version": "2026.12.02-17:16:04"
+  },
+  "herramientas/pdf_anonymizer/travail/Documento escaneado.cleaned/source.pdf": {
+   "muda": true,
+   "suma": "9df5db283a93",
+   "version": "2026.12.02-17:29:48"
+  },
+  "herramientas/pdf_anonymizer/travail/ICA_17072026070742/source.pdf": {
+   "muda": true,
+   "suma": "b03051fcb371",
+   "version": "2026.12.03-19:08:27"
+  },
   "herramientas/pdf_anonymizer/travail/IRS_2026109110938/ocr_result.txt": {
    "suma": "fe627c80524b",
    "version": "2026.11.13-17:13:19"
@@ -3698,6 +3721,67 @@
    "muda": true,
    "suma": "79cfca00ecdc",
    "version": "2026.11.13-17:13:19"
+  },
+  "herramientas/pdf_anonymizer/travail/LAB_20211018789093/source.pdf": {
+   "muda": true,
+   "suma": "0b3a680bcc6a",
+   "version": "2026.12.02-17:30:13"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026071636/ocr_result.txt": {
+   "suma": "899d7810c8d6",
+   "version": "2026.12.03-20:12:03"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026071636/processed.pdf": {
+   "muda": true,
+   "suma": "6eb1965aae3b",
+   "version": "2026.12.03-20:12:00"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026071636/source.pdf": {
+   "muda": true,
+   "suma": "0517928a1b23",
+   "version": "2026.12.03-20:10:49"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026071904/ocr_result.txt": {
+   "suma": "fa99ff462b2a",
+   "version": "2026.12.03-20:10:19"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026071904/processed.pdf": {
+   "muda": true,
+   "suma": "89c5588eb780",
+   "version": "2026.12.03-20:10:16"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026071904/source.pdf": {
+   "muda": true,
+   "suma": "95b0ae447ad8",
+   "version": "2026.12.03-20:09:12"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026072116/ocr_result.txt": {
+   "suma": "0b5019aad649",
+   "version": "2026.12.03-20:08:13"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026072116/processed.pdf": {
+   "muda": true,
+   "suma": "3f9f87d7b398",
+   "version": "2026.12.03-20:08:11"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026072116/source.pdf": {
+   "muda": true,
+   "suma": "574b32c12dd8",
+   "version": "2026.12.03-20:06:50"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026072502/ocr_result.txt": {
+   "suma": "86b7f23d7e57",
+   "version": "2026.12.03-20:05:53"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026072502/processed.pdf": {
+   "muda": true,
+   "suma": "a61e17e3f525",
+   "version": "2026.12.03-20:05:50"
+  },
+  "herramientas/pdf_anonymizer/travail/PRI_17072026072502/source.pdf": {
+   "muda": true,
+   "suma": "f355f3cdcbb7",
+   "version": "2026.12.03-20:04:59"
   },
   "herramientas/pdfnnn_a_anonimizado/pdfnnn_a_anonimizado.py": {
    "suma": "1f504292834a",
@@ -4078,6 +4162,14 @@
   "vascular/vascular.js": {
    "suma": "0412ffeea1ef",
    "version": "2026.11.04-12:42:25"
+  },
+  "viewer/viewer.html": {
+   "suma": "e6b324f89bb3",
+   "version": "2026.12.03-22:13:01"
+  },
+  "viewer/viewer.js": {
+   "suma": "f5a3f864af00",
+   "version": "2026.12.03-22:13:01"
   }
  }
 }
