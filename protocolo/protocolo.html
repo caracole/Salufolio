@@ -428,6 +428,30 @@ select option{background:var(--surface);color:var(--text)}
   background:linear-gradient(#ff6a5a,#d5241a);color:#fff3f1;
   box-shadow:0 1px 2px rgba(0,0,0,.35),0 0 12px rgba(255,60,40,.75)}
 .rocker:active{box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.35)}
+/* v125 — appui long sur l'interrupteur : pas de sélection de texte ni de
+   menu contextuel, et le glissement appartient à l'ascenseur, pas au défilement */
+.rocker{-webkit-user-select:none;user-select:none}
+/* v125 — L'ASCENSEUR DU DÉBIT (réplique de la molette verticale de la machine,
+   P-H 10/12) : 5 hauteurs de bouton, 0 en bas → 5 en haut, pas de 0,5. */
+.lpm-case{cursor:pointer}
+/* v126 (P-H, essais au banco sur tous les téléphones + 3 tablettes) : le cadre
+   a LA MÊME LARGEUR que l'interrupteur et son coin bas gauche s'aligne sur le
+   coin bas gauche de l'interrupteur — l'ascenseur monte droit au-dessus du
+   switch, comme la colonne de la machine. Les chiffres vivent DANS la piste. */
+#lpm-asc{position:fixed;z-index:97;display:flex;justify-content:center;box-sizing:border-box;cursor:pointer;
+  /* étages maison : contenu < pie 50 < ascenseur 97 < toast 99 < dialogues/tip 200 */
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:8px 0;box-shadow:0 8px 22px rgba(0,0,0,.5);touch-action:none;
+  -webkit-user-select:none;user-select:none}
+#lpm-asc .asc-pista{position:relative;width:26px;border-radius:13px;flex:none;cursor:pointer;
+  background:linear-gradient(#23272d,#3a4047);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+#lpm-asc .asc-tick{position:absolute;left:5px;right:5px;height:1px;background:rgba(255,255,255,.16)}
+#lpm-asc .asc-tick.ent{left:3px;right:3px;height:2px;background:rgba(255,255,255,.26)}
+#lpm-asc .asc-num{position:absolute;left:0;right:0;text-align:center;transform:translateY(50%);
+  font-size:10px;font-weight:700;line-height:1;color:#fff;pointer-events:none}
+#lpm-asc .asc-mango{position:absolute;left:-7px;right:-7px;height:26px;border-radius:8px;cursor:pointer;
+  background:linear-gradient(#4a5057,#23272d);
+  box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
 .hbtn2{background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:16px;padding:6px 9px;cursor:pointer}
 /* v.90 — la maison (avant : l'abeille du v.80) : discrète devant le sous-titre,
    elle grossit quand on la survole ou qu'on la touche. */
@@ -1372,7 +1396,7 @@ window.LANGUES = {
     t_const:'Constantes — deje vacío lo no medido', t_notas:'¿Qué se observa hoy? — toque lo que aplique',
     th_hoy:'Medicación de hoy', th_dia:'Medicación del', th_fin:'toque cuando se tome',
     tc_hoy:'Constantes', tc_dia:'Constantes del', tc_fin:'deje vacío lo no medido',
-    nav_med:'Medicación', tip_menu:'Menú', dh_obs:'Hora de la observación (corregible)', cfg_notas:'Modificar las notas',
+    nav_med:'Medicación', tip_menu:'Menú', tip_o2_caudal:'Toque: ajustar el caudal', dh_obs:'Hora de la observación (corregible)', cfg_notas:'Modificar las notas',
     tn_hoy:'¿Qué se observa hoy?', tn_dia:'¿Qué se observó el', tn_fin:'toque lo que aplique',
     t_hist:'Días por transmitir', hist_nada:'✓ Todo revisado y transmitido a Salufolio', hist_pie:'Toque un día para revisarlo y enviarlo.', hist_ap:'apuntes', hist_ap_1:'apunte', scan_tit:'Escanear el código QR del ordenador', scan_ayuda:'Apunte la cámara al código QR que muestra el ordenador (qr.sh o el panal de Salufolio).', scan_ok:'✓ Dirección guardada', scan_err:'⚠ Cámara no disponible — escriba la dirección a mano', t_comp:'Guardar y compartir', t_meds:'Medicamentos configurados', t_pac:'Paciente',
     b_gconst:'💾 Guardar constantes', b_gobs:'💾 Guardar observación', b_punt:'➕ Registrar toma puntual…',
@@ -1600,7 +1624,7 @@ window.LANGUES = {
     t_const:'Constants — deixe buit el que no s\'haja mesurat', t_notas:'Què s\'observa hui? — toque el que aplique',
     th_hoy:'Medicació de hui', th_dia:'Medicació del', th_fin:'toque quan es prenga',
     tc_hoy:'Constants', tc_dia:'Constants del', tc_fin:'deixe buit el que no s\'haja mesurat',
-    nav_med:'Medicació', tip_menu:'Menú', dh_obs:'Hora de l\'observació (corregible)', cfg_notas:'Modificar les notes',
+    nav_med:'Medicació', tip_menu:'Menú', tip_o2_caudal:'Toc: ajustar el cabal', dh_obs:'Hora de l\'observació (corregible)', cfg_notas:'Modificar les notes',
     tn_hoy:'Què s\'observa hui?', tn_dia:'Què es va observar el', tn_fin:'toque el que aplique',
     t_hist:'Dies per transmetre', hist_nada:'✓ Tot revisat i transmés a Salufolio', hist_pie:'Toque un dia per a revisar-lo i enviar-lo.', hist_ap:'apunts', hist_ap_1:'apunt', scan_tit:'Escanejar el codi QR de l\'ordinador', scan_ayuda:'Apunte la càmera al codi QR que mostra l\'ordinador (qr.sh o el panal de Salufolio).', scan_ok:'✓ Adreça guardada', scan_err:'⚠ Càmera no disponible — escriga l\'adreça a mà', t_comp:'Guardar i compartir', t_meds:'Medicaments configurats', t_pac:'Pacient',
     b_gconst:'💾 Guardar constants', b_gobs:'💾 Guardar observació', b_punt:'➕ Registrar presa puntual…',
@@ -1828,7 +1852,7 @@ window.LANGUES = {
     t_const:'Constantes — laissez vide ce qui n\'est pas mesuré', t_notas:'Qu\'observe-t-on aujourd\'hui ? — touchez ce qui s\'applique',
     th_hoy:'Médication du jour', th_dia:'Médication du', th_fin:'touchez à la prise',
     tc_hoy:'Constantes', tc_dia:'Constantes du', tc_fin:'laissez vide ce qui n\'est pas mesuré',
-    nav_med:'Médication', tip_menu:'Menu', dh_obs:'Heure de l\'observation (corrigible)', cfg_notas:'Modifier les notes',
+    nav_med:'Médication', tip_menu:'Menu', tip_o2_caudal:'Toucher\u00a0: régler le débit', dh_obs:'Heure de l\'observation (corrigible)', cfg_notas:'Modifier les notes',
     tn_hoy:'Qu\'observe-t-on aujourd\'hui ?', tn_dia:'Qu\'a-t-on observé le', tn_fin:'touchez ce qui s\'applique',
     t_hist:'Jours à transmettre', hist_nada:'✓ Tout est relu et transmis à Salufolio', hist_pie:'Touchez un jour pour le relire et l\'envoyer.', hist_ap:'notes', hist_ap_1:'note', scan_tit:'Scanner le code QR de l\'ordinateur', scan_ayuda:'Visez le code QR affiché par l\'ordinateur (qr.sh ou le panal de Salufolio).', scan_ok:'✓ Adresse enregistrée', scan_err:'⚠ Caméra indisponible — saisissez l\'adresse à la main', t_comp:'Sauvegarder et partager', t_meds:'Médicaments configurés', t_pac:'Patient',
     b_gconst:'💾 Enregistrer les constantes', b_gobs:'💾 Enregistrer l\'observation', b_punt:'➕ Prise ponctuelle…',
@@ -2057,7 +2081,7 @@ window.LANGUES = {
     t_const:'Vitals — leave blank what was not measured', t_notas:'What is observed today? — tap what applies',
     th_hoy:'Today\'s medication', th_dia:'Medication of', th_fin:'tap when taken',
     tc_hoy:'Vitals', tc_dia:'Vitals of', tc_fin:'leave blank what was not measured',
-    nav_med:'Medication', tip_menu:'Menu', dh_obs:'Time of the observation (editable)', cfg_notas:'Edit the notes',
+    nav_med:'Medication', tip_menu:'Menu', tip_o2_caudal:'Tap: set the flow', dh_obs:'Time of the observation (editable)', cfg_notas:'Edit the notes',
     tn_hoy:'What is observed today?', tn_dia:'What was observed on', tn_fin:'tap what applies',
     t_hist:'Days to transmit', hist_nada:'✓ All reviewed and sent to Salufolio', hist_pie:'Tap a day to review and send it.', hist_ap:'entries', hist_ap_1:'entry', scan_tit:'Scan the computer\'s QR code', scan_ayuda:'Point the camera at the QR code shown by the computer (qr.sh or the Salufolio panal).', scan_ok:'✓ Address saved', scan_err:'⚠ Camera unavailable — type the address by hand', t_comp:'Save and share', t_meds:'Configured medications', t_pac:'Patient',
     b_gconst:'💾 Save vitals', b_gobs:'💾 Save observation', b_punt:'➕ One-off dose…',
@@ -4555,7 +4579,7 @@ function imprimirInforme() {
   window.print();
 }
 
-const MFP_VERSION = '2026.11.23.123-SAT';
+const MFP_VERSION = '2026.12.10.128-SAT';
 
 /* LA TABLE N'EST PLUS ÉCRITE DEUX FOIS (10/10/2026) : elle vit dans modules/ui.js,
    que l'assembleur fait entrer plus haut dans ce fichier. Ce nom reste pour le code
@@ -6060,8 +6084,15 @@ function olvidoOmitida(medId) {
 /* ── MATERIAL / DISPOSITIVOS (P-H 15/07) : l'oxygène et les Incopack ne sont
    pas des prises — compteur quotidien (pañales) et valeur (débit O₂ L/min). ── */
 const MATERIAL_DEF = [
-  { id: 'oxigeno',  nombre: 'Oxígeno',            tipo: 'interruptor', icono: '💨' }
+  { id: 'oxigeno',  nombre: 'Oxígeno',            tipo: 'interruptor', icono: '💨',
+    /* v125 (P-H 10/12) : la molette de la machine se déclare ici, le code ne
+       fait que la lire (doctrine de 1966) — de lpm_min à lpm_max par pas de
+       lpm_paso, exactement le curseur vertical du concentrateur : 0 → 5 par 0,5. */
+    lpm_min: 0, lpm_max: 5, lpm_paso: 0.5,
+    lpm_auto_ms: 4000 }   /* v127 : le réglage présenté s'efface seul passé ce délai */
 ];
+/* Repli pour les tables déjà mémorisées sur le téléphone (migration douce) */
+const LPM_MIN_DEF = 0, LPM_MAX_DEF = 5, LPM_PASO_DEF = 0.5, LPM_AUTO_MS_DEF = 4000;
 /* Le nom d'un matériel de la maison (Oxígeno) vit dans la table des
    langues sous mat_<id> ; un matériel ajouté par l'aidant garde le sien. */
 function matNombre(d) {
@@ -6088,7 +6119,7 @@ function matSet(id, val) {
   const m = getMaterial(); const k = diaKey();
   if (!m[k]) m[k] = {};
   if (val === null || val === '' || val === 0) delete m[k][id]; else m[k][id] = val;
-  lsSet('mfp_material', m); renderMaterial();
+  lsSet('mfp_material', m); renderMaterialDiferido();   /* v124 : même verrou pour les champs « valor » */
 }
 function matMas(id, sens) {
   const n = Math.max(0, (parseInt(matHoy()[id]) || 0) + sens);
@@ -6157,14 +6188,206 @@ function _matInterruptor(d) {
   return '<div class="matrow ' + (abierta ? 'mat-on' : '') + '">' + (d.icono || '💨') + ' <b>' + matNombre(d) + '</b>' +
     '<span class="matctrl">' +
     '<span class="trio-tot">' + resumen + '</span>' +
-    '<input type="number" inputmode="decimal" step="0.5" min="0" value="' + lpm + '" oninput="matSetLitros(\'' + d.id + '\', this.value)" onchange="matSetLitros(\'' + d.id + '\', this.value)" class="matinput" style="width:58px" title="L/min">' +
+    /* v125 — la case du débit n'est plus un champ : elle AFFICHE la valeur
+       (le réglage se fait à l'ascenseur, appui long sur l'interrupteur).
+       v124 avait soldé le NotFoundError (oninput→renderMaterial détruisait le
+       champ sous le doigt) par une liste ; la v125 remplace la liste par la
+       réplique de la molette verticale de la machine. */
+    /* v127 — un top sur la case rappelle le réglage en cours de séance
+       (même règle d'effacement) ; l'infobulle maison le souffle */
+    '<span class="matinput lpm-case" id="lpm-case-' + d.id + '"' +
+      ' onclick="abrirAscensorAuto(\'' + d.id + '\')"' +
+      ' data-tip="' + t('tip_o2_caudal') + '">' + String(lpm).replace('.', ',') + '</span>' +
     '<span class="matud">L/min</span>' +
-    '<button type="button" class="rocker ' + (abierta ? 'on' : '') + '" onclick="matToggle(\'' + d.id + '\')"' +
+    /* v127 — l'interrupteur est redevenu simple : un top, et c'est tout.
+       (Le title natif d'antan reste retiré : doctrine de l'infobulle
+       maison — l'aria-label porte le libellé.) */
+    '<button type="button" class="rocker ' + (abierta ? 'on' : '') + '"' +
+      ' onclick="matToggle(\'' + d.id + '\')"' +
       ' aria-pressed="' + (abierta ? 'true' : 'false') + '"' +
-      ' title="' + (abierta ? t('sw_fin') : t('sw_ini')) + '"' +
       ' aria-label="' + matNombre(d) + ' — ' + (abierta ? t('sw_fin') : t('sw_ini')) + '">' +
       '<span class="fa fa-o">O</span><span class="fa fa-i">I</span></button>' +
     '</span></div>';
+}
+/* ═══ v127 — L'ASCENSEUR DU DÉBIT (P-H 10/12, « la réplique de la réalité ») ═══
+   Sur la machine : un bouton marche/arrêt, et un curseur VERTICAL qu'on
+   monte ou descend, de 0 à 5 L/min par pas de 0,5. Conception v127 (P-H) :
+   · un top sur l'interrupteur = marche ; un top = arrêt — et c'est tout ;
+   · À LA MISE EN MARCHE (après la fenêtre de l'heure), le réglage SE
+     PRÉSENTE TOUT SEUL : l'ascenseur paraît au-dessus du switch rouge,
+     5 hauteurs de bouton, un demi-bouton par pas de 0,5, 0 en bas ;
+   · si on ne le touche pas, il S'EFFACE de lui-même (lpm_auto_ms, table) ;
+   · si on le touche, on ajuste JUSQU'À LEVER LE DOIGT : pendant le
+     glissement rien ne s'enregistre, seule la case suit ; au lever, une
+     seule sauvegarde, horodatée dans la séance ;
+   · en cours de séance, un top sur la CASE L/min le rappelle, même règle ;
+   · lever à 0 avec séance en marche → le geste de l'arrêt (fenêtre de
+     l'heure) ; LE 0 N'EST JAMAIS UN DÉBIT : il ne s'écrit pas dans la
+     mémoire des litres — la prochaine mise en marche repart de l'ultime
+     valeur réellement enregistrée (ou le défaut 2).
+   (L'appui long de la v125/126 est retiré : « le mécanisme ne va pas ».) */
+let _ascId = null, _ascVal = null, _ascPrev = null, _ascG = null;
+let _ascBase = null, _ascY0 = null, _ascPasoPx = 26;
+let _ascAutoTimer = null, _ascTocado = false;
+
+function _lpmGeom(d) {
+  return {
+    min:  (typeof d.lpm_min  === 'number') ? d.lpm_min  : LPM_MIN_DEF,
+    max:  (typeof d.lpm_max  === 'number') ? d.lpm_max  : LPM_MAX_DEF,
+    paso: (typeof d.lpm_paso === 'number' && d.lpm_paso > 0) ? d.lpm_paso : LPM_PASO_DEF
+  };
+}
+function _lpmSnap(v, g) {
+  const n = Math.round((v - g.min) / g.paso);
+  const x = g.min + n * g.paso;
+  return Math.min(g.max, Math.max(g.min, Math.round(x * 100) / 100));
+}
+/* LA MOLETTE S'EMPOIGNE OÙ ELLE EST : la valeur part de celle en cours et
+   suit le DÉPLACEMENT du doigt — monter d'un demi-bouton = un demi-litre.
+   (Une correspondance absolue ferait sauter la valeur là où le doigt se
+   pose — près du bas, donc vers 0 : dangereux, vérifié en cabine.) */
+function _lpmRelativo(base, deltaY, pasoPx, g) {
+  return _lpmSnap(base + (deltaY / pasoPx) * g.paso, g);
+}
+
+/* ── l'ouverture automatique : le réglage se présente, puis s'efface ── */
+function _rockerVisible() {
+  /* l'interrupteur O2 affiché à l'écran (Medicación ou Constantes) ; un
+     seul appareil à interrupteur aujourd'hui — à revoir s'il en vient d'autres */
+  return Array.prototype.find.call(document.querySelectorAll('.rocker'),
+    function (r) { return r.offsetParent !== null; }) || null;
+}
+function abrirAscensorAuto(id) {
+  const rocker = _rockerVisible();
+  if (!rocker) return;                         /* pas d'ancre visible : pas d'ascenseur */
+  abrirAscensor(id, rocker);
+}
+
+function abrirAscensor(id, rocker) {
+  cerrarAscensor();
+  const d = getMaterialCfg().find(function (x) { return x.id === id; });
+  if (!d || !rocker) return;
+  const g = _lpmGeom(d);
+  const rk = rocker.getBoundingClientRect();
+  /* LE PIÈGE DU mfp_zoom (body zoomé) : getBoundingClientRect rend des pixels
+     VISUELS, mais tout style posé sur un enfant du body est re-multiplié par
+     le zoom. On convertit donc tout en pixels de style (÷ z), et le pas du
+     doigt — qui lit clientY, du visuel — reste en pixels visuels (× z). */
+  const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+  const trackH = Math.round(rk.height / z * 5);        /* 5 hauteurs de bouton (P-H) */
+  const pasos = Math.max(1, Math.round((g.max - g.min) / g.paso));
+  let dentro = '';
+  for (let i = 0; i <= pasos; i++) {
+    const v = g.min + i * g.paso, ent = (v === Math.round(v));
+    dentro += '<div class="asc-tick' + (ent ? ' ent' : '') + '" style="bottom:' + (i / pasos * 100) + '%"></div>';
+  }
+  /* les chiffres entiers, dans la piste (le cadre n'est pas plus large que le
+     switch) ; les deux extrêmes se rentrent pour ne pas être rognés aux bords */
+  for (let n = Math.ceil(g.min); n <= g.max; n++) {
+    const pct = (n - g.min) / (g.max - g.min) * 100;
+    const st = (pct <= 0) ? 'bottom:2px;transform:none'
+             : (pct >= 100) ? 'top:2px;bottom:auto;transform:none'
+             : 'bottom:' + pct + '%';
+    dentro += '<div class="asc-num" style="' + st + '">' + n + '</div>';
+  }
+  const ov = document.createElement('div');
+  ov.id = 'lpm-asc';
+  ov.innerHTML = '<div class="asc-pista" style="height:' + trackH + 'px">' + dentro + '<div class="asc-mango"></div></div>';
+  /* v126 — même largeur que l'interrupteur (en pixels de style) */
+  ov.style.width = Math.round(rk.width / z) + 'px';
+  document.body.appendChild(ov);
+  /* v126 — coin bas gauche sur coin bas gauche du switch, jamais hors écran */
+  const w = ov.offsetWidth, h = ov.offsetHeight;
+  let left = Math.max(6, Math.min(rk.left / z, window.innerWidth / z - w - 6));
+  let top = Math.max(6, rk.bottom / z - h);
+  ov.style.left = left + 'px'; ov.style.top = top + 'px';
+  const _tipm = document.getElementById('tip-maison'); if (_tipm) _tipm.style.display = 'none';
+  _ascId = id; _ascG = g;
+  _ascPrev = matLitros(id);
+  _ascVal = _lpmSnap(_ascPrev, g);
+  _ascBase = _ascVal;                                  /* la molette part d'ici */
+  _ascY0 = null; _ascTocado = false;
+  _ascPasoPx = trackH * z / pasos;                     /* un demi-bouton par pas (P-H), en pixels VISUELS comme clientY */
+  _ascPinta();
+  /* v127 — personne n'y touche encore : le réglage attend le doigt, et
+     s'efface tout seul passé le délai de la table */
+  ov.addEventListener('pointerdown', _ascToca);
+  document.addEventListener('pointerdown', _ascFuera, true);
+  const autoMs = (typeof d.lpm_auto_ms === 'number' && d.lpm_auto_ms > 0) ? d.lpm_auto_ms : LPM_AUTO_MS_DEF;
+  _ascAutoTimer = setTimeout(function () {
+    if (!_ascTocado) { cerrarAscensor(); renderMaterialDiferido(); }   /* pas touché : il s'efface, rien ne s'écrit */
+  }, autoMs);
+}
+/* le doigt se pose sur la colonne : le réglage commence, l'effacement attend */
+function _ascToca(ev) {
+  if (_ascId === null || _ascTocado) return;
+  ev.preventDefault();
+  _ascTocado = true;
+  clearTimeout(_ascAutoTimer);
+  _ascY0 = ev.clientY;                                 /* la molette s'empoigne ICI */
+  _ascBase = _ascVal;
+  window.addEventListener('pointermove', _ascMueve, true);
+  window.addEventListener('pointerup', _ascSuelta, true);
+  window.addEventListener('pointercancel', _ascAnula, true);
+}
+/* un top ailleurs pendant l'attente : le réglage s'efface sans rien écrire */
+function _ascFuera(ev) {
+  if (_ascId === null || _ascTocado) return;
+  if (ev.target.closest && ev.target.closest('#lpm-asc')) return;
+  cerrarAscensor(); renderMaterialDiferido();
+}
+function _ascPinta() {
+  const ov = document.getElementById('lpm-asc'); if (!ov || _ascId === null) return;
+  const mango = ov.querySelector('.asc-mango');
+  const frac = (_ascG.max > _ascG.min) ? (_ascVal - _ascG.min) / (_ascG.max - _ascG.min) : 0;
+  mango.style.bottom = 'calc(' + (frac * 100) + '% - 13px)';
+  const caja = document.getElementById('lpm-case-' + _ascId);
+  if (caja) caja.textContent = String(_ascVal).replace('.', ',');
+}
+function _ascMueve(ev) {
+  if (_ascId === null || !_ascTocado) return;
+  ev.preventDefault();
+  if (_ascY0 === null) _ascY0 = ev.clientY;
+  _ascVal = _lpmRelativo(_ascBase, _ascY0 - ev.clientY, _ascPasoPx, _ascG);
+  _ascPinta();
+}
+function _ascSuelta() {
+  if (_ascId === null || !_ascTocado) return;
+  const id = _ascId, v = _ascVal, prev = _ascPrev;
+  cerrarAscensor();
+  if (v <= 0) {
+    /* 0 n'est pas un débit : séance en marche → le geste de l'arrêt
+       (la fenêtre de l'heure tranche ; annulée = rien ne se passe) ;
+       machine arrêtée → rien, la case revient à la dernière valeur */
+    if (matSesionAbierta(id)) matToggle(id); else renderMaterialDiferido();
+  } else if (v !== prev) {
+    matSetLitros(id, v);
+  } else {
+    renderMaterialDiferido();                /* rien n'a changé : rien à écrire */
+  }
+}
+function _ascAnula() {
+  if (_ascId === null) return;
+  cerrarAscensor(); renderMaterialDiferido();   /* geste interrompu : tout revient */
+}
+function cerrarAscensor() {
+  clearTimeout(_ascAutoTimer); _ascAutoTimer = null;
+  window.removeEventListener('pointermove', _ascMueve, true);
+  window.removeEventListener('pointerup', _ascSuelta, true);
+  window.removeEventListener('pointercancel', _ascAnula, true);
+  document.removeEventListener('pointerdown', _ascFuera, true);
+  const ov = document.getElementById('lpm-asc');
+  if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+  _ascId = null; _ascVal = null; _ascPrev = null; _ascG = null; _ascBase = null; _ascY0 = null; _ascTocado = false;
+}
+/* v124 — LE VERROU DU REDESSIN : jamais de renderMaterial() depuis l'intérieur
+   de l'événement d'un champ qu'il va détruire (source du NotFoundError).
+   On laisse l'événement finir, on redessine au souffle suivant. */
+let _matPintando = false;
+function renderMaterialDiferido() {
+  if (_matPintando) return;
+  _matPintando = true;
+  setTimeout(function () { _matPintando = false; renderMaterial(); }, 0);
 }
 /* v24.14 (P-H) : réglage litres — défaut 2, modifiable pendant ou après la marche,
    SANS question. Si on change EN MARCHE, on horodate le changement dans la session. */
@@ -6181,10 +6404,14 @@ function matSetLitros(id, v) {
   if (arr.length && !arr[arr.length - 1].fin) {
     const s = arr[arr.length - 1];
     s.litros = s.litros || [{ hora: s.inicio, lpm: lpm }];
-    if (s.litros[s.litros.length - 1].lpm !== lpm) s.litros.push({ hora: ahora(), lpm: lpm });
-    toast('💨 ' + lpm + ' L/min · ' + ahora());
+    /* v125 : le toast n'annonce que ce qui CHANGE — relâcher la molette sur
+       la même valeur n'écrit rien et ne dit rien */
+    if (s.litros[s.litros.length - 1].lpm !== lpm) {
+      s.litros.push({ hora: ahora(), lpm: lpm });
+      toast('💨 ' + lpm + ' L/min · ' + ahora());
+    }
   }
-  lsSet('mfp_material', m); renderMaterial();
+  lsSet('mfp_material', m); renderMaterialDiferido();
 }
 function _minEntre(hi, hf) { const a = hi.split(':'), b = hf.split(':'); return (b[0]*60 + (+b[1])) - (a[0]*60 + (+a[1])); }
 function _fmtDur(m) { if (m < 0) m += 1440; const h = Math.floor(m/60), mm = m%60; return (h ? h + ' h ' : '') + (mm ? mm + ' min' : (h ? '' : '0 min')); }
@@ -6247,6 +6474,9 @@ function matToggle(id) {
       toast('▶ ' + h + ' · ' + l + ' L/min');
     }
     lsSet('mfp_material', m); renderMaterial();
+    /* v127 (P-H) : au démarrage, le réglage se présente tout seul —
+       et s'effacera de lui-même si on ne le touche pas */
+    if (!ab) abrirAscensorAuto(id);
   });
 }
 
