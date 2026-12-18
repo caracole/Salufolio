@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- PORTE PROVISOIRE (11/10/2026) : tant que le panal est en travaux, le site ouvre sur Casa. Retirer cette ligne et la suivante pour rendre la porte au panal. -->
+<script>location.replace("casa/index.html")</script><meta http-equiv="refresh" content="0; url=casa/index.html">
+<!-- Versión 2026.09.19-18:15:47 -->
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>🐝 Salufolio</title>
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   LA PUERTA — /Salufolio/index.html
+
+   Salufolio tiene dos entradas (P-H, 11/09/2026):
+     · el PANAL   para descubrir y aprender
+     · la CASA    cuando ya se conoce la casa
+
+   Esta página no hace nada más que decidir cuál.
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+  var conoce = false;
+  try{ conoce = localStorage.getItem('sf_visita_hecha') === 'si'; }catch(e){}
+  location.replace(conoce ? 'casa/' : 'panal/');
+})();
+</script>
+</head>
+<body style="margin:0;background:#0f0f12;color:#e8e8f0;font-family:system-ui,sans-serif;
+             display:flex;align-items:center;justify-content:center;height:100vh">
+  <div style="text-align:center">
+    <div style="font-size:42px;margin-bottom:10px">🐝</div>
+    <div style="font-size:14px;opacity:.7">Salufolio</div>
+    <noscript><p style="font-size:13px;margin-top:20px">
+      <a href="panal/" style="color:#4a9eff">Entrar por el panal</a> ·
+      <a href="casa/"  style="color:#4a9eff">Ir a la casa</a></p></noscript>
+  </div>
+</body>
+</html>

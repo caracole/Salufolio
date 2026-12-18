@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Antecedentes · Salufolio</title>
+<link rel="stylesheet" href="../comun/salufolio.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,system-ui,sans-serif)}
+header[data-cabecera]{display:flex;align-items:baseline;gap:var(--gap-m,12px);
+       padding:var(--pad-s,10px) var(--pad-m,18px);border-bottom:1px solid var(--border)}
+.mod-tit{font-family:var(--serif);font-size:var(--tam-tit,18px);font-weight:600;color:var(--text)}
+header .chip{font-size:var(--tam-min,11px);border:1px solid var(--muted);border-radius:var(--radio-s,6px);
+             padding:1px 8px;color:var(--muted)}
+#panel-antecedentes{display:block;padding:14px 20px 40px}
+#aviso{padding:var(--pad-g,40px) var(--pad-m,20px);color:var(--muted);text-align:center;line-height:1.8}
+.module-version-corner{display:none}
+/* le tableau (P-H, 17/11/2026) */
+.ant-tab{width:100%;border-collapse:collapse;font-size:var(--tam-nor,13px)}
+.ant-tab thead tr{border-bottom:2px solid var(--border)}
+.ant-th{padding:8px 10px;cursor:pointer;white-space:nowrap;color:var(--text);font-size:var(--tam-med,15px);font-weight:600}
+.ant-th:hover,.ant-th.on{color:var(--accent)}
+.ant-fila{border-bottom:1px solid var(--border)}
+.ant-fila:hover td{background:var(--surface2)}
+.ant-tab td{padding:8px 10px}
+.ant-cod{font-family:var(--mono);font-size:var(--tam-min,11px)}
+.ant-sordo{color:var(--muted)}
+.ant-fecha{font-size:var(--tam-min,11px);white-space:nowrap;text-align:center}
+.ant-estado{font-weight:600;text-align:center}
+.ant-desc{text-align:left}
+/* las casillas : un clic en la línea la elige, otro la suelta (P-H, 24/11/2026) */
+.ant-sel-col{width:1%;text-align:center}
+.ant-fila{cursor:pointer}
+.ant-fila.sel td{background:var(--surface2)}
+.ant-fila.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.ant-casilla{cursor:pointer;accent-color:var(--accent)}
+/* el 🖨, como el del Resumen */
+.ant-imp{background:transparent;border:1px solid var(--border);border-radius:var(--radio-s,6px);color:var(--muted);cursor:pointer;font-size:var(--tam-nor,13px);padding:0 6px;margin-left:10px}
+.ant-imp:hover{border-color:var(--accent);color:var(--text)}
+/* el 📄 de cada línea : abre el documento de origen (P-H, 24/11/2026) */
+.ant-doc-col{width:1%;white-space:nowrap;text-align:center}
+.ant-doc{padding:0 4px;border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:inherit;opacity:.8;transition:opacity .12s,transform .12s}
+.ant-doc:hover{opacity:1;transform:scale(1.2)}
+/* la burbuja de la casa, más ancha aquí : el nombre de un documento cabe en una línea (P-H, 24/11/2026) */
+:root{--tip-ancho:var(--ant-tip-ancho,46ch)}
+/* el cuadro « Cómo leer », como en la Cronología (P-H, 24/11/2026) */
+.ant-leer{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radio-s,6px);margin:0 0 10px}
+.ant-leer-cab{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;user-select:none;font-family:var(--mono);font-size:var(--tam-min,12px);color:var(--accent);font-weight:600}
+.ant-leer-cab .flecha{width:1em;color:var(--muted)}
+.ant-leer-cuerpo{padding:0 14px 10px;font-size:var(--tam-txt,13px);color:var(--muted);line-height:1.6}
+.ant-leer-cuerpo p{margin:0 0 6px}.ant-leer-cuerpo b{color:var(--text)}
+.ant-leer.cerrado .ant-leer-cuerpo{display:none}
+</style>
+</head>
+<body>
+<header data-cabecera>
+  <span id="titulo" class="mod-tit">📜 Antecedentes</span>
+  <span class="chip" id="x-pac">—</span>
+</header>
+
+<div id="panel-antecedentes" class="panel">
+  <div id="antecedentes-content"></div>
+  <div class="module-version-corner">
+    <span class="module-version-tag" data-module="core"></span>
+  </div>
+</div>
+<div id="aviso" style="display:none"></div>
+
+<script src="antecedentes.js"></script>
+<script src="antecedentes.idiomas.js"></script>
+<script src="../comun/mf.js"></script>
+<script src="../comun/titulo.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   ANTECEDENTES — programa autónomo de Salufolio
+   Versión 2026.11.25-10:02:55
+   La página lee la tabla « antecedentes » del expediente y la pinta.
+   ═══════════════════════════════════════════════════════════════════════ */
+var _DATOS = null;
+function loadAntecedentes(){ return (_DATOS && (_DATOS.antecedentes || _DATOS.antecedents)) || []; }
+
+/* lo que viene del expediente se escribe tal cual, nunca como HTML */
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+/* una fecha del expediente, como se lee en España. Vale entera (2021-09-14),
+   sin día (2021-09) o con el año solo (2021) ; lo que no es una fecha se deja como está. */
+function fmtDate(iso){
+  var s = String(iso == null ? '' : iso).trim();
+  var m = /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/.exec(s);
+  if(!m) return esc(s);
+  var p2 = function(x){ return (x.length < 2 ? '0' : '') + x; };
+  if(m[3]) return p2(m[3]) + '/' + p2(m[2]) + '/' + m[1];
+  if(m[2]) return p2(m[2]) + '/' + m[1];
+  return m[1];
+}
+
+/* UNA sola burbuja : la de la casa (mf.js), para todo lo que lleva data-ptip.
+   La página tenía la suya ; el visor de documentos encendía además la de la casa, y salían dos (P-H, 24/11/2026). */
+try{ if(window.MF && MF.ptips) MF.ptips(); }catch(e){}
+
+/* ================================================================
+   ANTECEDENTES — tableau structuré (Historia Clínica Resumida :
+   problemas activos + inactivos fusionnés, via mt_antecedentes).
+   Colonnes (ordre P-H 13/07) : Código | Codificación | FECHA |
+   Descripción | Estado. Titres centrés, tri par clic sur colonne.
+================================================================ */
+var _antSort = { col: 'estado', dir: 1 };
+/* los textos, de antecedentes.idiomas.js, en la lengua de la casa */
+function txa(k, v){
+  var T = (window.SF_TEXTOS && SF_TEXTOS.textos) || {}, lg = 'es';
+  try{ lg = MF.idioma() || 'es'; }catch(e){}
+  var L = T[lg] || {};
+  if(v && v.n === 1 && (L[k + '_1'] || (T.es && T.es[k + '_1']))) k = k + '_1';
+  var s = L[k] || (T.es && T.es[k]) || k;
+  Object.keys(v || {}).forEach(function(x){ s = s.split('{' + x + '}').join(v[x]); });
+  return s;
+}
+function antSort(col) {
+  _antSort = (_antSort.col === col) ? { col: col, dir: -_antSort.dir } : { col: col, dir: 1 };
+  buildAntecedentes();
+}
+/* las líneas, en el orden que se ve */
+function antOrdenados(){
+  const val = (a, col) =>
+    col === 'codigo' ? (a.codigo || '') :
+    col === 'codificacion' ? (a.codificacion || '') :
+    col === 'fecha' ? primeraFecha(a) :
+    col === 'descripcion' ? (a.descripcion || '') :
+    (a.estado === 'inactivo' ? '1' : '0');   /* los activos primero */
+  return loadAntecedentes().slice().sort(function(a, b) {
+    const c = String(val(a, _antSort.col)).localeCompare(String(val(b, _antSort.col)));
+    return _antSort.dir * (c || primeraFecha(a).localeCompare(primeraFecha(b)));
+  });
+}
+/* la tabla. En pantalla : casillas, títulos que ordenan, 📄. Para el papel : solo los datos. */
+function tablaHtml(lista, papel){
+  const rows = loadAntecedentes();
+  const th = (col, label, izq) => {
+    const estilo = ' style="text-align:' + (izq ? 'left' : 'center') + '"';
+    if (papel) return '<th class="ant-th"' + estilo + '>' + label + '</th>';
+    const actif = _antSort.col === col;
+    return '<th class="ant-th' + (actif ? ' on' : '') + '" onclick="antSort(\'' + col + '\')"' + estilo + ' data-ptip="'
+      + txa('ordenar') + '">' + label + (actif ? (_antSort.dir > 0 ? ' ▲' : ' ▼') : '') + '</th>';
+  };
+  const conDoc = !papel && rows.some(function(a){ return a && a.pdf_id; });   /* la columna del 📄, solo si algún antecedente dice su documento */
+  var html = '<div style="overflow-x:auto"><table class="ant-tab">';
+  html += '<thead><tr>' +
+    (papel ? '' : '<th class="ant-sel-col"><input type="checkbox" class="ant-casilla" id="ant-todas" data-ptip="' + esc(txa('sel_todas')) + '" onclick="antMarcaTodas(this.checked)"></th>') +
+    th('codigo', txa('col_codigo')) + th('codificacion', txa('col_codif')) + th('fecha', txa('col_fecha')) +
+    th('estado', txa('col_estado')) + th('descripcion', txa('col_desc'), true) + (conDoc ? '<th class="ant-doc-col"></th>' : '') + '</tr></thead><tbody>';
+  lista.forEach(function(a) {
+    var i = rows.indexOf(a), sel = !papel && _antSel.has(i);
+    var estadoColor = a.estado === 'inactivo' ? 'var(--muted)' : 'var(--accent2)';
+    var fechas = (a.fechas && a.fechas.length ? a.fechas.slice().sort() : (a.fecha ? [a.fecha] : [])).map(fmtDate).join(', ');
+    html += (papel ? '<tr class="ant-fila-papel">' : '<tr class="ant-fila' + (sel ? ' sel' : '') + '" data-i="' + i + '" onclick="antMarca(' + i + ')">') +
+      (papel ? '' : '<td class="ant-sel-col"><input type="checkbox" class="ant-casilla" aria-label="' + esc(txa('sel_linea')) + '"' + (sel ? ' checked' : '') + '></td>') +
+      '<td class="ant-cod">' + esc(a.codigo) + '</td>' +
+      '<td class="ant-cod ant-sordo" style="text-align:center">' + esc(a.codificacion) + '</td>' +
+      '<td class="ant-fecha">' + fechas + (a.fecha_inactivacion ? ' → ' + fmtDate(a.fecha_inactivacion) : '') + '</td>' +
+      '<td class="ant-estado" style="color:' + estadoColor + '">' + txa(a.estado === 'inactivo' ? 'inactivo' : 'activo') + '</td>' +
+      '<td class="ant-desc">' + esc(a.descripcion) + '</td>' +
+      (conDoc ? '<td class="ant-doc-col">' + (a.pdf_id ? '<button class="ant-doc" data-ptip="' + esc(docTip(a)) + '" onclick="verDoc(' + i + ', event)">📄</button>' : '') + '</td>' : '') +
+      '</tr>';
+  });
+  return html + '</tbody></table></div>';
+}
+function buildAntecedentes() {
+  const el = document.getElementById('antecedentes-content');
+  if (!el) return;
+  if (!loadAntecedentes().length) {
+    el.innerHTML = cabHtml() + '<p style="padding:20px;color:var(--muted);text-align:center">' + txa('vacio') + '</p>';
+    return;
+  }
+  el.innerHTML = cabHtml(null, true) + leerHtml() + tablaHtml(antOrdenados(), false);
+  leerTip(el);
+  antSelPinta();
+}
+
+/* ── LAS LÍNEAS ELEGIDAS (P-H, 24/11/2026) ──
+   « Quand on clique une ligne on la sélectionne, un autre clic la désélectionne… une colonne avec une
+     checkbox à gauche de Código… les cases sélectionnées seront celles qu'il faudra imprimer. »
+   Se recuerda cada línea por su sitio en el expediente : ordenar la tabla no deshace nada. */
+var _antSel = new Set();
+function antMarca(i){
+  if(_antSel.has(i)) _antSel.delete(i); else _antSel.add(i);
+  var tr = document.querySelector('.ant-fila[data-i="' + i + '"]');
+  if(tr){ tr.classList.toggle('sel', _antSel.has(i)); var c = tr.querySelector('.ant-casilla'); if(c) c.checked = _antSel.has(i); }
+  antSelPinta();
+}
+function antMarcaTodas(si){
+  _antSel = new Set();
+  if(si) loadAntecedentes().forEach(function(a, i){ _antSel.add(i); });
+  document.querySelectorAll('.ant-fila').forEach(function(tr){
+    var on = _antSel.has(+tr.getAttribute('data-i')); tr.classList.toggle('sel', on);
+    var c = tr.querySelector('.ant-casilla'); if(c) c.checked = on;
+  });
+  antSelPinta();
+}
+/* la casilla de arriba, la cuenta y la burbuja del 🖨 siguen a lo elegido */
+function antSelPinta(){
+  var n = _antSel.size, t = loadAntecedentes().length;
+  var c = document.getElementById('ant-todas');
+  if(c){ c.checked = t > 0 && n === t; c.indeterminate = n > 0 && n < t; }
+  var e = document.getElementById('ant-n-sel'); if(e) e.textContent = n ? txa('sel_cuenta', { n: n }) : '';
+  var b = document.getElementById('ant-imp'); if(b) b.setAttribute('data-ptip', n ? txa('imp_sel', { n: n }) : txa('imp_todo'));
+}
+/* ── EL 🖨 : lo elegido, o todo si no hay nada elegido, en el orden de la pantalla — en la hoja de la casa ── */
+function antImprime(){
+  var rows = loadAntecedentes(), lista = antOrdenados();
+  if(_antSel.size) lista = lista.filter(function(a){ return _antSel.has(rows.indexOf(a)); });
+  var caja = document.createElement('div');
+  caja.innerHTML = cabHtml(lista) + tablaHtml(lista, true);
+  var op = { titulo: ((SF_CONFIG.icono || '') + ' ' + nombreModulo()).trim() };
+  if(window.MF && MF.imprimeHoja) MF.imprimeHoja(caja, op);
+  else if(window.SF_IMPRIME) SF_IMPRIME(caja, op);
+  else window.print();
+}
+function nombreModulo(){
+  var N = SF_CONFIG.nombre || {}, lg = 'es';
+  try{ lg = MF.idioma() || 'es'; }catch(e){}
+  return N[lg] || N.es || '';
+}
+
+/* la primera fecha de un antecedente (la más antigua de las suyas) */
+function primeraFecha(a){ return String((a.fechas && a.fechas.length ? a.fechas.slice().sort()[0] : a.fecha) || '').trim(); }
+/* ── EL 📄 : el documento de origen, con el rotulador sobre la línea (P-H, 24/11/2026) ──
+   El visor común (comun/visor-pdf.js) busca un NOMBRE y un VALOR en la misma línea del PDF :
+   aquí el nombre es el código (o la descripción si no hay código) y el valor, la fecha de
+   comienzo tal como va impresa (o la descripción si no hay fecha). Así « DISNEA », que está
+   varias veces con el mismo código, se distingue por su fecha. */
+function docTip(a){
+  var nom = String(a.pdf_id || '');
+  try{ if(window.MF && MF.tituloPdf) nom = MF.tituloPdf(/\.pdf$/i.test(nom) ? nom : nom + '.pdf'); }catch(e){}
+  return txa('ver_doc') + '\n' + nom;
+}
+function verDoc(i, ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();   /* el clic del 📄 no es el de la línea */
+  var a = loadAntecedentes()[i];
+  if(!a || !a.pdf_id || !window.SF_VISOR) return;
+  var f = primeraFecha(a), cod = String(a.codigo || '').trim(), des = String(a.descripcion || '').trim();
+  var o = { pdf_id: a.pdf_id, etiqueta: cod || des };
+  if(/^\d{4}/.test(f)) o.valor = fmtDate(f); else if(cod && des) o.valor = des;
+  SF_VISOR.abre(o);
+}
+
+/* la línea de título, la de toda la casa (comun/titulo.js) : paciente, edad, periodo, cuántos, el último */
+function cabHtml(lista, conBoton){
+  if(!window.SF_TITULO) return '';
+  var todos = loadAntecedentes(), L = lista || todos;
+  var F = L.map(primeraFecha).filter(function(f){ return /^\d{4}/.test(f); }).sort();
+  var ed = SF_TITULO.anios(_DATOS);
+  return SF_TITULO({
+    paciente: SF_TITULO.paciente(),
+    edad: ed == null ? '' : txa('anos', { n: ed }),
+    datos: [ SF_TITULO.periodo(F[0], F[F.length - 1]),
+             L.length < todos.length ? txa('sel_de', { n: L.length, t: todos.length }) : txa('cuenta', { n: todos.length }),
+             F.length ? txa('ultimo', { f: fmtDate(F[F.length - 1]) }) : '' ],
+    final: conBoton ? '<span id="ant-n-sel"></span><button class="ant-imp" id="ant-imp" onclick="antImprime()">🖨</button>' : ''
+  });
+}
+/* el cuadro « Cómo leer » : abierto la primera vez, luego la página recuerda la elección */
+function leerClave(){ return 'sf_' + SF_CONFIG.id + '_leer'; }
+function leerAbierto(){ try{ return localStorage.getItem(leerClave()) !== '0'; }catch(e){ return true; } }
+function leerHtml(){
+  var ab = leerAbierto();
+  return '<div class="ant-leer' + (ab ? '' : ' cerrado') + '"><div class="ant-leer-cab" onclick="leerCambia(this)"><span class="flecha">' + (ab ? '▾' : '▸') + '</span>' + esc(txa('comoleer_tit')) + '</div>'
+       + '<div class="ant-leer-cuerpo"><p><b>' + esc(txa('comoleer_ve_tit')) + '</b> ' + esc(txa('comoleer_ve')) + '</p>'
+       + '<p><b>' + esc(txa('comoleer_hace_tit')) + '</b> ' + esc(txa('comoleer_hace')) + '</p></div></div>';
+}
+function leerTip(el){
+  var cab = el.querySelector('.ant-leer-cab');
+  if(cab && window.MF && MF.plegableTip) MF.plegableTip(cab, leerAbierto());   /* « Clic para cerrar / abrir » */
+}
+function leerCambia(cab){
+  var c = cab.parentNode, cerrar = !c.classList.contains('cerrado');
+  c.classList.toggle('cerrado', cerrar); cab.querySelector('.flecha').textContent = cerrar ? '▸' : '▾';
+  try{ localStorage.setItem(leerClave(), cerrar ? '0' : '1'); }catch(e){}
+  if(window.MF && MF.plegableTip) MF.plegableTip(cab, !cerrar);
+}
+
+/* la casa cambia la lengua o la paleta : se vuelve a construir lo que se ve */
+function redibuja(){ if(_DATOS) try{ buildAntecedentes(); }catch(e){ console.warn(e); } }
+function avisa(html){
+  var a = document.getElementById('aviso');
+  a.style.display = 'block';
+  a.innerHTML = html;
+}
+MF.arranca({
+  alIdioma:  redibuja,
+  alPaleta:  redibuja,
+  alEstilos: redibuja,
+  alCargar: function(d, p){
+    _DATOS = d; _antSel = new Set();   /* otro expediente : nada elegido */
+    var pa = MF.paciente();
+    document.getElementById('x-pac').textContent = pa.etiqueta || pa.matricula || '';
+    document.getElementById('aviso').style.display = 'none';
+    try{
+      buildAntecedentes();
+      MF.ponVersion();
+    }catch(e){
+      avisa('<b>' + esc(txa('tropiezo')) + '</b><br><code>' + esc(e.message) + '</code>');
+      console.error(e);
+    }
+  },
+  alFallar: function(msg){
+    var m = SF_CONFIG.ejemplo_matricula;
+    avisa('<b>' + esc(msg) + '</b><br><br>' + esc(txa('llamar')) + '<br><code>'
+      + esc(SF_CONFIG.programa + '?mf=' + m + '&carpeta=../pacientes/' + m + '/') + '</code>');
+  }
+});
+</script>
+<script src="../comun/pdfjs/pdf.min.js"></script>
+<!-- el visor de documentos, común : después de los scripts del módulo -->
+<script src="../comun/visor-pdf.idiomas.js"></script>
+<script src="../comun/visor-pdf.js"></script>
+</body>
+</html>
