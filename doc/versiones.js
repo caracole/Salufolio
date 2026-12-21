@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.12.19-17:53:36
+   escrito por herramientas/versiones.py el 2026.12.21-02:54:47
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.19-17:53:36",
+ "_ultima_pasada": "2026.12.21-02:54:47",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -175,12 +175,12 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.09.19-18:15:47"
   },
   "casa/casa.help.html": {
-   "suma": "90f5b8aaa7a9",
-   "version": "2026.12.17-17:36:58"
+   "suma": "f114c93bf3bc",
+   "version": "2026.12.21-02:53:03"
   },
   "casa/casa.js": {
-   "suma": "193b28afe597",
-   "version": "2026.12.17-17:48:27"
+   "suma": "0d7649a7bc08",
+   "version": "2026.12.21-02:53:03"
   },
   "casa/index.html": {
    "suma": "fb34e52ad591",
@@ -3941,8 +3941,8 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.17-18:58:05"
   },
   "informe/informe.js": {
-   "suma": "601d954b6d5a",
-   "version": "2026.11.17-18:58:05"
+   "suma": "3a805392bae1",
+   "version": "2026.12.21-02:53:03"
   },
   "informe/prompt-informe-v0.js": {
    "suma": "edc43a99165a",

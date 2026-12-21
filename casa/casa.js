@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_LANZADOR = {
   "id": "casa",
-  "version": "2026.12.17-17:48:27",
+  "version": "2026.12.21-02:53:03",
   "_novedades_arranque": "La ventana de novedades al arrancar la Casa (P-H, 16/12/2026) : solo para quien ya ha venido ; quitar esta clave la apaga.",
   "novedades_arranque": {
     "recuerdo": "sf_novedades_vistas",
@@ -874,7 +874,7 @@ var SF_LANZADOR = {
     }
   },
   "banda_abajo": {
-    "_doi": "DOI de Zenodo retirado (P-H, 15/10/2026) : las versiones publicadas en Zenodo están obsoletas y no se pueden borrar — un médico que pulsa y cae en una versión vieja se decepciona. Volverá cuando haya una versión nueva presentable.",
+    "_doi": "EL DOI DE ZENODO (P-H). Retirado el 15/10/2026 : las versiones publicadas estaban obsoletas y un médico que pulsaba caía en una versión vieja. RESTITUIDO el 21/12/2026 : el texto « Salufolio: del patrimonio personal de salud al patrimonio familiar e intergeneracional » está publicado desde el 20/12/2026. Se inscribe el DOI DE TODAS LAS VERSIONES (10.5281/zenodo.21997587), que lleva siempre a la más reciente : no hay que volver a tocarlo cuando se publique otra versión. Para quitarlo del pie : borrar su elemento (marca « doi ») de la lista « centro », más abajo.",
     "izquierda": "© 2026 Pierre-Henri Giraud · Salufolio",
     "_versiones": "LAS VERSIONES DE LOS MODULOS (P-H, 06/11/2026) : la palabra « Salufolio » del copyright es un enlace ; abre la lista de todos los programas con su version y su fecha, la mas reciente arriba. La lista se CALCULA : la casa ya ha leido el SF_CONFIG de cada programa al arrancar ; aqui solo los textos. « palabra » = la palabra del copyright que se vuelve enlace.",
     "versiones": {
@@ -935,6 +935,11 @@ var SF_LANZADOR = {
       {
         "texto": "Software libre · GNU GPL v3",
         "marca": "licencia"
+      },
+      {
+        "texto": "DOI 10.5281/zenodo.21997587",
+        "enlace": "https://doi.org/10.5281/zenodo.21997587",
+        "marca": "doi"
       },
       {
         "texto": "salufolio@proton.me",

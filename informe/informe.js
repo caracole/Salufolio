@@ -1,7 +1,7 @@
 /* INFORMES PARA EL MÉDICO — su configuración */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "informe",
-  "version": "2026.11.17-18:58:05",
+  "version": "2026.12.21-02:53:03",
   "programa": "informe.html",
   "lanzador": "../casa/casa.js",
   "carpeta": "informe/",
@@ -40,7 +40,7 @@ var SF_CONFIG = window.SF_CONFIG = {
   "identidad": {
     "_que": "Lo que va en la cabecera de los informes impresos. Se corrige aqui, no en el codigo.",
     "autor": "Pierre-Henri Giraud",
-    "doi": "10.5281/zenodo.20346760",
+    "doi": "10.5281/zenodo.21997587",
     "aviso": {
       "es": "Documento informativo — No diagnóstico",
       "fr": "Document d'information — Pas un diagnostic",
