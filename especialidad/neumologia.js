@@ -2,7 +2,7 @@
    Lo que la página muestra vive en comun/especialidades.js (« ficha » de « neumologia »). */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "neumologia",
-  "version": "2026.12.16-12:52:01",
+  "version": "2026.12.21-21:50:19",
   "programa": "especialidad.html",
   "parametros": "esp=neumologia",
   "lanzador": "../casa/casa.js",

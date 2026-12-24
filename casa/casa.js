@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_LANZADOR = {
   "id": "casa",
-  "version": "2026.12.21-02:53:03",
+  "version": "2026.12.22-13:28:36",
   "_novedades_arranque": "La ventana de novedades al arrancar la Casa (P-H, 16/12/2026) : solo para quien ya ha venido ; quitar esta clave la apaga.",
   "novedades_arranque": {
     "recuerdo": "sf_novedades_vistas",
@@ -113,6 +113,13 @@ var SF_LANZADOR = {
     },
     {
       "id": "neurologia",
+      "carpeta": "especialidad/",
+      "acceso": [
+        "todos"
+      ]
+    },
+    {
+      "id": "nefrologia",
       "carpeta": "especialidad/",
       "acceso": [
         "todos"

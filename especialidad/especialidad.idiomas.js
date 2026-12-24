@@ -1,5 +1,5 @@
 /* Los textos de Especialidad — en su propia carpeta, como todo lo suyo.
-   Versión 2026.12.13-20:29:01 */
+   Versión 2026.12.21-21:50:19 */
 var SF_TEXTOS = window.SF_TEXTOS = {
   "_doctrina": "Los textos de ESTE programa (es/fr/ca/en). Nada escrito en duro en la página.",
   "textos": {
@@ -102,6 +102,7 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "es_alerg_tit": "Alergias",
       "es_alerg_ninguna": "Sin alergias conocidas.",
       "es_alerg_no_doc": "No documentado en el expediente.",
+      "es_alerg_otras": "También consta en el expediente : {l}",
       "es_antrel_tit": "Antecedentes relevantes para {e}",
       "es_antrel_btn": "Seleccionar con la IA",
       "es_antrel_act": "Volver a seleccionar",
@@ -224,6 +225,7 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "es_alerg_tit": "Allergies",
       "es_alerg_ninguna": "Pas d'allergie connue.",
       "es_alerg_no_doc": "Non documenté dans le dossier.",
+      "es_alerg_otras": "Figure aussi au dossier : {l}",
       "es_antrel_tit": "Antécédents pertinents pour {e}",
       "es_antrel_btn": "Sélectionner avec l’IA",
       "es_antrel_act": "Refaire la sélection",
@@ -346,6 +348,7 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "es_alerg_tit": "Al·lèrgies",
       "es_alerg_ninguna": "Sense al·lèrgies conegudes.",
       "es_alerg_no_doc": "No documentat a l'expedient.",
+      "es_alerg_otras": "També consta a l'expedient : {l}",
       "es_antrel_tit": "Antecedents rellevants per a {e}",
       "es_antrel_btn": "Seleccionar amb la IA",
       "es_antrel_act": "Tornar a seleccionar",
@@ -468,6 +471,7 @@ var SF_TEXTOS = window.SF_TEXTOS = {
       "es_alerg_tit": "Allergies",
       "es_alerg_ninguna": "No known allergies.",
       "es_alerg_no_doc": "Not documented in the record.",
+      "es_alerg_otras": "Also in the record: {l}",
       "es_antrel_tit": "History relevant to {e}",
       "es_antrel_btn": "Select with the AI",
       "es_antrel_act": "Select again",

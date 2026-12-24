@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Versión 2026.12.17-17:36:58 -->
+<!-- Versión 2026.12.22-13:28:36 -->
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Salufolio</title>
@@ -1716,7 +1716,7 @@ function pintaVersiones(dir, nombres){
    ya la conoce y tiene permiso, se lee sola ; si no, un clic la da. */
 function ponExpediente(d, n){ controlFirma(d, n, function(){ _ponExpediente(d, n); }); }   /* primero, el control de la firma */
 function _ponExpediente(d, n){
-  DATOS=d; NOMBRE=matriculaDeFichero(n); FICHERO=n; SUCIO=false;
+  DATOS=d; NOMBRE=matriculaDeFichero(n); FICHERO=n; SUCIO=false; _discoPendiente=false;
   try{ sessionStorage.setItem('mf_datos', JSON.stringify(d)); sessionStorage.setItem('mf_nombre', NOMBRE); }catch(e){}
   var z=document.getElementById('exp-nota'); if(z) z.textContent='';
   muestraExpediente();
@@ -1737,7 +1737,9 @@ async function leeDeCarpeta(mat, n, puede, otros, notaSin){
       catch(e){ if(e.name !== 'NotFoundError') throw e; }
     }
     if(!f){ if(z){ if(notaSin) z.innerHTML = notaSin; else z.textContent = tx('sf_no_esta', {nombre:cola[0]}); } return; }
-    ponExpediente(JSON.parse(await f.text()), n);
+    var _leido = await f.text();
+    if(n === mat + SF_GUARDA.extension) recuerdaDisco(mat, _leido);   /* el vigente, tal como está en el disco (P-H, 22/12/2026) */
+    ponExpediente(JSON.parse(_leido), n);
   }catch(e){
     if(z) z.textContent = (e.name === 'AbortError') ? tx('sf_acceso_no') : tx('sf_fallo', {msg:(e && e.message) || e});
   }
@@ -2266,6 +2268,19 @@ var SF_GUARDA = {
 };
 var carpetaH = null, carpetaMat = null, _ultimaCopia = null, _avisoVarios = false;
 
+/* ══ EL DISCO MANDA (P-H, 22/12/2026) ══
+   « dans le .sf il y a toujours PDF255 … ou c'est le cache ou ça n'a pas fonctionné ! »
+   No era la caché : una herramienta había rehecho el expediente en el disco a las 10h58, y la Casa,
+   que lo tenía abierto, escribió encima lo que guardaba en memoria — sin avisar, y sin copia en
+   historial/ (la última tenía menos de minutos_entre_copias).
+   Ahora la Casa recuerda el expediente TAL COMO LO LEYÓ del disco, y tal como lo escribió. Antes de
+   escribir compara : si el del disco ya no es ese, NO escribe. Una ventana lo dice y deja elegir :
+   recargar el del disco, guardar encima (el del disco se copia antes en historial/, SIEMPRE), o nada.
+   _enDisco : { mat, txt } — el texto sin « exported ». _discoPendiente : la pregunta sigue sin respuesta ;
+   mientras tanto la escritura automática calla, y el 💾 vuelve a preguntar. */
+var _enDisco = null, _discoPendiente = false;
+function recuerdaDisco(mat, txt){ _enDisco = (mat && txt != null) ? { mat:mat, txt:sinExportado(txt) } : null; }
+
 function _reExt(){
   return new RegExp('\\.(' + SF_GUARDA.extensiones_lectura.map(function(e){ return e.replace(/^\./,''); }).join('|') + '|json)$', 'i');
 }
@@ -2493,18 +2508,22 @@ async function sincronizaDisco(){
 }
 
 /* escribe txt como vigente ; archiva antes el estado anterior */
-async function escribeCarpeta(dir, txt){
+async function escribeCarpeta(dir, txt, opc){
   var mat = matriculaActual(), ext = SF_GUARDA.extension, actual = mat + ext, previo = null;
   try{
     var f0 = await (await dir.getFileHandle(actual)).getFile();
     previo = { file:f0, txt:await f0.text() };
   }catch(e){ if(e.name !== 'NotFoundError') throw e; }
-  if(previo && sinExportado(previo.txt) === sinExportado(txt)) return { igual:true, copia:null };
+  if(previo && sinExportado(previo.txt) === sinExportado(txt)){ recuerdaDisco(mat, txt); return { igual:true, copia:null }; }
+  /* EL DISCO MANDA (P-H, 22/12/2026) : el del disco ya no es el que la Casa leyó o escribió → no se escribe
+     sin que el usuario lo decida ; y si decide escribir encima, el del disco se copia SIEMPRE antes */
+  var ajeno = !!(previo && _enDisco && _enDisco.mat === mat && sinExportado(previo.txt) !== _enDisco.txt);
+  if(ajeno && !(opc && opc.encima)) return { cambiado:true, previo:previo };
 
   var copia = null, movidas = 0;
   if(previo){
     var ahora = Date.now();
-    if(_ultimaCopia === null || (ahora - _ultimaCopia) >= SF_GUARDA.minutos_entre_copias * 60000){
+    if(ajeno || _ultimaCopia === null || (ahora - _ultimaCopia) >= SF_GUARDA.minutos_entre_copias * 60000){
       var hist = await dir.getDirectoryHandle(SF_GUARDA.carpeta, { create:true });
       var ya = [];
       for await (var e of hist.values()) ya.push(e.name);
@@ -2523,7 +2542,46 @@ async function escribeCarpeta(dir, txt){
   }
   var w = await (await dir.getFileHandle(actual, { create:true })).createWritable();
   await w.write(txt); await w.close();
+  recuerdaDisco(mat, txt);
   return { igual:false, copia:copia, movidas:movidas };
+}
+
+/* la ventana « el expediente ha cambiado en el disco » — modal : un clic al lado no decide nada */
+function avisoDisco(previo){
+  if(document.getElementById('sf-disco')) return;           /* una sola a la vez */
+  var mat = matriculaActual(), nombre = mat + SF_GUARDA.extension;
+  var o = document.createElement('div'); o.id = 'sf-disco';
+  o.style.cssText = 'position:fixed;inset:0;z-index:9900;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px';
+  var c = document.createElement('div');
+  c.style.cssText = 'max-width:540px;width:100%;background:var(--surface,#161b27);color:var(--text,#e8eaf0);'
+    + 'border:1px solid var(--warn,#e0a23c);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.5;box-shadow:0 10px 40px rgba(0,0,0,.6)';
+  var fecha = '';
+  try{ fecha = fechaDelEstado(previo.txt, previo.file.lastModified); }catch(e){}
+  c.innerHTML = '<div style="font-weight:600;font-size:15px;margin-bottom:10px;color:var(--warn,#e0a23c)">⚠ ' + esc(tx('disco_titulo')) + '</div>'
+    + '<div style="margin-bottom:8px">' + esc(tx('disco_cuerpo', { nombre:nombre, fecha:fecha || '?' })) + '</div>'
+    + '<div style="margin-bottom:14px;color:var(--muted,#9aa3b5);font-size:12.5px">' + esc(tx('disco_copia', { hist:SF_GUARDA.carpeta })) + '</div>'
+    + '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">'
+    + '<button class="bmini" id="sf-disco-rec" style="border-color:var(--accent,#4a8fe8);color:var(--accent,#4a8fe8)">' + esc(tx('disco_recargar')) + '</button>'
+    + '<button class="bmini" id="sf-disco-enc" style="border-color:var(--warn,#e0a23c);color:var(--warn,#e0a23c)">' + esc(tx('disco_encima')) + '</button>'
+    + '<button class="bmini" id="sf-disco-no">' + esc(tx('cancelar')) + '</button></div>';
+  o.appendChild(c); document.body.appendChild(o);
+  c.querySelector('#sf-disco-rec').onclick = function(){ o.remove(); recargaDelDisco(previo); };
+  c.querySelector('#sf-disco-enc').onclick = function(){ o.remove(); guarda(false, { encima:true }); };
+  c.querySelector('#sf-disco-no').onclick  = function(){ o.remove(); avisoSf(tx('disco_pendiente')); };
+  c.querySelector('#sf-disco-no').focus();
+}
+/* se toma el expediente del disco : lo que la Casa tenía en memoria se deja */
+function recargaDelDisco(previo){
+  var mat = matriculaActual(), nombre = mat + SF_GUARDA.extension, d = null;
+  try{ d = JSON.parse(previo.txt); }
+  catch(e){ avisoSf(tx('disco_ilegible', { msg:(e && e.message) || e })); return; }
+  clearTimeout(autoT);
+  recuerdaDisco(mat, previo.txt);
+  controlFirma(d, nombre, function(){
+    _ponExpediente(d, nombre); marcaSucio(false);
+    mandaAlModulo(); setTimeout(mandaAlModulo, 150);
+    avisoSf(tx('disco_recargado'));
+  });
 }
 
 /* ══ LAS COPIAS VIEJAS (P-H, 01/10/2026) ══
@@ -2701,9 +2759,11 @@ function avisoFirma(v, nombre, si, no){
 /* ── el 💾 y la escritura automática ── */
 var autoT=null;
 function guardaAuto(){ if(carpetaH){ clearTimeout(autoT); autoT=setTimeout(function(){ guarda(true); }, 900); } }
-function guarda(callado){
+function guarda(callado, opc){
   if(!DATOS){ avisoSf('no hay expediente'); return; }
   if(!window.showDirectoryPicker){ avisaNavegador(true); return; }
+  /* el expediente cambió en el disco y nadie ha decidido aún : la escritura automática calla, el 💾 pregunta (P-H, 22/12/2026) */
+  if(callado && _discoPendiente){ marcaSucio(true); return; }
   /* v2 (P-H, 15/09) : la matriz ordena y apila la historia en vez de aplastarla */
   if(typeof SF_PLANTILLA !== 'undefined'){
     DATOS = SF_PLANTILLA.completa(DATOS);
@@ -2730,7 +2790,13 @@ function guarda(callado){
         avisoSf(tx(callado ? 'sf_sin_permiso' : 'sf_cancelado'));
         return;
       }
-      var r = await escribeCarpeta(dir, txt);
+      var r = await escribeCarpeta(dir, txt, opc);
+      if(r.cambiado){                              /* el disco manda : no se ha escrito nada */
+        _discoPendiente = true; SUCIO = true; marcaSucio(true);
+        avisoDisco(r.previo);
+        return;
+      }
+      _discoPendiente = false;
       SUCIO = false; marcaSucio(false);
       if(firmado){ FIRMA = { estado:'conforme' }; ponEstado(''); pintaDetalle(); }   /* recién firmado por la Casa */
       try{ sessionStorage.setItem('mf_datos', txt); }catch(e){}
@@ -2751,15 +2817,38 @@ function guarda(callado){
 }
 
 /* ── Firefox y compañía : se dice al abrir, no al perder el trabajo ── */
+/* ══ EL AVISO DICE LA VERDAD (P-H, 22/12/2026) ══
+   Un teléfono Android nuevo, con el Chrome 131 de fábrica : « Use Chrome, Edge o Brave » … a quien ya
+   está en Chrome. Y el visitante del sitio, que solo viene a mirar la demo, lo recibía al abrir.
+   · el texto depende de la situación (SF_NAVEGADOR) : iPhone/iPad, dirección http://, navegador de la
+     familia buena pero viejo, u otro navegador ;
+   · en el sitio (http/https) no se dice al abrir : solo cuando se quiere guardar (siempre = true).
+     En el ordenador (file://) se sigue diciendo al abrir, no al perder el trabajo. */
+var SF_NAVEGADOR = {
+  ios      : /iPhone|iPad|iPod/,                       /* allí todos los navegadores llevan el motor de Safari */
+  familia  : /Chrome\/|Chromium\/|Edg\/|EdgA\//,         /* los que sí saben, cuando están al día */
+  en_sitio : /^https?:$/                               /* se visita, no se guarda en carpeta */
+};
+function textoNavegador(){
+  var ua = '';
+  try{ ua = navigator.userAgent || ''; }catch(e){}
+  if(SF_NAVEGADOR.ios.test(ua)) return 'sf_sin_api_ios';
+  if(location.protocol === 'http:' && window.isSecureContext === false) return 'sf_sin_api_http';
+  /* « Chrome o Chromium » (P-H, 22/12/2026) : Brave lleva el motor pero esconde la función — actualizarlo no arregla nada */
+  var brave = false; try{ brave = !!navigator.brave; }catch(e){}
+  if(!brave && SF_NAVEGADOR.familia.test(ua)) return 'sf_sin_api_viejo';
+  return 'sf_sin_api';
+}
 function avisaNavegador(siempre){
   if(window.showDirectoryPicker) return;
+  if(!siempre && SF_NAVEGADOR.en_sitio.test(location.protocol)) return;
   var pon = function(){
     if(document.getElementById('sf-navegador')) return;
     var d = document.createElement('div'); d.id = 'sf-navegador';
     d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9700;padding:8px 40px 8px 16px;'
       + 'background:var(--surface,#161b27);border-bottom:2px solid var(--warn,#e8a44a);'
       + 'color:var(--text,#e8eaf0);font:13px/1.4 system-ui,sans-serif';
-    d.textContent = tx('sf_sin_api');
+    d.textContent = tx(textoNavegador());
     var x = document.createElement('span'); x.textContent = '✕';
     x.style.cssText = 'position:absolute;right:14px;top:8px;cursor:pointer;opacity:.7';
     x.onclick = function(){ d.remove(); };
@@ -3149,6 +3238,7 @@ async function vaciaPaciente(mat, dir){
     firmaExpediente(d);                         /* el expediente vaciado también va firmado */
     var w = await fh.createWritable();
     await w.write(JSON.stringify(d, null, 1)); await w.close();
+    if(_enDisco && _enDisco.mat === mat) _enDisco = null;      /* lo acaba de escribir la Casa : se volverá a leer */
     /* 4. se vuelve a abrir — vacío — con EL MISMO GESTO que elegirlo en la lista (P-H, 13/11 :
        « il faut que je recharge Ana ») : el cuadro, las cuentas y las tarjetas se rehacen de cero */
     var sel = document.getElementById('sel-pac');
@@ -3649,7 +3739,7 @@ Object.assign(TX.es, {
   sf_sucio:'Hay cambios sin guardar en el expediente abierto. ¿Cambiar de paciente y perderlos?',
   sf_no_raiz:'Esa carpeta no es «pacientes»: no contiene carpetas de pacientes. Elija la carpeta que las contiene todas.',
   sf_pista:'Salufolio lo guarda todo en su carpeta «pacientes»: una carpeta por paciente (su MATRÍCULA) con su expediente MATRÍCULA.sf y su carpeta «historial». Se la indica una sola vez, la primera vez que abra un paciente.', sf_no_esta:'«{nombre}» no está en la carpeta elegida.',
-  sf_sin_api:'Este navegador no puede guardar en la carpeta del paciente. Use Chrome, Edge o Brave.',
+  sf_sin_api:'Este navegador no puede guardar en la carpeta del paciente. Use Chrome o Chromium.',
   sf_guardado:'💾 guardado en {carpeta}', sf_copia:' · copia anterior en {hist}/{nombre}',
   sf_sin_permiso:'Pulse 💾 para confirmar el permiso de escritura en la carpeta del paciente.',
   sf_cancelado:'Guardado cancelado: no se ha elegido carpeta.',
@@ -3679,7 +3769,7 @@ Object.assign(TX.fr, {
   sf_sucio:'Des modifications du dossier ouvert ne sont pas enregistrées. Changer de patient et les perdre ?',
   sf_no_raiz:'Ce dossier n’est pas « pacientes » : il ne contient pas de dossiers de patients. Choisissez celui qui les contient tous.',
   sf_pista:'Salufolio garde tout dans son dossier « pacientes » : un dossier par patient (sa MATRICULE) avec son expediente MATRICULE.sf et son dossier « historial ». Vous l’indiquez une seule fois, à la première ouverture d’un patient.', sf_no_esta:'« {nombre} » n’est pas dans le dossier choisi.',
-  sf_sin_api:'Ce navigateur ne peut pas enregistrer dans le dossier du patient. Utilisez Chrome, Edge ou Brave.',
+  sf_sin_api:'Ce navigateur ne peut pas enregistrer dans le dossier du patient. Utilisez Chrome ou Chromium.',
   sf_guardado:'💾 enregistré dans {carpeta}', sf_copia:' · copie précédente dans {hist}/{nombre}',
   sf_sin_permiso:'Cliquez sur 💾 pour confirmer la permission d’écriture dans le dossier du patient.',
   sf_cancelado:'Enregistrement annulé : aucun dossier choisi.',
@@ -3709,7 +3799,7 @@ Object.assign(TX.ca, {
   sf_sucio:'Hi ha canvis sense guardar a l’expedient obert. Canviar de pacient i perdre’ls?',
   sf_no_raiz:'Eixa carpeta no és «pacientes»: no conté carpetes de pacients. Trieu la que les conté totes.',
   sf_pista:'Salufolio ho guarda tot a la seua carpeta «pacientes»: una carpeta per pacient (la seua MATRÍCULA) amb el seu expedient MATRÍCULA.sf i la carpeta «historial». S’indica una sola vegada, la primera vegada que òbriga un pacient.', sf_no_esta:'«{nombre}» no és a la carpeta triada.',
-  sf_sin_api:'Aquest navegador no pot desar a la carpeta del pacient. Useu Chrome, Edge o Brave.',
+  sf_sin_api:'Aquest navegador no pot desar a la carpeta del pacient. Useu Chrome o Chromium.',
   sf_guardado:'💾 desat a {carpeta}', sf_copia:' · còpia anterior a {hist}/{nombre}',
   sf_sin_permiso:'Premeu 💾 per confirmar el permís d’escriptura a la carpeta del pacient.',
   sf_cancelado:'Desat cancel·lat: no s’ha triat cap carpeta.',
@@ -3739,7 +3829,7 @@ Object.assign(TX.en, {
   sf_sucio:'The open record has unsaved changes. Switch patient and lose them?',
   sf_no_raiz:'That folder is not “pacientes”: it holds no patient folders. Choose the one that holds them all.',
   sf_pista:'Salufolio keeps everything in its “pacientes” folder: one folder per patient (its MATRICULA) with the record MATRICULA.sf and a “historial” folder. You point to it once, the first time you open a patient.', sf_no_esta:'“{nombre}” is not in the chosen folder.',
-  sf_sin_api:'This browser cannot save into the patient folder. Use Chrome, Edge or Brave.',
+  sf_sin_api:'This browser cannot save into the patient folder. Use Chrome or Chromium.',
   sf_guardado:'💾 saved in {carpeta}', sf_copia:' · previous copy in {hist}/{nombre}',
   sf_sin_permiso:'Click 💾 to confirm write permission for the patient folder.',
   sf_cancelado:'Save cancelled: no folder chosen.',
@@ -3819,6 +3909,16 @@ Object.assign(TX.en, { firma_ko:'signature does not match', firma_sin:'not signe
   firma_cuerpo:'“{nombre}” is not as Salufolio last saved it ({fecha}). Another program, a tool or a manual correction may have changed it. Its data can still be read: this is a warning, not a lock.',
   firma_cuerpo_regla:'“{nombre}” carries a signature made with a rule this version of Salufolio does not know ({regla}): it cannot be checked.',
   firma_apunte:'If you open it, this will be noted in its history.', firma_abrir:'Open anyway', firma_no_abierto:'“{nombre}” was not opened.' });
+/* EL DISCO MANDA (P-H, 22/12/2026) : la ventana « el expediente ha cambiado en el disco » */
+Object.assign(TX.es, {"disco_titulo": "El expediente ha cambiado en el disco", "disco_cuerpo": "«{nombre}» ya no es el que Salufolio abrió : otro programa, una herramienta o una corrección a mano lo ha cambiado (su fecha : {fecha}). Si guarda ahora, lo que hay en el disco se sustituye por lo que Salufolio tiene en memoria.", "disco_copia": "Si guarda encima, el del disco se copia antes en {hist}/. Nada se pierde.", "disco_recargar": "Recargar el del disco", "disco_encima": "Guardar encima", "disco_pendiente": "⚠ Sin guardar : el expediente ha cambiado en el disco. Pulse 💾 para decidir.", "disco_recargado": "Expediente recargado del disco.", "disco_ilegible": "El expediente del disco no se puede leer : {msg}"});
+Object.assign(TX.fr, {"disco_titulo": "Le dossier a changé sur le disque", "disco_cuerpo": "« {nombre} » n’est plus celui que Salufolio a ouvert : un autre programme, un outil ou une correction à la main l’a changé (sa date : {fecha}). Si vous enregistrez maintenant, ce qui est sur le disque est remplacé par ce que Salufolio a en mémoire.", "disco_copia": "Si vous enregistrez par-dessus, celui du disque est d’abord copié dans {hist}/. Rien ne se perd.", "disco_recargar": "Recharger celui du disque", "disco_encima": "Enregistrer par-dessus", "disco_pendiente": "⚠ Non enregistré : le dossier a changé sur le disque. Cliquez sur 💾 pour décider.", "disco_recargado": "Dossier rechargé depuis le disque.", "disco_ilegible": "Le dossier du disque ne peut pas être lu : {msg}"});
+Object.assign(TX.ca, {"disco_titulo": "L’expedient ha canviat al disc", "disco_cuerpo": "«{nombre}» ja no és el que Salufolio va obrir : un altre programa, una eina o una correcció a mà l’ha canviat (la seua data : {fecha}). Si deseu ara, el que hi ha al disc se substituïx pel que Salufolio té en memòria.", "disco_copia": "Si deseu damunt, el del disc es copia abans a {hist}/. No es perd res.", "disco_recargar": "Recarregar el del disc", "disco_encima": "Desar damunt", "disco_pendiente": "⚠ Sense desar : l’expedient ha canviat al disc. Premeu 💾 per a decidir.", "disco_recargado": "Expedient recarregat del disc.", "disco_ilegible": "L’expedient del disc no es pot llegir : {msg}"});
+Object.assign(TX.en, {"disco_titulo": "The record has changed on disk", "disco_cuerpo": "“{nombre}” is no longer the one Salufolio opened: another program, a tool or a manual correction has changed it (its date: {fecha}). If you save now, what is on disk is replaced by what Salufolio holds in memory.", "disco_copia": "If you save over it, the one on disk is first copied into {hist}/. Nothing is lost.", "disco_recargar": "Reload the one on disk", "disco_encima": "Save over it", "disco_pendiente": "⚠ Not saved: the record has changed on disk. Click 💾 to decide.", "disco_recargado": "Record reloaded from disk.", "disco_ilegible": "The record on disk cannot be read: {msg}"});
+/* EL AVISO DICE LA VERDAD (P-H, 22/12/2026) : un texto por situación */
+Object.assign(TX.es, {"sf_sin_api_viejo": "Su navegador no está al día y no puede guardar en la carpeta del paciente. Actualícelo y vuelva a abrir Salufolio.", "sf_sin_api_ios": "En un iPhone o un iPad, Salufolio no puede guardar en la carpeta del paciente. Para guardar, use un ordenador con Chrome o Chromium.", "sf_sin_api_http": "Desde esta dirección (http://), el navegador no deja guardar en la carpeta del paciente."});
+Object.assign(TX.fr, {"sf_sin_api_viejo": "Votre navigateur n’est pas à jour et ne peut pas enregistrer dans le dossier du patient. Mettez-le à jour et rouvrez Salufolio.", "sf_sin_api_ios": "Sur un iPhone ou un iPad, Salufolio ne peut pas enregistrer dans le dossier du patient. Pour enregistrer, utilisez un ordinateur avec Chrome ou Chromium.", "sf_sin_api_http": "Depuis cette adresse (http://), le navigateur ne permet pas d’enregistrer dans le dossier du patient."});
+Object.assign(TX.ca, {"sf_sin_api_viejo": "El vostre navegador no està al dia i no pot desar a la carpeta del pacient. Actualitzeu-lo i torneu a obrir Salufolio.", "sf_sin_api_ios": "En un iPhone o un iPad, Salufolio no pot desar a la carpeta del pacient. Per a desar, useu un ordinador amb Chrome o Chromium.", "sf_sin_api_http": "Des d’esta adreça (http://), el navegador no deixa desar a la carpeta del pacient."});
+Object.assign(TX.en, {"sf_sin_api_viejo": "Your browser is out of date and cannot save into the patient folder. Update it and open Salufolio again.", "sf_sin_api_ios": "On an iPhone or iPad, Salufolio cannot save into the patient folder. To save, use a computer with Chrome or Chromium.", "sf_sin_api_http": "From this address (http://), the browser does not allow saving into the patient folder."});
 function tx(k, v){
   var t = (TX[LANG]&&TX[LANG][k]) || TX.es[k] || k;
   if(!v) return t;

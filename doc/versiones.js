@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.12.21-02:54:47
+   escrito por herramientas/versiones.py el 2026.12.24-10:29:51
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.21-02:54:47",
+ "_ultima_pasada": "2026.12.24-10:29:51",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -179,12 +179,12 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.12.21-02:53:03"
   },
   "casa/casa.js": {
-   "suma": "0d7649a7bc08",
-   "version": "2026.12.21-02:53:03"
+   "suma": "a2ddd241b83a",
+   "version": "2026.12.22-13:28:36"
   },
   "casa/index.html": {
-   "suma": "fb34e52ad591",
-   "version": "2026.12.17-17:36:58"
+   "suma": "187a1b5884b0",
+   "version": "2026.12.22-13:28:36"
   },
   "casa/novedades-vista.js": {
    "suma": "09b526e7b122",
@@ -2667,8 +2667,8 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.11.04-13:06:38"
   },
   "comun/especialidades.js": {
-   "suma": "4b460dd3663d",
-   "version": "2026.11.26-09:47:29"
+   "suma": "f120ab44b556",
+   "version": "2026.12.21-19:37:16"
   },
   "comun/espera.idiomas.js": {
    "suma": "573a332200a9",
@@ -2755,6 +2755,10 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "suma": "0c14d5249350",
    "version": "2026.11.25-20:16:37"
   },
+  "comun/prompt-nefro.js": {
+   "suma": "a6f9347657e2",
+   "version": "2026.12.21-19:37:16"
+  },
   "comun/prompt-neumo.js": {
    "suma": "e15f88f85353",
    "version": "2026.11.25-20:16:37"
@@ -2770,6 +2774,10 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   "comun/sinonimos-parametros.js": {
    "suma": "7f1cf829da5c",
    "version": "2026.11.29-16:59:21"
+  },
+  "comun/sustancias-alergias.js": {
+   "suma": "1d9c33fe3d48",
+   "version": "2026.12.21-21:50:19"
   },
   "comun/titulo.js": {
    "suma": "cebfb6736b6e",
@@ -3284,35 +3292,39 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   },
   "especialidad/cardiologia.js": {
    "suma": "16392a2d8282",
-   "version": "2026.12.16-12:52:01"
+   "version": "2026.12.21-21:50:19"
   },
   "especialidad/especialidad.help.html": {
    "suma": "9060065072a1",
    "version": "2026.11.05-20:12:21"
   },
   "especialidad/especialidad.html": {
-   "suma": "a56e47644fd2",
-   "version": "2026.12.16-12:52:01"
+   "suma": "14fb05967f86",
+   "version": "2026.12.21-21:50:19"
   },
   "especialidad/especialidad.idiomas.js": {
-   "suma": "9f9f8244251a",
-   "version": "2026.12.13-20:29:01"
+   "suma": "4344fd17a91a",
+   "version": "2026.12.21-21:50:19"
   },
   "especialidad/especialidad.js": {
-   "suma": "98f53f79807a",
-   "version": "2026.12.16-12:52:01"
+   "suma": "b17cbb68b99f",
+   "version": "2026.12.21-21:50:19"
   },
   "especialidad/index.html": {
    "suma": "105f870e0613",
    "version": "2026.11.05-20:12:21"
   },
+  "especialidad/nefrologia.js": {
+   "suma": "08e59bf8fb06",
+   "version": "2026.12.21-21:50:19"
+  },
   "especialidad/neumologia.js": {
    "suma": "b716f2fc46e8",
-   "version": "2026.12.16-12:52:01"
+   "version": "2026.12.21-21:50:19"
   },
   "especialidad/neurologia.js": {
    "suma": "e2c93db6b04f",
-   "version": "2026.12.16-12:52:01"
+   "version": "2026.12.21-21:50:19"
   },
   "farmacovigilancia/farmacovigilancia.html": {
    "suma": "225c644f9248",
@@ -3864,9 +3876,17 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "suma": "7f14b42109e2",
    "version": "2026.09.19-18:15:47"
   },
+  "herramientas/rehacer-sf/rehacer.py": {
+   "suma": "cbf20b927d5d",
+   "version": "2026.12.22-10:58:14"
+  },
   "herramientas/renombrar_pdfs.py": {
    "suma": "247d6b7478c4",
    "version": "2026.09.19-18:15:47"
+  },
+  "herramientas/retirar-pdf/simular.py": {
+   "suma": "2f6a2bd84004",
+   "version": "2026.12.22-10:07:27"
   },
   "herramientas/rpe_lector.py": {
    "suma": "05aebc8a57a6",

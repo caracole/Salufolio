@@ -1,5 +1,6 @@
 /* LAS ESPECIALIDADES — /Salufolio/comun/especialidades.js
-   Versión 2026.11.26-09:47:29
+   Versión 2026.12.21-19:37:16
+   (21/12/2026 : « ficha » de Nefrología — una especialidad nueva, delante de Urología — P-H.)
    (25/11/2026 : « ficha.prompt » — el prompt del especialista que se añade al general, P-H.)
    (10/11/2026 : Cardiología — los parados por interacción se enseñan — P-H.)
    (10/11/2026 : Pfeiffer y Lawton en la ficha de Neurología — P-H.)
@@ -11,7 +12,7 @@
    servicios : expresión buscada en el TIPO del acontecimiento y en el SERVICIO de su procedencia, por « orden » (urgencias 1, ingresos 2) ;
    palabras : en el título y el texto, solo si nada respondió ; por_defecto : la línea de lo demás. Una especialidad nueva : una entrada más. */
 var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
- "version": "2026.11.26-09:47:29",
+ "version": "2026.12.21-19:37:16",
  "especialidades": [
   {
    "id": "vacunas",
@@ -53,6 +54,165 @@ var SF_ESPECIALIDADES = window.SF_ESPECIALIDADES = {
    "color": "#3498db",
    "servicios": "oftalm",
    "palabras": "CATARATA|DICLOFENACO.*colirio|VIGAMOX|oft[aá]lm"
+  },
+  {
+   "id": "nefrologia",
+   "etiqueta": {
+    "es": "Nefrología",
+    "fr": "Néphrologie",
+    "ca": "Nefrologia",
+    "en": "Nephrology"
+   },
+   "color": "#b9770e",
+   "servicios": "nefrolog|\\bNEF\\b",
+   "palabras": "NEFROL|NEFROP|INSUFICIENCIA RENAL|ENFERMEDAD RENAL|DI[AÁ]LISIS|PROTEINURIA",
+   "ficha": {
+    "icono": "🫘",
+    "prompt": "prompt-nefro",
+    "parametros": [
+     {
+      "k": "filtrado",
+      "normal": [
+       60,
+       null
+      ]
+     },
+     {
+      "k": "creatinina",
+      "normal": null
+     },
+     {
+      "k": "urea",
+      "normal": [
+       17,
+       49
+      ]
+     },
+     {
+      "k": "potasio",
+      "normal": [
+       3.5,
+       5
+      ]
+     },
+     {
+      "k": "sodio",
+      "normal": [
+       134,
+       145
+      ]
+     },
+     {
+      "k": "cloro",
+      "normal": [
+       98,
+       107
+      ]
+     },
+     {
+      "k": "bicarbonato",
+      "normal": [
+       24,
+       29
+      ]
+     },
+     {
+      "k": "calcio",
+      "normal": [
+       8.6,
+       10.2
+      ]
+     },
+     {
+      "k": "fosforo",
+      "normal": [
+       2.5,
+       4.5
+      ]
+     },
+     {
+      "k": "magnesio",
+      "normal": [
+       1.6,
+       2.6
+      ]
+     },
+     {
+      "k": "acido_urico",
+      "normal": [
+       null,
+       7
+      ]
+     },
+     {
+      "k": "albumina",
+      "normal": [
+       3.5,
+       5.2
+      ]
+     },
+     {
+      "k": "hemoglobina",
+      "normal": [
+       12,
+       18
+      ]
+     },
+     {
+      "k": "ferritina",
+      "normal": [
+       30,
+       400
+      ]
+     },
+     {
+      "k": "ist",
+      "normal": [
+       20,
+       50
+      ]
+     },
+     {
+      "k": "vitamina_d",
+      "normal": [
+       30,
+       null
+      ]
+     },
+     {
+      "k": "glucosa",
+      "normal": [
+       70,
+       110
+      ]
+     },
+     {
+      "k": "hba1c",
+      "normal": [
+       null,
+       5.7
+      ]
+     },
+     {
+      "k": "TA_sys",
+      "normal": [
+       90,
+       140
+      ]
+     },
+     {
+      "k": "TA_dia",
+      "normal": [
+       60,
+       90
+      ]
+     }
+    ],
+    "medicamentos": "enalapril|ramipril|lisinopril|perindopril|captopril|losart|valsart|candesart|olmesart|irbesart|telmisart|sacubitril|furosemida|torasemida|hidroclorotiazida|clortalidona|indapamida|espironolactona|eplerenona|finerenona|dapagliflozina|empagliflozina|canagliflozina|ibuprofeno|naproxeno|diclofenaco|dexketoprofeno|ketorolaco|celecoxib|etoricoxib|metformina|alopurinol|febuxostat|colchicina|sevel[aá]mer|lantano|patiromer|poliestirensulfonato|resincalcio|bicarbonato s[oó]dico|calcitriol|paricalcitol|calcifediol|colecalciferol|epoetina|darbepoetina|eritropoyetina|hierro|ferroglicina|rivaroxab|apixab|edoxab|dabigatr|litio|digoxina|tacrolimus|ciclosporina|gentamicina|tobramicina|vancomicina",
+    "parados_mostrar_si": "renal|riñ|creatinin|filtrado|nefro",
+    "_parados_mostrar_si": "P-H, 21/12/2026 (GO) : como la interacción en Cardiología — un medicamento parado por una razón renal se enseña en « Parados por una razón a tener en cuenta ».",
+    "_normal": "Normales de partida (21/12/2026), a revisar por P-H con los rangos impresos por su laboratorio. CREATININA SIN NORMAL : la tabla solo admite una normal por parámetro y la de Cardiología (0,51–0,95) es de mujer ; falta decidir una normal por sexo. Las tiras de orina (orina_*) no están en la ficha : son textos, y no se ha podido comprobar cómo los enseña la página. Faltan en la tabla de sinónimos : cociente albúmina/creatinina, proteínas/creatinina, sedimento, PTH, cistatina C."
+   }
   },
   {
    "id": "urologia",

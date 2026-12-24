@@ -2,7 +2,7 @@
    Lo que la página muestra vive en comun/especialidades.js (« ficha » de « neurologia »). */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "neurologia",
-  "version": "2026.12.16-12:52:01",
+  "version": "2026.12.21-21:50:19",
   "programa": "especialidad.html",
   "parametros": "esp=neurologia",
   "lanzador": "../casa/casa.js",

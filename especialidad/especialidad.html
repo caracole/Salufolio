@@ -128,10 +128,13 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,syst
 <script src="../comun/prompt-comentario-curva.js"></script>
 <script src="../comun/prompt-comentario-especialidad.js"></script>
 <script src="../comun/prompt-antecedentes-especialidad.js"></script>
+<!-- las sustancias de las alergias (P-H, 21/12/2026) : una sustancia, sus escrituras, el nombre que se imprime -->
+<script src="../comun/sustancias-alergias.js"></script>
 <!-- los prompts de especialista (P-H, 25/11/2026) : la página no puede ir a buscar un fichero por su nombre, se cargan aquí ; la tabla comun/especialidades.js (« ficha.prompt ») dice cuál se toma -->
 <script src="../comun/prompt-neumo.js"></script>
 <script src="../comun/prompt-cardio.js"></script>
 <script src="../comun/prompt-neuro.js"></script>
+<script src="../comun/prompt-nefro.js"></script>
 <script src="../comun/modelos-ia.js"></script>
 <script src="../comun/comentario-ia.js"></script>
 <script src="../comun/espera.js"></script>
@@ -145,7 +148,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans,syst
 /* ═════════════════════════════════════════════════════════════════════
    ESPECIALIDAD — programa autónomo de Salufolio V2
    2026.12.11-18:12 — la hoja en el orden del cardiólogo ; antecedentes personales y alergias (P-H)
-   Versión 2026.12.16-12:52:01
+   Versión 2026.12.21-21:50:19
+   (21/12/2026 : P-H — « Alergias : la même répétée 9 fois ! » : la hoja imprime UNA línea por alergia — por sustancia (comun/sustancias-alergias.js,
+    con una letra de tolerancia), sin las frases contenidas en otra ; una frase que niega nunca borra una alergia, se imprime debajo. Reglas en ficha.alergias.)
    (16/12/2026 : EL EXPEDIENTE REDUCIDO SIN REPETIDOS — al guardarse la pregunta entera junto al .sf (comentarios-ia.js) se vio que la mitad se repetía.
     Dos reglas, cada una con su interruptor en la tabla (antecedentes_ia) : un acontecimiento « Problema activo / cerrado » cuyo diagnóstico ya está en la lista
     de antecedentes no se manda otra vez ; una línea cuyas palabras están TODAS en otra línea del mismo día no se manda. Nada se pierde ; el .sf no se toca.
@@ -551,19 +556,72 @@ function _esAntecedentesLista(d){
   const f = x => String((x && (x.fecha || x.date)) || '');
   return _esUnicos(L.map((x, i) => [x, i]).sort((a, b) => f(b[0]) < f(a[0]) ? -1 : f(b[0]) > f(a[0]) ? 1 : a[1] - b[1]).map(o => _esTextoDe(o[0])));
 }
-function _esAlergiasLista(d){
-  const A = d && d.alergias, hay = Array.isArray(A);
-  const L = _esUnicos((hay ? A : []).map(_esTextoDe).concat((d && Array.isArray(d.antecedentes) ? d.antecedentes : []).filter(_esEsAlergia).map(_esTextoDe)));
-  return { lista: L, declarada: hay };
-}
 function _esHojaAntecedentes(d, I, sub, e){
   const L = _esAntecedentesLista(d), max = I.max_antecedentes > 0 ? I.max_antecedentes : L.length, ver = L.slice(0, max), mas = L.length - ver.length;
   return sub(txe('es_antec_tit')) + (ver.length ? '<p class="lista">' + ver.map(e).join(' · ') + (mas > 0 ? ' · <span class="n">' + e(txe('es_antec_mas', { n: mas })) + '</span>' : '') + '</p>'
     : '<p class="nada">' + e(txe('es_antec_nada')) + '</p>');
 }
+/* ── LAS ALERGIAS, UNA VEZ CADA UNA (P-H, 21/12/2026 : « Alergias — la même répétée 9 fois ! » ; « il ne faut pas être brouillon ») ──
+   Cada documento que repite la alergia la añade al expediente, cada uno con su frase, su lengua y a veces su falta.
+   La hoja ya no compara FRASES. Tres reglas, cada una con su interruptor en la tabla (especialidad.js, ficha.alergias) :
+     · por_sustancia  : la tabla comun/sustancias-alergias.js dice qué sustancia nombra una frase (sus escrituras, y una letra de diferencia
+                        si la tabla lo tolera : « etilendiamida », « etilemdiamina ») ; una sustancia = UNA línea, con el nombre de la tabla ;
+     · sin_contenidas : una línea cuyas palabras que pesan (sin « alergia », « prueba »… : sin_peso) están TODAS en otra no se imprime — queda la que dice más ;
+     · negacion       : una frase que NIEGA (« sin alergias conocidas », « no alergia a… ») nunca borra una alergia. Si hay una alergia, lo negado
+                        se imprime debajo, en pequeño, para que el desacuerdo se vea ; si solo hay frases que niegan, se imprimen ellas.
+   El .sf no se toca : las nueve menciones siguen en el expediente, cada una con su documento. */
+function _esALCfg(){ return Object.assign({ por_sustancia: true, sin_contenidas: true, palabra_minima: 3, sin_peso: '', negacion: '' }, _esCfg().alergias || {}); }
+function _esALRx(s){ try { return s ? new RegExp(s) : null; } catch (e) { return null; } }
+/* cuántas letras separan dos palabras (cambiar, quitar o añadir una letra cuenta 1) ; se para en cuanto pasa de « max » */
+function _esALDist(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = [], i, j; for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) { const cur = [i]; let min = i;
+    for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); if (cur[j] < min) min = cur[j]; }
+    if (min > max) return max + 1; prev = cur; }
+  return prev[b.length];
+}
+/* la sustancia que nombra una frase, según la tabla ; '' si ninguna */
+function _esALSustancia(pal){
+  const T = window.SF_SUSTANCIAS_ALERGIAS || {}, S = T.sustancias || {}, tol = T.tolerancia || {};
+  const max = tol.activa ? (tol.letras > 0 ? tol.letras : 1) : 0, lmin = tol.largo_minimo > 0 ? tol.largo_minimo : 8, frase = ' ' + pal.join(' ') + ' ';
+  for (const k of Object.keys(S)) {
+    const E = [k].concat(S[k].escrituras || []).map(x => (_esNormEst(x).match(/[a-z0-9]+/g) || []).join(' ')).filter(Boolean);
+    for (const x of E) {
+      if (x.indexOf(' ') >= 0) { if (frase.indexOf(' ' + x + ' ') >= 0) return k; continue; }
+      if (pal.indexOf(x) >= 0) return k;
+      if (max && x.length >= lmin && pal.some(w => w.length >= lmin && _esALDist(w, x, max) <= max)) return k;
+    }
+  }
+  return '';
+}
+function _esAlergiasLista(d){
+  const A = d && d.alergias, hay = Array.isArray(A), C = _esALCfg(), lg = _esLg();
+  const crudas = (hay ? A : []).map(_esTextoDe).concat((d && Array.isArray(d.antecedentes) ? d.antecedentes : []).filter(_esEsAlergia).map(_esTextoDe));
+  const rxNo = _esALRx(C.negacion), rxSin = C.sin_peso ? _esALRx('^(?:' + C.sin_peso + ')$') : null, min = C.palabra_minima > 0 ? C.palabra_minima : 3;
+  const visto = {}, pos = [], neg = [], sus = {};
+  crudas.forEach(t => {
+    const n = _esNormEst(t).replace(/[.;,:]+$/, ''); if (!n || visto[n]) return; visto[n] = 1;
+    const todas = n.match(/[a-z0-9]+/g) || [], o = { t: String(t).replace(/\s*[.;]+$/, ''), w: {}, k: '' };
+    todas.filter(w => (w.length >= min || /\d/.test(w)) && !(rxSin && rxSin.test(w))).forEach(w => { o.w[w] = 1; });
+    o.n = Object.keys(o.w).length;
+    if (rxNo && rxNo.test(n)) { neg.push(o); return; }
+    const k = C.por_sustancia ? _esALSustancia(todas) : '';
+    if (k) { if (sus[k]) return; sus[k] = 1; const N = (((window.SF_SUSTANCIAS_ALERGIAS || {}).sustancias || {})[k] || {}).nombre || {}; o.k = k; o.t = N[lg] || N.es || o.t; }
+    pos.push(o);
+  });
+  /* la que dice más se queda ; las que una sustancia de la tabla nombra, primero ; el orden del expediente se conserva */
+  const criba = L => { if (!C.sin_contenidas) return L; const q = [];
+    L.map((o, i) => [o, i]).sort((a, b) => (b[0].k ? 1 : 0) - (a[0].k ? 1 : 0) || b[0].n - a[0].n || b[0].t.length - a[0].t.length || a[1] - b[1]).forEach(p => {
+      const o = p[0]; if (!o.k && o.n && q.some(x => Object.keys(o.w).every(w => x[0].w[w]))) return; q.push(p); });
+    return q.sort((a, b) => a[1] - b[1]).map(p => p[0]); };
+  const P = criba(pos).map(o => o.t), N = criba(neg).map(o => o.t);
+  return { lista: P.length ? P : N, otras: P.length ? N : [], declarada: hay };
+}
 function _esHojaAlergias(d, sub, e){
   const A = _esAlergiasLista(d);
   return sub(txe('es_alerg_tit')) + (A.lista.length ? '<p class="lista"><b>' + A.lista.map(e).join(' · ') + '</b></p>'
+      + (A.otras.length ? '<p class="n">⚠ ' + e(txe('es_alerg_otras', { l: A.otras.join(' · ') })) + '</p>' : '')
     : '<p class="nada">' + e(txe(A.declarada ? 'es_alerg_ninguna' : 'es_alerg_no_doc')) + '</p>');
 }
 /* ══ ANTECEDENTES RELEVANTES PARA LA ESPECIALIDAD (P-H, 11/12/2026 : « les antécédents c'est une poubelle — voici ce que j'aimerais lire ») ══

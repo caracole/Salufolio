@@ -10,7 +10,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "especialidad",
-  "version": "2026.12.16-12:52:01",
+  "version": "2026.12.21-21:50:19",
   "programa": "especialidad.html",
   "lanzador": "../casa/casa.js",
   "icono": "🩺",
@@ -38,6 +38,8 @@ var SF_CONFIG = window.SF_CONFIG = {
     "umbral_flecha": 0.05,
     "espera": { "segundos": "lado" },
     "_espera": "P-H, 13/12/2026 — el reloj de la casa en los botones de la IA : dónde van los segundos respecto del ⏳ (lado, debajo, encima). Lo demás (icono, velocidad, formato) viene de comun/espera.idiomas.js.",
+    "alergias": {"por_sustancia": true, "sin_contenidas": true, "palabra_minima": 3, "sin_peso": "alergi[a-z]*|lergi[a-z]*|allerg[a-z]*|hipersensib[a-z]*|sensibiliz[a-z]*|intoleranci[a-z]*|reacci[a-z]*|positiv[a-z]*|pruebas?|tests?|epicutane[a-z]*|parches?", "negacion": "^(no|sin|sense|niega|ningun[ao]?)\\b|\\bno\\s+(se\\s+)?(conoc|refier|consta|present)|desconocid|\\bnamc\\b|\\b(sin|no)\\s+ram\\b|\\bno$"},
+    "_alergias": "P-H, 21/12/2026 — LAS ALERGIAS DE LA HOJA, UNA VEZ CADA UNA (« la même répétée 9 fois ! ») : por_sustancia — la tabla comun/sustancias-alergias.js dice qué sustancia nombra una frase ; una sustancia, una línea ; sin_contenidas — una línea cuyas palabras que pesan están todas en otra no se imprime (palabra_minima : las de menos letras no cuentan ; sin_peso : las palabras que no dicen de qué es la alergia, comparadas sin acentos ni mayúsculas) ; negacion — cómo se reconoce una frase que NIEGA : nunca borra una alergia, se imprime debajo en pequeño ; vacía = ninguna frase se toma por una negación. false = como antes. El .sf no se toca.",
     "antecedentes_ia": { "con_tratamientos": true, "con_fechas": true, "con_inactivos": true, "con_acontecimientos": true, "max_texto_acontecimiento": 700,
                          "sin_problemas_de_lista": true, "problema_de_lista": "^\\s*problema\\s+(activo|cerrado)\\s*:?\\s*", "sin_repetidos": true, "palabra_minima": 3,
                          "titulo_general": "resumen|s[ií]ntesis|antecedentes|informe|r[ée]sum[ée]|synth[èe]se|ant[ée]c[ée]dents|summary|history|resum" },
