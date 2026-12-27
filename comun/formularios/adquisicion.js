@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   Versión 2026.10.01-09:53:26
+   Versión 2026.12.27-20:26:32
    LA TABLA DE LA ADQUISICIÓN MANUAL
    /Salufolio/comun/formularios/adquisicion.js
 
@@ -18,6 +18,9 @@
      tabla    dónde va en el .sf  (mesures, medicaments, events…)
      ayuda    una línea para quien duda
      campos   lo que se pide
+     escribe  (opcional) cómo se llama cada campo en el expediente :
+              { campo del formulario : clave del .sf }. Sin ella, la
+              línea se guarda con los nombres del formulario.
 
    ── CADA CAMPO PUEDE LLEVAR ──
      tipo         num · texto · texto_largo · fecha · hora · lista · si_no
@@ -253,6 +256,10 @@ var SF_FORM_ADQUISICION = window.SF_FORM_ADQUISICION = {
     evento: {
       titulo:"📅 Algo que ha pasado", icono:"📅", tabla:"events",
       ayuda:"Una consulta, una caída, una llamada del médico.",
+      /* la forma del expediente (P-H, 27/12/2026) : la misma que la de los
+         acontecimientos leídos en los documentos — así el Resumen y la
+         Cronología los ven. « Dónde » va a « source ». */
+      escribe:{ fecha:"date", titulo:"title", detalle:"text", tipo:"type", src:"source" },
       campos:[
         { id:"fecha", etiqueta:"Cuándo", tipo:"fecha", obligatorio:true },
         { id:"hora",  etiqueta:"A qué hora", tipo:"hora" },

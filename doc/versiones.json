@@ -1,6 +1,6 @@
 {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.24-10:29:51",
+ "_ultima_pasada": "2026.12.27-22:07:46",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -86,16 +86,16 @@
    "version": "2026.11.04-12:42:25"
   },
   "adquisicion/manual/manual.html": {
-   "suma": "5db64c034742",
-   "version": "2026.11.16-21:57:10"
+   "suma": "0e1b7c6c2cb2",
+   "version": "2026.12.27-20:26:32"
   },
   "adquisicion/manual/manual.idiomas.js": {
-   "suma": "b043d0208088",
-   "version": "2026.11.16-21:57:10"
+   "suma": "23398055a646",
+   "version": "2026.12.27-20:26:32"
   },
   "adquisicion/manual/manual.js": {
-   "suma": "00c258c7b36a",
-   "version": "2026.11.16-21:57:10"
+   "suma": "539db90baf76",
+   "version": "2026.12.27-20:26:32"
   },
   "adquisicion/prompts/LEEME.txt": {
    "suma": "071651d41a4a",
@@ -2678,8 +2678,8 @@
    "version": "2026.10.06-17:38:52"
   },
   "comun/formularios/adquisicion.js": {
-   "suma": "206f90934877",
-   "version": "2026.10.01-09:53:26"
+   "suma": "2d204ed6e414",
+   "version": "2026.12.27-20:26:32"
   },
   "comun/formularios/mediciones.js": {
    "suma": "423ae95d9c9f",
@@ -4072,12 +4072,12 @@
    "version": "2026.10.14-21:21:39"
   },
   "protocolo/protocolo.html": {
-   "suma": "e5e527802b5f",
-   "version": "2026.12.10-15:46:25"
+   "suma": "b0b33f86113a",
+   "version": "2026.12.27-22:00:18"
   },
   "protocolo/sw.js": {
-   "suma": "b9617baa81a7",
-   "version": "2026.12.11-13:24:51"
+   "suma": "91c30651d846",
+   "version": "2026.12.27-22:00:18"
   },
   "prueba-form/index.html": {
    "suma": "96f85c9a7866",
@@ -4120,8 +4120,8 @@
    "version": "2026.11.04-12:42:25"
   },
   "resumen/resumen.html": {
-   "suma": "12346af44d48",
-   "version": "2026.11.25-17:41:43"
+   "suma": "d4e1ab06d2ce",
+   "version": "2026.12.27-02:54:05"
   },
   "resumen/resumen.idiomas.js": {
    "suma": "cbc2114df422",
@@ -4129,7 +4129,7 @@
   },
   "resumen/resumen.js": {
    "suma": "098e00db5000",
-   "version": "2026.11.25-17:41:43"
+   "version": "2026.12.27-02:54:05"
   },
   "revisar/index.html": {
    "suma": "3c6649ebd88a",

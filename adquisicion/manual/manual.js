@@ -1,7 +1,7 @@
 /* ADQUISICIÓN MANUAL — su configuración */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "manual",
-  "version": "2026.11.16-21:57:10",
+  "version": "2026.12.27-20:26:32",
   "programa": "manual.html",
   "lanzador": "../../casa/casa.js",
   "carpeta": "adquisicion/manual/",
@@ -26,6 +26,13 @@ var SF_CONFIG = window.SF_CONFIG = {
   "escribe": true,
   "ayuda": "manual.help.html",
   "tabla": "adquisicion",
+  "extension": ".sf",
+  "_extension": "La extensión del expediente que este programa crea cuando no hay ninguno abierto (P-H, 27/12/2026 : el .mf era un vestigio). Con un expediente abierto no escribe ningún fichero : lo hace la Casa.",
+  "temporal": "pacientes/_temporal/en-curso",
+  "_temporal": "El borrador de lo escrito antes de decir de quién es ; se le añade « extension ».",
+  "diario": "diario.js",
+  "marca_fuente": "S",
+  "_marca_fuente": "La marca de lo escrito a mano en las rúbricas que guardan en la forma del expediente (las que llevan « escribe » en la tabla) : fuente = S, la S de Salufolio del propio expediente. El lugar queda libre en « source ».",
   "principios": "../../medicamentos/principios.js",
   "_doctrina": "EL PROGRAMA NO SABE NADA (P-H, 14/09/2026).\n\n« Ce systeme est universel, on peut saisir n'importe quoi. Il suffit\n  d'une table bien renseignee. »\n\nDiecisiete rubricas, noventa y cinco campos — y ninguno esta en el\ncodigo. Todo vive en comun/formularios/adquisicion.js.\n\nAntes habia cinco formularios escritos a mano aqui dentro. Para\nanadir la decimoctava rubrica, se anade a la tabla.",
   "_modo": "M — el diario lo distingue de la automatica (A) y la asistida (S).",

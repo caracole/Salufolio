@@ -134,7 +134,7 @@ button[data-tiptext],.rubs button,.btn,summary{cursor:pointer !important}
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
    ADQUISICIÓN MANUAL — Salufolio
-   Versión 2026.11.16-21:57:10
+   Versión 2026.12.27-20:26:32
 
    « Ce système est universel, on peut saisir n'importe quoi. Il suffit
      d'une table bien renseignée. »                  — P-H, 14/09/2026
@@ -203,9 +203,43 @@ function L(k){ var d=_asegura(); if(!Array.isArray(d[k])) d[k]=[]; return d[k]; 
    « a mano » se lit encore : les lignes d'avant le portent. */
 function _aMano(x){
   return !!(x && (x.src === 'manual' || x.source === 'manual'
-                || x.src === 'a mano' || x.source === 'a mano'));
+                || x.src === 'a mano' || x.source === 'a mano'
+                || (x.fuente === MARCA_FUENTE && x.escrito)));
 }
 function _marca(){ return { src:'manual', escrito:_sello(), sesion:(SESION || _sello()) }; }
+
+/* ══ LA FORMA DEL EXPEDIENTE (P-H, 27/12/2026) ══
+   Un acontecimiento escrito a mano se guardaba con los nombres del
+   formulario (fecha, titulo…) ; el Resumen y la Cronología leen los del
+   expediente (date, title…) y no lo veían. Y « Dónde » se perdía : la
+   marca « src : manual » se escribía encima.
+
+   La rúbrica dice ahora, en la tabla, cómo se llama cada campo en el
+   expediente (« escribe »). El lugar va a « source », como en los
+   documentos leídos ; la marca de lo escrito a mano es « fuente : S »
+   — la S de Salufolio, la del propio expediente — con « escrito ».
+   Una rúbrica sin « escribe » se guarda como antes. */
+var MARCA_FUENTE = SF_CONFIG.marca_fuente;
+function _marcaExp(){ return { fuente:MARCA_FUENTE, escrito:_sello(), sesion:(SESION || _sello()) }; }
+function _aExpediente(R, v){
+  var E = R.escribe, o = {};
+  Object.keys(v).forEach(function(k){
+    if(v[k] === '' || v[k] === undefined || v[k] === null) return;
+    o[E[k] || k] = v[k]; });
+  return o;
+}
+function _delExpediente(R, x){
+  var E = R.escribe, v = {};
+  Object.keys(E).forEach(function(k){
+    var val = (x[E[k]] !== undefined) ? x[E[k]] : x[k];
+    if(val !== undefined) v[k] = val; });
+  (R.campos||[]).forEach(function(c){
+    if(v[c.id] === undefined && !E[c.id] && x[c.id] !== undefined) v[c.id] = x[c.id]; });
+  /* una línea de antes : su « src » era la marca, no el lugar */
+  if(E.src && _esMarcaVieja(v.src)) delete v.src;
+  return v;
+}
+function _esMarcaVieja(s){ return s === 'manual' || s === 'a mano'; }
 
 /* ── LE DIARIO, mode M ── */
 var MI_MODO='M', DIARIO=[], SESION=null, _DIA_SUCIO=false, _CUENTA={};
@@ -221,7 +255,7 @@ function cargaDiario(alListo){
   window.SF_DIARIO=null;
   var sc=document.createElement('script');
   sc.id='_sc_diario';
-  sc.src='../../pacientes/'+p.matricula+'/diario.js?'+Date.now();
+  sc.src='../../pacientes/'+p.matricula+'/'+SF_CONFIG.diario+'?'+Date.now();
   sc.onload =function(){ if(window.SF_DIARIO&&Array.isArray(SF_DIARIO.lineas)) DIARIO=SF_DIARIO.lineas;
                          pintaDiario(); if(alListo) alListo(); };
   sc.onerror=function(){ pintaDiario(); if(alListo) alListo(); };
@@ -233,8 +267,20 @@ function salvaDiario(){
   var js='/* El diario de '+(p.etiqueta||p.matricula)+' */\n'
     +'var SF_DIARIO = window.SF_DIARIO = '
     +JSON.stringify({matricula:p.matricula,actualizado:_sello(),lineas:DIARIO},null,1)+';\n';
-  return MF.guarda('pacientes/'+p.matricula+'/diario.js', js).then(function(r){
-    _DIA_SUCIO=!(r&&r.como==='servidor'); pintaDiario(); return r; });
+  /* el diario va a la carpeta del paciente por quien tiene el permiso (la
+     Casa, o este navegador) ; con servidor, por él. Ya no se descarga
+     en Descargas cuando no hay ninguno de los dos (P-H, 27/12/2026). */
+  var fin = function(r){ _DIA_SUCIO = !(r && r.ok); pintaDiario(); return r; };
+  var porServidor = function(){
+    return MF.hayServidor().then(function(hay){
+      return hay ? MF.guardaRuta('pacientes/'+p.matricula+'/'+SF_CONFIG.diario, js) : { ok:false };
+    });
+  };
+  if(!MF.guardaEnCarpeta) return porServidor().then(fin);
+  return MF.guardaEnCarpeta('', SF_CONFIG.diario, js)
+    .then(function(r){ return (r && r.ok) ? r : porServidor(); },
+          function(){ return porServidor(); })
+    .then(fin);
 }
 function anota(que){
   if(!SESION) SESION = _sello();     /* la séance commence ici */
@@ -462,13 +508,25 @@ function guarda(rubrica, R, v, corrigiendo){
     }
     if(!Object.keys(obj.unidades).length) delete obj.unidades;
   }
+  else if(R.escribe){
+    obj = Object.assign(_aExpediente(R, v), _marcaExp());
+  }
   else {
     obj = Object.assign({}, v, _marca());
     if(destino === 'medicaments') obj.source = 'manual';
   }
 
   if(corrigiendo && corrigiendo.tabla === destino){
-    A[corrigiendo.i] = Object.assign(A[corrigiendo.i] || {}, obj);
+    var antes = A[corrigiendo.i] || {};
+    if(R.escribe){
+      /* lo que el formulario gobierna se vuelve a escribir entero : un campo
+         vaciado desaparece, y los nombres de antes no se quedan al lado */
+      Object.keys(R.escribe).forEach(function(k){ delete antes[k]; delete antes[R.escribe[k]]; });
+      (R.campos||[]).forEach(function(c){ delete antes[c.id]; });
+      if(_esMarcaVieja(antes.src)) delete antes.src;
+      if(_esMarcaVieja(antes.source)) delete antes.source;
+    }
+    A[corrigiendo.i] = Object.assign(antes, obj);
     anota('corregido en ' + destino);
   } else {
     A.push(obj);
@@ -534,7 +592,7 @@ function linea(rubrica, R, destino, x, i){
   else if(destino === 'escalas')      que = x.nombre + ' : <b>' + x.valor + '</b>'
                                           + (x.maximo?' / '+x.maximo:'');
   else if(destino === 'citas')        que = (x.hora?x.hora+' · ':'') + (x.servicio||'');
-  else if(destino === 'events')       que = x.titulo || x.title || '';
+  else if(destino === 'events')       que = x.title || x.titulo || '';
   else                                que = x.texto || x.germen || x.vacuna || '';
 
   return '<div class="item" onclick="corrige(\'' + rubrica + '\',\'' + destino + '\',' + i + ')">'
@@ -564,6 +622,8 @@ function corrige(rubrica, destino, i){
       if(k0){ v.parametro = k0; v.valor = x.vals[k0];
               if(x.unidades && x.unidades[k0]) v.unidad = x.unidades[k0]; }
     }
+  } else if(R.escribe){
+    v = _delExpediente(R, x);
   } else {
     v = Object.assign({}, x);
     delete v.src; delete v.source; delete v.escrito; delete v.sesion;
@@ -599,7 +659,7 @@ function _matricula(nombre, sip){
 }
 function guardaTemporal(){
   if(!_DATOS) return Promise.resolve({ok:false});
-  return MF.guarda('pacientes/_temporal/en-curso.mf', JSON.stringify(_DATOS,null,1));
+  return MF.guarda(SF_CONFIG.temporal + SF_CONFIG.extension, JSON.stringify(_DATOS,null,1));
 }
 function guardaExpediente(){
   if(!_DATOS){ estado(t('nada_guardar'), true); return; }
@@ -654,33 +714,52 @@ function pideIdentidad(){
     var p={matricula:mat, etiqueta:nom, nombre:nom, sip:sip,
            nacimiento:v.caja.querySelector('#_i-nac').value};
     MF.lista('pacientes/'+mat).then(function(hay){
+      /* ya hay un expediente con esa matrícula : no se escribe otro encima
+         (P-H, 27/12/2026 — antes se dejaba un fichero con fecha al lado) */
       if(hay && hay.length){
         v.caja.querySelector('#_i-aviso').innerHTML =
           '<span style="color:var(--warn)">' + t('id_existe',{mat:'<b>'+mat+'</b>'}) + '</span>';
-        setTimeout(function(){ v.cierra(); escribe(p,true); }, 2200);
       } else { v.cierra(); escribe(p,true); }
     });
   };
 }
+/* ══ UN SOLO EXPEDIENTE, UN SOLO FICHERO (P-H, 27/12/2026) ══
+   Este botón escribía un fichero con fecha, MATRICULA_fecha.mf, al lado
+   del expediente : un vestigio de antes del .sf. Ya no.
+     · expediente abierto : no se fabrica ningún fichero. Se devuelve la
+       mano a quien tiene el expediente — la Casa, o el 💾 de este
+       programa cuando se abre solo —, que escribe MATRICULA.sf, guarda
+       la copia del estado anterior y firma.
+     · ningún expediente abierto : se crea MATRICULA.sf, firmado.
+   La extensión viene de la configuración, no de aquí. */
+function _hecho(nombre){
+  estado(t('guardado') + (nombre ? ' : ' + nombre : ''));
+  _BASE = huella(); ajustaGuardar();
+  salvaDiario();
+}
 function escribe(p, esNuevo){
+  if(typeof SF_PLANTILLA!=='undefined') SF_PLANTILLA.actualiza(_DATOS,'S');
+  if(!esNuevo){
+    if(MF.enMarco()){ MF.tocado(); _hecho(); return; }
+    MF.guarda(function(ok){ if(ok) _hecho(); else ajustaGuardar(); });
+    return;
+  }
+  _DATOS.paciente = Object.assign(_DATOS.paciente||{}, p);
+  _DATOS.patient_label = p.matricula; _DATOS.sip = p.sip;
+  if(MF.ponPaciente) MF.ponPaciente(p);
+  _ABIERTO = true;
+  document.getElementById('x-pac').textContent = p.etiqueta || p.matricula;
+  document.getElementById('x-pac').style.color = '';
+  var mat = String(p.matricula).replace(/_\d{4}-\d{2}-\d{2}_\d{2}h\d{2}.*$/, '');
+  var nombre = mat + SF_CONFIG.extension;
+  var paraDisco = _DATOS;
   if(typeof SF_PLANTILLA!=='undefined'){
-    SF_PLANTILLA.actualiza(_DATOS,'S'); SF_PLANTILLA.paraExportar(_DATOS);
+    paraDisco = JSON.parse(JSON.stringify(_DATOS));
+    if(SF_PLANTILLA.firma) SF_PLANTILLA.firma(paraDisco, SF_CONFIG.id + ' v' + SF_CONFIG.version);
+    paraDisco = SF_PLANTILLA.paraExportar(paraDisco);
   }
-  if(esNuevo){
-    _DATOS.paciente = Object.assign(_DATOS.paciente||{}, p);
-    _DATOS.patient_label = p.matricula; _DATOS.sip = p.sip;
-    if(MF.ponPaciente) MF.ponPaciente(p);
-    _ABIERTO = true;
-    document.getElementById('x-pac').textContent = p.etiqueta || p.matricula;
-    document.getElementById('x-pac').style.color = '';
-  }
-  var mat = p.matricula || (MF.paciente()||{}).matricula || 'SIN_PACIENTE';
-  mat = String(mat).replace(/_\d{4}-\d{2}-\d{2}_\d{2}h\d{2}.*$/, '');
-  var nombre = mat + '_' + _sello() + '.mf';
-  MF.guarda('pacientes/'+mat+'/'+nombre, JSON.stringify(_DATOS,null,1)).then(function(){
-    estado(t('guardado') + ' : ' + nombre);
-    _BASE = huella(); ajustaGuardar();
-    salvaDiario();
+  MF.guarda('pacientes/'+mat+'/'+nombre, JSON.stringify(paraDisco,null,1)).then(function(){
+    _hecho(nombre);
   });
 }
 

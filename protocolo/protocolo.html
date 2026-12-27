@@ -2,7 +2,7 @@
 <!-- PRODUIT ASSEMBLÉ — ne pas modifier à la main. Sources : protocolo_SKL.html + modules/ · assemblé le 2026-10-21 22:07:19 par assembleur.py 2026.10.10-17:22:34 -->
 <html lang="es">
 <head>
-<!-- Versión 2026.12.10-15:46:25 -->
+<!-- Versión 2026.12.27-22:00:18 -->
 <meta charset="UTF-8">
 
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAE6klEQVR42u3dTU4cMRRF4S6r10F2Q/ZExmFPYTdhI2REhGgiEdptP/t+dxRFRAr2Oe+ngOJ0EhERERGRpBzV/kN3D/cvrmXvPD8+HQQAvBQQ4gC9JMtwAF+SRTiAL8kiHMCXZBEO4EuyCA38slJ689XAL8kSHMCX5JGogV+Su0EDvyRL0MAvyRI08EuyBM2xSXLaCMtEqnaBBn5JlqCBX5IlsAOIHUD1l9QuoAOIDqD6S2oX0AFEB1D9JbUL6ACiA6j+ktoFdADRAUQIYPyRwDFIBxAdQObl989fDmFizo5gPvivf/7247uDmd0BzP/zqr5uMH4P0AGKjTu6gRHInE8EAlhwiTBlB5A68NsPdIB48HUDAsSDTwQjUGnwZ40nxiICLF/1r63iMwXcIRfvVveFsHngVxAqIW9/pwABClZ8IowTwAg0cMz4LJQ94DUWGYG2mPN1AyNQ7IJLBALEg08CAiwD/ijAiEAAQBGBAADq83mkSRAvwI6VUzcgwFZzPhEIAAyfLwGA4HMngMt3FgQw5xOhvwDNBV9e8K6zr2+yu8wWHUBlc2aRIxDwnWGkAOZ8IsTuAOZ8+0HkDmDccda36AAR7wUC/tfOK+HHKhv4Jfnszi5PkrvBGfiSLEIDvyU3+Yy9FygUfu8NIkB85ScBAeLHnnQJCCDREhAA4H8/JlEEAoA/uhsQAPzREhAA/NESEAD80RIQAPz/TMJX1gkA/lj4CSDR8BNA9Y+GnwDgjw8BwB9b/QkA/mj4CQD+aPgJAP74n6IjAPgJIHkBPwFiqz/4CRA9+ggBzP1CAPALAcBPAKk3d4OfACXgnyEB+AlQqvKv+gQG/AToVn1HSeBZPwHKzt23lsCzfgKUXzpvBam5nwDl4b+VBOAnwDLw94YW/ARYDv4q/x78BJgOX4X3b4KfAFOhmfn0BvwEWE4Cz/oJECuBZ/0EiJXA3E+AWAnAT4BYCcBPgFgJwE+AaAnATwASgJ8AJAA/AUggBCAB+QhAAvATgATgJwAJwE8AEoCfANESrAL/bt/NupUAoy+nF7QrwN/72zoIsMlFJYwtO/8MQ9v50kZd3DUSVBZo16oftQNUlqAq/AngRy3Boy70M0C/fkxl+K89g5XGwuP9X9w93L/sXtFHXNBH/8/q407KPvT8+HQsK0DPscZz9yzwtxEg+fKqjTsrZhsBiOC8COBinQ8B7AfGHQKods6BAABQ9QkQLgLwCRC5Hxh3CBALiqpPgEgRgE+ASBGMOwSI3Q9UfQJEVlbgEyBSBOMOAWJFUPUJELkfqPoEiOwGwCdArAjGHQJEiqDqEyB+PwD+HAHOjqMPgKu+ljE9Xo7bEUi/P2C96AALdQTg6wDLibBadyGAlAIX+EagyLEI+ASIFAH4k0egt89IZex+AP7b5z3fOkCBbgB8S7BuIAQQKSGAPUAS5n8dQHQARyAEMAZJ4PijA4gO8BVrRHao/jqA6ADX2COycvXXAUQH6GGRyIrVXwcQHaCnTSIrVf//7gAkkJ3g/9IIRALZBX47gNgBRlgmUrH6X9UBSCCrw3/1CEQCWRn+LjsACWRV+E+nD16Pfk28Wl1WAb9bB9ANZFX4uwtAAlkJ/u4jkJFIVgF/iABEkOoTxdBxhQhSbZSeMq8TQarskNMXVjLIzAcn5Z7YEALwIiIiInLT/AGKSLtWJY3AOAAAAABJRU5ErkJggg==">
@@ -408,6 +408,8 @@ select option{background:var(--surface);color:var(--text)}
 .const-hoy .ch-lin:active{border-color:var(--accent);background:rgba(74,143,232,.12)}
 .v-ambar{color:#e0a03a;font-weight:700}
 .v-rojo{color:#e05a4a;font-weight:700}
+#res-hoja .v-ambar{color:#a86a00}
+#res-hoja .v-rojo{color:#b3261e}  /* sobre papel blanco : más oscuros (27/12/2026) */
 .rocker{position:relative;width:50px;height:52px;flex:none;padding:4px;border:0;
   border-radius:9px;background:linear-gradient(#4a5057,#23272d);cursor:pointer;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.35);
@@ -1282,6 +1284,7 @@ window.LANGUES = {
     res_const:"Constantes",
     res_medidas:"medidas",
     res_media:"media",
+    res_reg_tit:"Registro de la tensión arterial en domicilio", res_reg_nota:"Un cuadro por día, el más reciente arriba. Hasta {n} tomas por media jornada (las últimas); la tarde empieza a las {h}. En color, lo que sale de los límites habituales en casa.", res_manana:"Mañana", res_tarde:"Tarde / noche", res_hora:"Hora", res_maxima:"Máxima", res_minima:"Mínima", res_pulso:"Pulso", res_sat:"Saturación", res_sin_med:"sin mediciones", res_coment_tit:"Comentarios",
     res_max:"máx",
     res_cuerpo:"Cuerpo",
     res_pordia:"por día",
@@ -1510,6 +1513,7 @@ window.LANGUES = {
     res_const:"Constants",
     res_medidas:"mesures",
     res_media:"mitjana",
+    res_reg_tit:"Registre de la tensió arterial a domicili", res_reg_nota:"Un quadre per dia, el més recent dalt. Fins a {n} preses per mitja jornada (les últimes); la vesprada comença a les {h}. En color, el que ix dels límits habituals a casa.", res_manana:"Matí", res_tarde:"Vesprada / nit", res_hora:"Hora", res_maxima:"Màxima", res_minima:"Mínima", res_pulso:"Pols", res_sat:"Saturació", res_sin_med:"sense mesures", res_coment_tit:"Comentaris",
     res_max:"màx",
     res_cuerpo:"Cos",
     res_pordia:"per dia",
@@ -1738,6 +1742,7 @@ window.LANGUES = {
     res_const:"Constantes",
     res_medidas:"mesures",
     res_media:"moyenne",
+    res_reg_tit:"Relevé de la tension artérielle à domicile", res_reg_nota:"Un cadre par jour, le plus récent en haut. Jusqu'à {n} prises par demi-journée (les dernières) ; l'après-midi commence à {h}. En couleur, ce qui sort des limites habituelles à domicile.", res_manana:"Matin", res_tarde:"Après-midi / nuit", res_hora:"Heure", res_maxima:"Maximale", res_minima:"Minimale", res_pulso:"Pouls", res_sat:"Saturation", res_sin_med:"sans mesure", res_coment_tit:"Commentaires",
     res_max:"max",
     res_cuerpo:"Corps",
     res_pordia:"par jour",
@@ -1967,6 +1972,7 @@ window.LANGUES = {
     res_const:"Vital signs",
     res_medidas:"readings",
     res_media:"mean",
+    res_reg_tit:"Home blood pressure record", res_reg_nota:"One block per day, most recent first. Up to {n} readings per half-day (the latest); the afternoon starts at {h}. In colour, values outside the usual home limits.", res_manana:"Morning", res_tarde:"Afternoon / night", res_hora:"Time", res_maxima:"Systolic", res_minima:"Diastolic", res_pulso:"Pulse", res_sat:"Saturation", res_sin_med:"no readings", res_coment_tit:"Comments",
     res_max:"max",
     res_cuerpo:"Body",
     res_pordia:"per day",
@@ -2880,7 +2886,7 @@ function verRubricas() {
    ADVERTENCIA : mfp_obs es el cajón de las notas desde siempre (Resumen, envío, copia) ; una nota del grafo
    conserva su forma antigua { fecha, hora, tipos, nota } y añade « ids » (su camino en el árbol). */
 window.NOTAS_GRAFO = {
-  "version": "2026.12.10-15:46:25",
+  "version": "2026.12.27-22:00:18",
   "raiz": "0_notas",
   "modo_defecto": "uno",
   "reglas": { "plafon": { "alcance": "dia" }, "exclusion": { "alcance": "hora" } },
@@ -4579,7 +4585,7 @@ function imprimirInforme() {
   window.print();
 }
 
-const MFP_VERSION = '2026.12.10.128-SAT';
+const MFP_VERSION = '2026.12.27.129-SAT';
 
 /* LA TABLE N'EST PLUS ÉCRITE DEUX FOIS (10/10/2026) : elle vit dans modules/ui.js,
    que l'assembleur fait entrer plus haut dans ce fichier. Ce nom reste pour le code
@@ -7958,6 +7964,18 @@ const SEUILS_CONST = {
   spo2:   { bajo_r: 90,  bajo: 94 },
   temp:   { bajo_r: 35,  bajo: 35.5, alto: 37.5, alto_r: 38 }
 };
+/* ═══ 27/12/2026 (P-H) — LA HOJA DEL MÉDICO EN EL RESUMEN ═══
+   « Regarde ce que m'a donné le médecin un jour » : la HOJA DE REGISTRO DE LA
+   TENSIÓN ARTERIAL EN DOMICILIO — siete días, mañana y tarde/noche, hasta tres
+   tomas, máxima · mínima · pulso. « C'est la forme que le médecin sait lire
+   d'un coup d'œil : autant la lui redonner, même en l'améliorant, comme par
+   exemple l'oxygène. »
+   Lo que puede cambiar vive aquí, no en el código :
+     dias    cuántos días lleva la hoja, como mucho (los más recientes)
+     tomas   cuántas tomas por media jornada (si hay más : las últimas)
+     corte   la hora que separa la mañana de la tarde/noche
+     juntar  minutos : aparatos sacados seguidos son UNA toma (regla del 26/08) */
+const RES_REGISTRO = { dias: 7, tomas: 3, corte: '14:00', juntar: 5 };
 function _nivel(k, v) {
   const S = SEUILS_CONST[k];
   if (!S || v === null || v === undefined || isNaN(v)) return '';
@@ -9051,7 +9069,74 @@ function reunirResumen(dias) {
   R.oxigeno.min_min = porDia.length ? Math.min.apply(null, porDia) : null;
   R.oxigeno.max_min = porDia.length ? Math.max.apply(null, porDia) : null;
   R.oxigeno.lpm = matLitros('oxigeno');
+
+  /* ── la hoja del médico (27/12/2026) : día por día, mañana y tarde/noche ── */
+  const _mn = function (hh) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hh || '')); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const corte = _mn(RES_REGISTRO.corte), CL = ['ta_sis', 'ta_dia', 'fc', 'spo2'];
+  R.registro = fechas.slice(0, RES_REGISTRO.dias).map(function (f) {
+    const del = cs.filter(c => c.fecha === f).sort((a, b) => String(a.hora || '').localeCompare(String(b.hora || '')));
+    const tomas = [];
+    del.forEach(function (c) {
+      if (!CL.some(k => c[k] != null)) return;              /* peso o temperatura solos : no son de esta hoja */
+      const g = tomas[tomas.length - 1], t1 = _mn(c.hora), t0 = g ? _mn(g.hora) : null;
+      const cerca = g && t0 !== null && t1 !== null && (t1 - t0) <= RES_REGISTRO.juntar;
+      const choca = g && CL.some(k => c[k] != null && g[k] != null);
+      if (cerca && !choca) CL.concat(['o2', 'arritmia']).forEach(function (k) { if (c[k] != null && g[k] == null) g[k] = c[k]; });
+      else { const n = { hora: c.hora || '' }; CL.concat(['o2', 'arritmia']).forEach(function (k) { if (c[k] != null) n[k] = c[k]; }); tomas.push(n); }
+    });
+    const man = [], tar = [];
+    tomas.forEach(function (x) { const m = _mn(x.hora); ((m !== null && m < corte) ? man : tar).push(x); });
+    let mins = 0, ses = 0, ab = 0, lpm = null;
+    (uso[f] || []).forEach(function (x) {
+      ses++;
+      const dd = durSesion(x, f); if (dd != null) mins += dd; else ab++;
+      if (x.litros && x.litros.length) lpm = x.litros[x.litros.length - 1].lpm;
+    });
+    return { f: f, man: man.slice(-RES_REGISTRO.tomas), tar: tar.slice(-RES_REGISTRO.tomas),
+             mas: Math.max(0, man.length - RES_REGISTRO.tomas) + Math.max(0, tar.length - RES_REGISTRO.tomas),
+             ox: ses ? { min: mins, ses: ses, ab: ab, lpm: (lpm != null ? lpm : R.oxigeno.lpm) } : null };
+  });
+
+  /* ── los comentarios (27/12/2026) : lo escrito con palabras, que el resumen no enseñaba ── */
+  R.coment = obs.map(function (o) {
+    const partes = [];
+    if (o.texto) partes.push(String(o.texto));
+    if (o.comentario && o.comentario !== o.texto) partes.push(String(o.comentario));
+    if (!partes.length && o.nota) partes.push(String(o.nota));
+    return partes.length ? { f: o.fecha, h: o.hora || '', e: String((o.tipos && o.tipos[0]) || ''), tx: partes.join(' — ') } : null;
+  }).filter(Boolean).sort((a, b) => String(b.f + b.h).localeCompare(String(a.f + a.h)));
   return R;
+}
+function _resEsc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+/* un día de la hoja : cuatro líneas — hora, máxima, mínima, pulso, saturación — y debajo el oxígeno */
+function _resDiaRegistro(d) {
+  const N = RES_REGISTRO.tomas, loc = LOCALES[getLang()] || 'es-ES';
+  let sem = ''; try { sem = new Date(d.f + 'T12:00:00').toLocaleDateString(loc, { weekday: 'short' }); } catch (e) {}
+  const dia = '<b>' + _fechaCorta(d.f) + '</b> <span style="color:#666">' + sem + '</span>';
+  const B = 'border:1px solid #999;padding:2px 3px;text-align:center';
+  const oxi = d.ox ? ('<div style="font-size:11px;margin:2px 0 0 2px">💨 ' + t('res_oxigeno') + ' : <b>' + _fmtDur(d.ox.min) + '</b> · ' +
+      String(d.ox.lpm).replace('.', ',') + ' L/min · ' + d.ox.ses + ' ' + t(d.ox.ses === 1 ? 'res_sesion_1' : 'res_sesiones') +
+      (d.ox.ab ? ' (' + d.ox.ab + ' ' + t(d.ox.ab === 1 ? 'res_abierta_1' : 'res_abiertas') + ')' : '') + '</div>') : '';
+  if (!d.man.length && !d.tar.length) {
+    return '<div style="margin:0 0 6px;break-inside:avoid;page-break-inside:avoid"><div style="border:1px solid #999;padding:3px 6px;font-size:11.5px">' +
+           dia + ' · <span style="color:#777">' + t('res_sin_med') + '</span></div>' + oxi + '</div>';
+  }
+  const col = function (lista, fn) { let o = ''; for (let i = 0; i < N; i++) o += '<td style="' + B + '">' + (lista[i] ? fn(lista[i]) : '') + '</td>'; return o; };
+  const fila = function (et, fn, negr) {
+    return '<tr><td style="' + B + ';text-align:left;color:#444;white-space:nowrap">' + et + '</td>' +
+           col(d.man, fn) + col(d.tar, fn) + '</tr>'; };
+  const v = function (k, x, suf) { return x[k] != null ? _pinta(k, Number(x[k]), x[k] + (suf || '')) : ''; };
+  return '<div style="margin:0 0 6px;break-inside:avoid;page-break-inside:avoid">' +
+    '<table style="width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed">' +
+    '<tr><td style="' + B + ';text-align:left;background:#e9e9e9;width:23%">' + dia + '</td>' +
+      '<td colspan="' + N + '" style="' + B + ';background:#f3f3f3"><b>' + t('res_manana') + '</b></td>' +
+      '<td colspan="' + N + '" style="' + B + ';background:#f3f3f3"><b>' + t('res_tarde') + '</b></td></tr>' +
+    fila(t('res_hora'), function (x) { return '<span style="color:#444">' + (x.hora || '') + '</span>'; }) +
+    fila(t('res_maxima'), function (x) { return v('ta_sis', x); }) +
+    fila(t('res_minima'), function (x) { return v('ta_dia', x); }) +
+    fila(t('res_pulso'), function (x) { return v('fc', x) + (x.arritmia ? ' ⚡' : ''); }) +
+    fila(t('res_sat'), function (x) { return v('spo2', x, ' %') + (x.o2 === true ? ' <span style="font-size:9.5px">O₂</span>' : ''); }) +
+    '</table>' + oxi + '</div>';
 }
 
 function pendientesRevision() {
@@ -9134,6 +9219,23 @@ function pintarResumen(R) {
       }).join(' · '));
   }
   h += '</table>';
+
+  /* la hoja del médico y los comentarios (27/12/2026) */
+  if (R.registro && R.registro.some(d => d.man.length || d.tar.length || d.ox)) {
+    h += '<div style="margin-top:16px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px">' + t('res_reg_tit') + '</div>' +
+         '<div style="font-size:10.5px;color:#666;margin:1px 0 6px;line-height:1.4">' +
+         t('res_reg_nota').replace('{n}', RES_REGISTRO.tomas).replace('{h}', RES_REGISTRO.corte) + '</div>' +
+         R.registro.map(_resDiaRegistro).join('');
+  }
+  if (R.coment && R.coment.length) {
+    h += '<div style="margin-top:14px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px">' + t('res_coment_tit') + '</div>' +
+         '<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:4px">' +
+         R.coment.map(function (x) {
+           return '<tr style="break-inside:avoid;page-break-inside:avoid"><td style="padding:2px 8px 2px 0;vertical-align:top;white-space:nowrap;color:#555">' +
+                  _fechaCorta(x.f) + ' ' + x.h + '</td><td style="padding:2px 0;vertical-align:top"><span style="color:#555">' +
+                  _resEsc(obsLabel(x.e)) + ' :</span> ' + _resEsc(x.tx) + '</td></tr>';
+         }).join('') + '</table>';
+  }
 
   h += '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #ddd;font-size:11px;color:#666;line-height:1.45">' +
        '<b>' + t('res_nota_tit') + '</b> ' + t('res_nota') + '<br>' +

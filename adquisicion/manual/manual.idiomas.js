@@ -1,5 +1,5 @@
 /* Los textos de la adquisición manual
-   Versión 2026.11.16-21:57:10 */
+   Versión 2026.12.27-20:26:32 */
 var SF_TEXTOS = window.SF_TEXTOS = {
  "_doctrina": "Los textos. Las rúbricas tienen los suyos en la tabla.",
  "textos": {
@@ -31,11 +31,11 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "id_nac": "Nacimiento",
    "id_mat": "Matrícula",
    "id_falta": "Hacen falta el nombre y el SIP.",
-   "id_existe": "Ya existe un expediente con la matrícula {mat}. Se guardará ahí, junto a lo que ya hay.",
+   "id_existe": "Ya existe un expediente con la matrícula {mat}. No se crea otro encima: ábralo en la Casa y escriba en él.",
    "crear_guardar": "Crear y guardar",
-   "tip_guardar": "Escribe todo lo anotado en el expediente del paciente, en un fichero nuevo. Lo de antes no se toca.",
+   "tip_guardar": "Escribe todo lo anotado en el expediente del paciente. Se conserva una copia del estado anterior.",
    "donde_va": "Dónde va a parar",
-   "donde_nota": "Con el servidor arrancado, la carpeta se crea sola si no existe. Sin servidor, el navegador descargará el fichero y tendrá que colocarlo usted en esa carpeta.",
+   "donde_nota": "Se escribe en el expediente del paciente, en esta carpeta. El estado anterior queda guardado en su subcarpeta historial.",
    "expl_visto": "Todo lo que ha escrito a mano en esta sesión y en las anteriores. Toque una línea para corregirla, la ✕ para quitarla.",
    "expl_diario": "Una línea por sesión de trabajo: cuándo, y cuántas cosas se añadieron. No es un dato médico — es el cuaderno del trabajo."
   },
@@ -67,11 +67,11 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "id_nac": "Naissance",
    "id_mat": "Matricule",
    "id_falta": "Il faut le nom et le SIP.",
-   "id_existe": "Un dossier existe déjà avec la matricule {mat}. On y gardera, à côté de ce qui s'y trouve.",
+   "id_existe": "Un dossier existe déjà avec le matricule {mat}. On n'en crée pas un autre par-dessus : ouvrez-le dans la Casa et écrivez-y.",
    "crear_guardar": "Créer et garder",
-   "tip_guardar": "Écrit tout ce qui a été noté dans le dossier du patient, en un fichier neuf. Ce qu'il y avait avant n'est pas touché.",
+   "tip_guardar": "Écrit tout ce qui a été noté dans le dossier du patient. Une copie de l'état précédent est conservée.",
    "donde_va": "Où le fichier va atterrir",
-   "donde_nota": "Avec le serveur lancé, le dossier se crée tout seul s'il n'existe pas. Sans serveur, le navigateur téléchargera le fichier et il faudra le poser vous-même dans ce dossier.",
+   "donde_nota": "L'écriture se fait dans le dossier du patient, à cet endroit. L'état précédent reste gardé dans son sous-dossier historial.",
    "expl_visto": "Tout ce que vous avez écrit à la main, dans cette séance et les précédentes. Touchez une ligne pour la corriger, la ✕ pour la retirer.",
    "expl_diario": "Une ligne par séance de travail : quand, et combien de choses ont été ajoutées. Ce n'est pas une donnée médicale — c'est le cahier du travail."
   },
@@ -103,11 +103,11 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "id_nac": "Naixement",
    "id_mat": "Matrícula",
    "id_falta": "Calen el nom i el SIP.",
-   "id_existe": "Ja existeix la matrícula {mat}.",
+   "id_existe": "Ja existix un expedient amb la matrícula {mat}. No se'n crea un altre damunt: òbriga'l en la Casa i escriga en ell.",
    "crear_guardar": "Crear i guardar",
-   "tip_guardar": "Escriu tot el que s'ha anotat a l'expedient, en un fitxer nou.",
+   "tip_guardar": "Escriu tot el que s'ha anotat a l'expedient del pacient. Es conserva una còpia de l'estat anterior.",
    "donde_va": "On anirà a parar",
-   "donde_nota": "Amb el servidor arrencat, la carpeta es crea sola. Sense servidor, haurà de col·locar el fitxer vostè.",
+   "donde_nota": "S'escriu en l'expedient del pacient, en esta carpeta. L'estat anterior queda guardat en la seua subcarpeta historial.",
    "expl_visto": "Tot el que ha escrit a mà. Toqui una línia per corregir-la, la ✕ per treure-la.",
    "expl_diario": "Una línia per sessió: quan, i quantes coses s'han afegit."
   },
@@ -139,11 +139,11 @@ var SF_TEXTOS = window.SF_TEXTOS = {
    "id_nac": "Born",
    "id_mat": "ID",
    "id_falta": "Name and SIP are needed.",
-   "id_existe": "A record already exists with ID {mat}.",
+   "id_existe": "A record already exists with ID {mat}. No new one is created over it: open it in the Casa and write there.",
    "crear_guardar": "Create and save",
-   "tip_guardar": "Writes everything noted into the patient's record, as a new file. What was there before is untouched.",
+   "tip_guardar": "Writes everything noted into the patient's record. A copy of the previous state is kept.",
    "donde_va": "Where it will land",
-   "donde_nota": "With the server running, the folder is created for you. Without it, the browser downloads the file and you must place it there yourself.",
+   "donde_nota": "It is written to the patient's record, in this folder. The previous state is kept in its historial subfolder.",
    "expl_visto": "Everything written by hand, this session and before. Tap a line to correct it, the ✕ to remove it.",
    "expl_diario": "One line per working session: when, and how much was added. Not medical data — it's the work notebook."
   }

@@ -94,6 +94,17 @@ main{padding:0}
 .pn-curva-nota{font-size:var(--tam-min,11px);color:var(--muted);font-weight:normal}
 /* la burbuja de la casa, bastante ancha para el nombre de un documento */
 :root{--tip-ancho:var(--pn-tip-ancho,46ch)}
+/* EL PAPEL (P-H, 27/12/2026 : « l'impression n'est pas conforme à l'affichage, tout se superpose ») —
+   en pantalla la rejilla tiene una altura fija y cada carta su ascensor ; en la hoja no hay ascensor :
+   las cartas van una debajo de otra, a su altura entera, y los botones no se imprimen */
+.pn-papel .pn-grid{display:block;height:auto!important;padding:var(--gap-m,12px) 0}
+.pn-papel .pn-col{display:block}
+.pn-papel .pn-carta{display:block;margin:0 0 var(--gap-m,12px)}
+.pn-papel .pn-carta h3{break-after:avoid;page-break-after:avoid}
+.pn-papel .pn-cuerpo{overflow:visible;max-height:none;padding-right:0}
+.pn-papel .pn-fila,.pn-papel .pn-v{break-inside:avoid;page-break-inside:avoid}
+.pn-papel .pn-c{white-space:normal;overflow:visible}
+.pn-papel .pn-ajuste,.pn-papel .pn-doc,.pn-papel .module-version-corner{display:none}
 </style>
 </head>
 <body>
@@ -137,7 +148,8 @@ main{padding:0}
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
    RESUMEN — programa autónomo de Salufolio V2
-   Versión 2026.11.25-17:41:43
+   Versión 2026.12.27-02:54:05
+   (27/12/2026 : el resumen se imprime como se ve — las cartas una debajo de otra, sin ascensor — P-H.)
    (25/11/2026 : los últimos pasos y los últimos valores se pulsan, como en las especialidades — P-H.)
    (05/11/2026 : Enfermería y Vacunas — P-H.)
    (04/11/2026 : colores elegidos por el usuario, un ascensor por carta, búsqueda en la ventana ⚙ — P-H.)
@@ -1175,7 +1187,20 @@ function _pnCurvita(s){
 
 /* ── LA VISTA ── */
 /* el 🖨 : el resumen en su hoja, con el pie de Salufolio (P-H, 17/11/2026) */
+/* EL PAPEL (P-H, 27/12/2026) : antes de imprimir se quita la altura fija de la rejilla (la de la pantalla) y se pone
+   la clase « pn-papel » ; al volver, la pantalla recupera su disposición. Vale para el 🖨 y para Ctrl+P. */
+function _pnPapel(si){
+  const z = document.getElementById('panel-resumen'), g = document.querySelector('.pn-grid'); if (!z) return;
+  z.classList.toggle('pn-papel', !!si);
+  if (si) { if (g) { g.classList.remove('pn-fijo'); g.style.height = ''; } }
+  else _pnAltura();
+}
+window.addEventListener('beforeprint', function(){ _pnPapel(true); });
+window.addEventListener('afterprint', function(){ _pnPapel(false); });
 function pnImprime(){ const z = document.getElementById('panel-resumen'), ti = document.getElementById('titulo');
+  _pnPapel(true);
+  /* la vuelta : al cerrar la impresión, o al primer gesto en la página si la hoja se imprimió aparte */
+  setTimeout(function(){ document.addEventListener('mousemove', function vuelve(){ document.removeEventListener('mousemove', vuelve); _pnPapel(false); }); }, 800);
   MF.imprimeHoja(z, { titulo: ti ? ti.textContent : '' }); }
 function buildResumen(){
   const d = _DATOS; if (!d) return;
@@ -1359,6 +1384,7 @@ function pnLeerCambia(cab){
       las tres columnas lado a lado, la página ya no se desplaza : cada carta lleva su propio ascensor, su título fijo arriba. ── */
 function _pnAltura(){
   const g = document.querySelector('.pn-grid'); if (!g) return;
+  const z = document.getElementById('panel-resumen'); if (z && z.classList.contains('pn-papel')) return;   /* en la hoja, ninguna altura fija */
   const tres = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length >= 3;
   g.classList.toggle('pn-fijo', tres);
   g.style.height = tres ? Math.max(260, window.innerHeight - g.getBoundingClientRect().top - 6) + 'px' : '';

@@ -10,7 +10,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 var SF_CONFIG = window.SF_CONFIG = {
   "id": "resumen",
-  "version": "2026.11.25-17:41:43",
+  "version": "2026.12.27-02:54:05",
   "programa": "resumen.html",
   "lanzador": "../casa/casa.js",
   "icono": "📄",
