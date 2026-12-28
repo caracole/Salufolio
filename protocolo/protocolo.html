@@ -2,7 +2,7 @@
 <!-- PRODUIT ASSEMBLÉ — ne pas modifier à la main. Sources : protocolo_SKL.html + modules/ · assemblé le 2026-10-21 22:07:19 par assembleur.py 2026.10.10-17:22:34 -->
 <html lang="es">
 <head>
-<!-- Versión 2026.12.27-22:41:18 -->
+<!-- Versión 2026.12.28-22:57:34 -->
 <meta charset="UTF-8">
 
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAE6klEQVR42u3dTU4cMRRF4S6r10F2Q/ZExmFPYTdhI2REhGgiEdptP/t+dxRFRAr2Oe+ngOJ0EhERERGRpBzV/kN3D/cvrmXvPD8+HQQAvBQQ4gC9JMtwAF+SRTiAL8kiHMCXZBEO4EuyCA38slJ689XAL8kSHMCX5JGogV+Su0EDvyRL0MAvyRI08EuyBM2xSXLaCMtEqnaBBn5JlqCBX5IlsAOIHUD1l9QuoAOIDqD6S2oX0AFEB1D9JbUL6ACiA6j+ktoFdADRAUQIYPyRwDFIBxAdQObl989fDmFizo5gPvivf/7247uDmd0BzP/zqr5uMH4P0AGKjTu6gRHInE8EAlhwiTBlB5A68NsPdIB48HUDAsSDTwQjUGnwZ40nxiICLF/1r63iMwXcIRfvVveFsHngVxAqIW9/pwABClZ8IowTwAg0cMz4LJQ94DUWGYG2mPN1AyNQ7IJLBALEg08CAiwD/ijAiEAAQBGBAADq83mkSRAvwI6VUzcgwFZzPhEIAAyfLwGA4HMngMt3FgQw5xOhvwDNBV9e8K6zr2+yu8wWHUBlc2aRIxDwnWGkAOZ8IsTuAOZ8+0HkDmDccda36AAR7wUC/tfOK+HHKhv4Jfnszi5PkrvBGfiSLEIDvyU3+Yy9FygUfu8NIkB85ScBAeLHnnQJCCDREhAA4H8/JlEEAoA/uhsQAPzREhAA/NESEAD80RIQAPz/TMJX1gkA/lj4CSDR8BNA9Y+GnwDgjw8BwB9b/QkA/mj4CQD+aPgJAP74n6IjAPgJIHkBPwFiqz/4CRA9+ggBzP1CAPALAcBPAKk3d4OfACXgnyEB+AlQqvKv+gQG/AToVn1HSeBZPwHKzt23lsCzfgKUXzpvBam5nwDl4b+VBOAnwDLw94YW/ARYDv4q/x78BJgOX4X3b4KfAFOhmfn0BvwEWE4Cz/oJECuBZ/0EiJXA3E+AWAnAT4BYCcBPgFgJwE+AaAnATwASgJ8AJAA/AUggBCAB+QhAAvATgATgJwAJwE8AEoCfANESrAL/bt/NupUAoy+nF7QrwN/72zoIsMlFJYwtO/8MQ9v50kZd3DUSVBZo16oftQNUlqAq/AngRy3Boy70M0C/fkxl+K89g5XGwuP9X9w93L/sXtFHXNBH/8/q407KPvT8+HQsK0DPscZz9yzwtxEg+fKqjTsrZhsBiOC8COBinQ8B7AfGHQKods6BAABQ9QkQLgLwCRC5Hxh3CBALiqpPgEgRgE+ASBGMOwSI3Q9UfQJEVlbgEyBSBOMOAWJFUPUJELkfqPoEiOwGwCdArAjGHQJEiqDqEyB+PwD+HAHOjqMPgKu+ljE9Xo7bEUi/P2C96AALdQTg6wDLibBadyGAlAIX+EagyLEI+ASIFAH4k0egt89IZex+AP7b5z3fOkCBbgB8S7BuIAQQKSGAPUAS5n8dQHQARyAEMAZJ4PijA4gO8BVrRHao/jqA6ADX2COycvXXAUQH6GGRyIrVXwcQHaCnTSIrVf//7gAkkJ3g/9IIRALZBX47gNgBRlgmUrH6X9UBSCCrw3/1CEQCWRn+LjsACWRV+E+nD16Pfk28Wl1WAb9bB9ANZFX4uwtAAlkJ/u4jkJFIVgF/iABEkOoTxdBxhQhSbZSeMq8TQarskNMXVjLIzAcn5Z7YEALwIiIiInLT/AGKSLtWJY3AOAAAAABJRU5ErkJggg==">
@@ -397,13 +397,17 @@ select option{background:var(--surface);color:var(--text)}
 .const-hoy .ch-lin{font-size:14px;padding:5px 10px;border:1px solid var(--border);border-radius:9px;margin-bottom:5px}
 .const-hoy .ch-lin b{font-variant-numeric:tabular-nums;margin-right:4px}
 .const-hoy .ch-com{font-size:12px;color:var(--muted);white-space:normal;margin-top:2px}
-.cb-com{margin-left:8px;padding:2px 6px;font-size:20px;line-height:1;background:transparent;border:1px solid transparent;border-radius:8px;cursor:pointer;vertical-align:middle;opacity:.4;filter:grayscale(1)}
-.cb-com.on{opacity:1;filter:none}                       /* ya hay un comentario para la medición que se ve */
-.cb-com.abierto{border-color:var(--accent);opacity:1}
-.cb-com:disabled{opacity:.18;cursor:default}            /* sin medición, nada que comentar */
+/* 28/12/2026 (P-H) — el ✍️ ya no está junto al título : es una TECLA DEL PAVÉ. Aquí queda
+   la línea que enseña el comentario al pie del aparato (se toca para corregirlo). */
+:root{ --com-letra:14px; --com-relleno:5px 9px; }
+.cb-comlin{display:block;width:100%;box-sizing:border-box;margin:0;text-align:left;white-space:normal;padding:var(--com-relleno);
+  font:inherit;font-size:var(--com-letra);line-height:1.3;color:var(--text);background:transparent;
+  border:1px dashed var(--border);border-radius:calc(var(--radius) * .7);cursor:pointer}
+.cb-comlin[hidden],.cb-comtx[hidden]{display:none}
+.cb-comlin.vacio{color:var(--muted)}
+.cb-comlin b{font-weight:600;color:var(--muted);margin-right:5px}
 .cb-c td{padding:2px 0 6px}
 .cb-t td,.cb-e td{white-space:nowrap}
-.cb-e .cb-com{margin-left:3px;padding:1px 3px;font-size:18px}
 .cb-comtx{width:100%;box-sizing:border-box;padding:8px 10px;font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--accent);border-radius:9px;resize:vertical}
 .cb-comtx:focus{outline:2px solid var(--accent)}
 /* 26/08 — les unités s'effacent, les chiffres restent : la ligne doit tenir
@@ -641,8 +645,7 @@ body.sin-paciente #nav-res { opacity: .35; }
       <colgroup><col style="width:50%"><col style="width:50%"></colgroup>
 
       <tbody class="cb">
-        <tr class="cb-t"><td colspan="2"><span class="cb-tit" id="i-bta"></span><button type="button" class="cb-com" id="c-ta-com" onclick="constComAbrir('ta')" disabled>✍️</button></td></tr>
-        <tr class="cb-c" id="c-ta-comfila" hidden><td colspan="2"><textarea class="cb-comtx" id="c-ta-comtx" autocomplete="off" oninput="constComGuardar('ta')"></textarea></td></tr>
+        <tr class="cb-t"><td colspan="2"><span class="cb-tit" id="i-bta"></span></td></tr>
         <tr class="cb-e"><td><span id="i-ctas"></span></td><td><span id="i-ctad"></span></td></tr>
         <tr class="cb-h">
           <!-- 26/08 (P-H) : « sert-elle vraiment cette liste ? puisqu'on a en
@@ -662,11 +665,11 @@ body.sin-paciente #nav-res { opacity: .35; }
           <td><div class="cval"><input class="cnum" id="c-tad" autocomplete="off" type="number" inputmode="numeric" placeholder="—"><span class="unit">mmHg</span></div></td>
         </tr>
         <tr><td colspan="2"><button type="button" class="popt" id="c-arrit" onclick="toggleArritmia()" style="width:100%">⚡ <span id="i-carrit"></span></button></td></tr>
+        <tr class="cb-c" id="c-ta-comfila" hidden><td colspan="2"><button type="button" class="cb-comlin" id="c-ta-comlin" onclick="constComAbrir('ta')" hidden></button><textarea class="cb-comtx" id="c-ta-comtx" autocomplete="off" enterkeyhint="done" oninput="constComGuardar('ta')" onkeydown="constComTecla(event,'ta')" onblur="constComCerrar('ta')" hidden></textarea></td></tr>
       </tbody>
 
       <tbody class="cb">
-        <tr class="cb-t"><td colspan="2"><span class="cb-tit" id="i-bps"></span><button type="button" class="cb-com" id="c-ps-com" onclick="constComAbrir('ps')" disabled>✍️</button></td></tr>
-        <tr class="cb-c" id="c-ps-comfila" hidden><td colspan="2"><textarea class="cb-comtx" id="c-ps-comtx" autocomplete="off" oninput="constComGuardar('ps')"></textarea></td></tr>
+        <tr class="cb-t"><td colspan="2"><span class="cb-tit" id="i-bps"></span></td></tr>
         <tr class="cb-e"><td><span id="i-cfc"></span></td><td><span id="i-cspo2"></span></td></tr>
         <tr class="cb-h">
           <td><button type="button" class="cb-add" id="c-ps-add" onclick="nuevaMedida('ps')"></button></td>
@@ -679,12 +682,11 @@ body.sin-paciente #nav-res { opacity: .35; }
         <!-- Sans ce bouton, 93 % à l'air et 93 % sous 2 litres se
              ressemblent — et ce sont deux patientes différentes. -->
         <tr><td colspan="2"><div class="matrow" id="c-o2-fila">💨 <b id="i-co2"></b><span class="matctrl"><button type="button" class="rocker" id="c-o2" onclick="toggleO2()" aria-pressed="false"><span class="fa fa-o">O</span><span class="fa fa-i">I</span></button></span></div><div id="c-o2-aviso" class="o2-aviso" style="display:none"></div></td></tr>
+        <tr class="cb-c" id="c-ps-comfila" hidden><td colspan="2"><button type="button" class="cb-comlin" id="c-ps-comlin" onclick="constComAbrir('ps')" hidden></button><textarea class="cb-comtx" id="c-ps-comtx" autocomplete="off" enterkeyhint="done" oninput="constComGuardar('ps')" onkeydown="constComTecla(event,'ps')" onblur="constComCerrar('ps')" hidden></textarea></td></tr>
       </tbody>
 
       <tbody class="cb">
-        <tr class="cb-e"><td><span class="cb-tit" id="i-btemp"></span><button type="button" class="cb-com" id="c-temp-com" onclick="constComAbrir('temp')" disabled>✍️</button></td><td><span class="cb-tit" id="i-bpeso"></span><button type="button" class="cb-com" id="c-peso-com" onclick="constComAbrir('peso')" disabled>✍️</button></td></tr>
-        <tr class="cb-c" id="c-temp-comfila" hidden><td colspan="2"><textarea class="cb-comtx" id="c-temp-comtx" autocomplete="off" oninput="constComGuardar('temp')"></textarea></td></tr>
-        <tr class="cb-c" id="c-peso-comfila" hidden><td colspan="2"><textarea class="cb-comtx" id="c-peso-comtx" autocomplete="off" oninput="constComGuardar('peso')"></textarea></td></tr>
+        <tr class="cb-e"><td><span class="cb-tit" id="i-btemp"></span></td><td><span class="cb-tit" id="i-bpeso"></span></td></tr>
         <tr class="cb-h">
           <td><input class="cb-hora cb-full" id="c-temp-hora" autocomplete="off" inputmode="numeric" placeholder="--:--"></td>
           <td><input class="cb-hora cb-full" id="c-peso-hora" autocomplete="off" inputmode="numeric" placeholder="--:--"></td>
@@ -693,6 +695,8 @@ body.sin-paciente #nav-res { opacity: .35; }
           <td><div class="cval"><input class="cnum dec" id="c-temp" autocomplete="off" type="number" inputmode="decimal" step="0.1" placeholder="—"><span class="unit">°C</span></div></td>
           <td><div class="cval"><input class="cnum dec" id="c-peso" autocomplete="off" type="number" inputmode="decimal" step="0.1" placeholder="—"><span class="unit">kg</span></div></td>
         </tr>
+        <tr class="cb-c" id="c-temp-comfila" hidden><td colspan="2"><button type="button" class="cb-comlin" id="c-temp-comlin" onclick="constComAbrir('temp')" hidden></button><textarea class="cb-comtx" id="c-temp-comtx" autocomplete="off" enterkeyhint="done" oninput="constComGuardar('temp')" onkeydown="constComTecla(event,'temp')" onblur="constComCerrar('temp')" hidden></textarea></td></tr>
+        <tr class="cb-c" id="c-peso-comfila" hidden><td colspan="2"><button type="button" class="cb-comlin" id="c-peso-comlin" onclick="constComAbrir('peso')" hidden></button><textarea class="cb-comtx" id="c-peso-comtx" autocomplete="off" enterkeyhint="done" oninput="constComGuardar('peso')" onkeydown="constComTecla(event,'peso')" onblur="constComCerrar('peso')" hidden></textarea></td></tr>
       </tbody>
     </table>
     <div id="const-estado" style="font-size:12.5px;color:var(--muted);min-height:18px;margin-top:6px;text-align:center"></div>
@@ -1298,7 +1302,7 @@ window.LANGUES = {
     res_const:"Constantes",
     res_medidas:"medidas",
     res_media:"media",
-    res_reg_tit:"Registro de la tensión arterial en domicilio", res_reg_nota:"Un cuadro por día, el más reciente arriba. Hasta {n} tomas por media jornada (las últimas); la tarde empieza a las {h}. En color, lo que sale de los límites habituales en casa.", res_manana:"Mañana", res_tarde:"Tarde / noche", res_hora:"Hora", res_maxima:"Máxima", res_minima:"Mínima", res_pulso:"Pulso", res_sat:"Saturación", res_sin_med:"sin mediciones", res_coment_tit:"Comentarios", c_com:"Comentario", c_com_ayuda:"de la medición (p. ej. después de la ducha)",
+    res_reg_tit:"Registro de la tensión arterial en domicilio", res_reg_nota:"Un cuadro por día, el más reciente arriba. Hasta {n} tomas por media jornada (las últimas); la tarde empieza a las {h}. En color, lo que sale de los límites habituales en casa.", res_manana:"Mañana", res_tarde:"Tarde / noche", res_hora:"Hora", res_maxima:"Máxima", res_minima:"Mínima", res_pulso:"Pulso", res_sat:"Saturación", res_sin_med:"sin mediciones", res_coment_tit:"Comentarios", c_com:"Comentario", c_com_ayuda:"de la medición (p. ej. después de la ducha)", c_com_anadir:"Añadir un comentario",
     res_max:"máx",
     res_cuerpo:"Cuerpo",
     res_pordia:"por día",
@@ -1527,7 +1531,7 @@ window.LANGUES = {
     res_const:"Constants",
     res_medidas:"mesures",
     res_media:"mitjana",
-    res_reg_tit:"Registre de la tensió arterial a domicili", res_reg_nota:"Un quadre per dia, el més recent dalt. Fins a {n} preses per mitja jornada (les últimes); la vesprada comença a les {h}. En color, el que ix dels límits habituals a casa.", res_manana:"Matí", res_tarde:"Vesprada / nit", res_hora:"Hora", res_maxima:"Màxima", res_minima:"Mínima", res_pulso:"Pols", res_sat:"Saturació", res_sin_med:"sense mesures", res_coment_tit:"Comentaris", c_com:"Comentari", c_com_ayuda:"de la mesura (p. ex. després de la dutxa)",
+    res_reg_tit:"Registre de la tensió arterial a domicili", res_reg_nota:"Un quadre per dia, el més recent dalt. Fins a {n} preses per mitja jornada (les últimes); la vesprada comença a les {h}. En color, el que ix dels límits habituals a casa.", res_manana:"Matí", res_tarde:"Vesprada / nit", res_hora:"Hora", res_maxima:"Màxima", res_minima:"Mínima", res_pulso:"Pols", res_sat:"Saturació", res_sin_med:"sense mesures", res_coment_tit:"Comentaris", c_com:"Comentari", c_com_ayuda:"de la mesura (p. ex. després de la dutxa)", c_com_anadir:"Afegir un comentari",
     res_max:"màx",
     res_cuerpo:"Cos",
     res_pordia:"per dia",
@@ -1756,7 +1760,7 @@ window.LANGUES = {
     res_const:"Constantes",
     res_medidas:"mesures",
     res_media:"moyenne",
-    res_reg_tit:"Relevé de la tension artérielle à domicile", res_reg_nota:"Un cadre par jour, le plus récent en haut. Jusqu'à {n} prises par demi-journée (les dernières) ; l'après-midi commence à {h}. En couleur, ce qui sort des limites habituelles à domicile.", res_manana:"Matin", res_tarde:"Après-midi / nuit", res_hora:"Heure", res_maxima:"Maximale", res_minima:"Minimale", res_pulso:"Pouls", res_sat:"Saturation", res_sin_med:"sans mesure", res_coment_tit:"Commentaires", c_com:"Commentaire", c_com_ayuda:"de la mesure (p. ex. après la douche)",
+    res_reg_tit:"Relevé de la tension artérielle à domicile", res_reg_nota:"Un cadre par jour, le plus récent en haut. Jusqu'à {n} prises par demi-journée (les dernières) ; l'après-midi commence à {h}. En couleur, ce qui sort des limites habituelles à domicile.", res_manana:"Matin", res_tarde:"Après-midi / nuit", res_hora:"Heure", res_maxima:"Maximale", res_minima:"Minimale", res_pulso:"Pouls", res_sat:"Saturation", res_sin_med:"sans mesure", res_coment_tit:"Commentaires", c_com:"Commentaire", c_com_ayuda:"de la mesure (p. ex. après la douche)", c_com_anadir:"Ajouter un commentaire",
     res_max:"max",
     res_cuerpo:"Corps",
     res_pordia:"par jour",
@@ -1986,7 +1990,7 @@ window.LANGUES = {
     res_const:"Vital signs",
     res_medidas:"readings",
     res_media:"mean",
-    res_reg_tit:"Home blood pressure record", res_reg_nota:"One block per day, most recent first. Up to {n} readings per half-day (the latest); the afternoon starts at {h}. In colour, values outside the usual home limits.", res_manana:"Morning", res_tarde:"Afternoon / night", res_hora:"Time", res_maxima:"Systolic", res_minima:"Diastolic", res_pulso:"Pulse", res_sat:"Saturation", res_sin_med:"no readings", res_coment_tit:"Comments", c_com:"Comment", c_com_ayuda:"on the reading (e.g. after the shower)",
+    res_reg_tit:"Home blood pressure record", res_reg_nota:"One block per day, most recent first. Up to {n} readings per half-day (the latest); the afternoon starts at {h}. In colour, values outside the usual home limits.", res_manana:"Morning", res_tarde:"Afternoon / night", res_hora:"Time", res_maxima:"Systolic", res_minima:"Diastolic", res_pulso:"Pulse", res_sat:"Saturation", res_sin_med:"no readings", res_coment_tit:"Comments", c_com:"Comment", c_com_ayuda:"on the reading (e.g. after the shower)", c_com_anadir:"Add a comment",
     res_max:"max",
     res_cuerpo:"Body",
     res_pordia:"per day",
@@ -2900,7 +2904,7 @@ function verRubricas() {
    ADVERTENCIA : mfp_obs es el cajón de las notas desde siempre (Resumen, envío, copia) ; una nota del grafo
    conserva su forma antigua { fecha, hora, tipos, nota } y añade « ids » (su camino en el árbol). */
 window.NOTAS_GRAFO = {
-  "version": "2026.12.27-22:41:18",
+  "version": "2026.12.28-22:57:34",
   "raiz": "0_notas",
   "modo_defecto": "uno",
   "reglas": { "plafon": { "alcance": "dia" }, "exclusion": { "alcance": "hora" } },
@@ -4599,7 +4603,7 @@ function imprimirInforme() {
   window.print();
 }
 
-const MFP_VERSION = '2026.12.27.131-SAT';
+const MFP_VERSION = '2026.12.28.132-SAT';
 
 /* LA TABLE N'EST PLUS ÉCRITE DEUX FOIS (10/10/2026) : elle vit dans modules/ui.js,
    que l'assembleur fait entrer plus haut dans ce fichier. Ce nom reste pour le code
@@ -7701,49 +7705,98 @@ const BLOQUES_CONST = {
 let _cDraftB = { ta: null, ps: null, peso: null, temp: null };
 /* ═══ 27/12/2026 (P-H) — EL COMENTARIO DE UNA MEDICIÓN ═══
    « le problème du commentaire dans les constantes » : no había dónde escribirlo.
-   SU DIBUJO (variante C) : « à côté du titre, un peu plus gros, une simple icône ✍️ ;
-   un clic ouvre un textarea et un autre clic ferme le textarea ». Uno por aparato :
-   el comentario es de la medición de ESE aparato (clave « com » de su ficha), con
-   su día y su hora. Se guarda al escribir, como las cifras.
-     · ✍️ apagado : el bloque no tiene medición — nada que comentar ;
-     · ✍️ pálido  : hay medición, sin comentario ;
-     · ✍️ en color: la medición que se ve lleva un comentario (cerrado, no se olvida). */
-const CONST_COMENTARIO = { max: 120, filas: 2 };
+   Uno por aparato : el comentario es de la medición de ESE aparato (clave « com »
+   de su ficha), con su día y su hora. Se guarda al escribir, como las cifras.
+   ═══ 28/12/2026 (P-H) — EL ✍️ ES UNA TECLA DEL PAVÉ ═══
+   La .131 lo ponía junto al título : « trop petite », « selon la palette elle ne se
+   voit presque pas », y su burbuja estorbaba. Su idea : « et si l'icône figurait dans
+   le clavier ? » — a la derecha del 3, encima de Entrada. El pavé sabe en qué campo
+   está la mano, luego de qué aparato es el comentario (constComEstado).
+     · tecla apagada : el aparato no tiene medición — nada que comentar ;
+     · tecla neta    : hay medición ;
+     · tecla llena   : la medición que se ve lleva un comentario.
+   Se escribe con el teclado del teléfono (hacen falta letras) : el pavé se retira,
+   y vuelve al campo de donde se venía al validar (Entrada). Tocar fuera cierra.
+   AL PIE DEL APARATO queda el texto, a la vista sin abrir nada ; se toca para
+   corregirlo. Sin pavé (apagado en la configuración), esa misma línea es la puerta. */
+const CONST_COMENTARIO = { max: 120, filas: 2, signo: '✍️', letra_px: 14,
+  /* dos aparatos en un mismo cuadro : la línea dice de cuál habla */
+  rotulo: { temp: 'c_btemp', peso: 'c_bpeso' } };
+let _comVuelve = null;                        /* el campo del pavé al que se vuelve al validar */
 function _cComFicha(tipo) {
   const cs = getConstantes(), i = _cDraftB[tipo];
   return { cs: cs, c: (i !== null && i !== undefined && cs[i]) ? cs[i] : null };
 }
+/* de qué aparato es este campo (sus valores, o su hora) */
+function constTipoDe(id) {
+  return Object.keys(BLOQUES_CONST).filter(function (tipo) {
+    const C = BLOQUES_CONST[tipo].campos;
+    return id === 'c-' + tipo + '-hora' || Object.keys(C).some(function (k) { return C[k] === id; });
+  })[0] || null;
+}
+/* lo que el pavé pregunta para pintar su tecla */
+function constComEstado(id) {
+  const tipo = constTipoDe(id), c = tipo ? _cComFicha(tipo).c : null;
+  return { tipo: tipo, puede: !!c, hay: !!(c && c.com) };
+}
+function _cComConPave(tipo) {
+  const C = BLOQUES_CONST[tipo].campos, e = document.getElementById(C[Object.keys(C)[0]]);
+  return typeof paveSirve === 'function' && paveSirve(e);
+}
 function constComSync() {
+  document.documentElement.style.setProperty('--com-letra', CONST_COMENTARIO.letra_px + 'px');
   Object.keys(BLOQUES_CONST).forEach(function (tipo) {
-    const b = document.getElementById('c-' + tipo + '-com'), f = document.getElementById('c-' + tipo + '-comfila'),
+    const f = document.getElementById('c-' + tipo + '-comfila'), l = document.getElementById('c-' + tipo + '-comlin'),
           x = document.getElementById('c-' + tipo + '-comtx');
-    if (!b || !f || !x) return;
+    if (!f || !l || !x) return;
     const c = _cComFicha(tipo).c;
-    b.disabled = !c; b.dataset.tip = t('c_com'); b.setAttribute('aria-label', t('c_com'));
-    b.classList.toggle('on', !!(c && c.com));
     x.maxLength = CONST_COMENTARIO.max; x.rows = CONST_COMENTARIO.filas; x.placeholder = t('c_com_ayuda');
     x.setAttribute('aria-label', t('c_com'));
-    if (!c) { f.hidden = true; x.value = ''; }
+    if (!c) { x.hidden = true; x.value = ''; }
     else if (x !== document.activeElement) x.value = c.com || '';      /* nunca bajo el dedo que escribe */
-    b.classList.toggle('abierto', !f.hidden);
-    b.setAttribute('aria-expanded', f.hidden ? 'false' : 'true');
+    const texto = (c && c.com) || '', puerta = !!c && !texto && !_cComConPave(tipo), rot = CONST_COMENTARIO.rotulo[tipo];
+    l.textContent = CONST_COMENTARIO.signo + ' ';
+    if (rot) { const b = document.createElement('b'); b.textContent = t(rot); l.appendChild(b); }
+    l.appendChild(document.createTextNode(texto || t('c_com_anadir')));
+    l.classList.toggle('vacio', !texto);
+    l.setAttribute('aria-label', t('c_com'));
+    l.hidden = !x.hidden || !(texto || puerta);
+    f.hidden = x.hidden && l.hidden;
   });
 }
-function constComAbrir(tipo) {
-  const f = document.getElementById('c-' + tipo + '-comfila'), x = document.getElementById('c-' + tipo + '-comtx');
-  if (!f || !_cComFicha(tipo).c) return;
-  f.hidden = !f.hidden;
+function constComAbrir(tipo, vuelve) {
+  const x = document.getElementById('c-' + tipo + '-comtx');
+  if (!x || !_cComFicha(tipo).c) return;
+  Object.keys(BLOQUES_CONST).forEach(function (o) { if (o !== tipo) constComCerrar(o); });   /* uno solo abierto */
+  _comVuelve = vuelve || null;
+  x.hidden = false;
   constComSync();
-  if (!f.hidden && x) x.focus();
+  x.focus();
+}
+/* volver = se ha validado (Entrada) : la mano regresa al campo del pavé de donde venía */
+function constComCerrar(tipo, volver) {
+  const x = document.getElementById('c-' + tipo + '-comtx');
+  if (!x || x.hidden) return;
+  const v = _comVuelve; _comVuelve = null;
+  x.hidden = true;
+  constComSync();
+  const e = (volver && v) ? document.getElementById(v) : null;
+  if (e) e.focus({ preventScroll: true });
+}
+function constComTecla(ev, tipo) {
+  if ((ev.key === 'Enter' && !ev.shiftKey) || ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); constComCerrar(tipo, true); }
 }
 function constComGuardar(tipo) {
   const x = document.getElementById('c-' + tipo + '-comtx'), F = _cComFicha(tipo);
   if (!x || !F.c) return;
+  /* un teclado de teléfono que no anuncia su Entrada : el salto de línea vale por ella */
+  const fin = /[\r\n]/.test(x.value);
+  if (fin) x.value = x.value.replace(/[\r\n]+/g, ' ');
   const v = x.value.trim();
   if (v) F.c.com = v; else delete F.c.com;
   lsSet('mfp_constantes', F.cs);
   estadoConst('✓ guardado · ' + (F.c.hora || ''));
-  const b = document.getElementById('c-' + tipo + '-com'); if (b) b.classList.toggle('on', !!v);
+  if (fin) constComCerrar(tipo, true);
 }
 function toggleArritmia() { _arrit = !_arrit; pintaArritmia(); upsertBloque('ta'); }
 /* ═══ EL OXÍGENO SE DECIDE AL MEDIR (P-H, 18/11/2026) ═══
@@ -10642,6 +10695,12 @@ setInterval(() => { const f = document.getElementById('hdr-fecha').textContent;
 .pave-tk.pave-entrar{grid-column:4;background:var(--accent);border-color:var(--accent);color:#fff}
 .pave-tk.pave-entrar svg{width:calc(var(--pave-touche) * .62);height:calc(var(--pave-touche) * .62)}
 .pave-tk.pave-borrar{color:var(--bad)}
+/* 28/12/2026 (P-H) — la touche du commentaire : à droite du 3, au-dessus d'Entrée.
+   Éteinte, elle reste lisible (un emoji ne suit pas la palette) ; pleine, la mesure porte un commentaire. */
+.pave-tk.pave-com{grid-column:4;font-size:calc(var(--pave-touche) * .5)}
+.pave-tk.pave-com.pave-off{opacity:.45;filter:grayscale(1)}
+.pave-tk.pave-com.pave-llena{background:rgba(79,143,247,.28);border-color:var(--accent)}
+.pave-tk.pave-com.pave-llena{background:color-mix(in srgb, var(--accent) 28%, var(--surface2))}
 .pave-tk.pave-off{opacity:.25;cursor:default}
 .pave-tk.pave-pulsada{background:var(--accent);border-color:var(--accent);color:#fff}
 .pave-tk.pave-entrar.pave-pulsada{filter:brightness(.85)}
@@ -10698,6 +10757,13 @@ const PAVE_TECLAS = [
   ['4', '5', '6'],
   ['7', '8', '9'],
   ['0', 'sep', 'borrar']
+];
+/* 28/12/2026 (P-H) — LA COLONNE DE DROITE, de haut en bas : « réduis la hauteur du
+   rectangle bleu à 3 cases, et une case à côté du trois avec le crayon ».
+   « filas » = combien de rangées la touche occupe ; « signo » = ce qu'elle montre. */
+const PAVE_DERECHA = [
+  { k: 'com',    filas: 1, signo: '✍️' },
+  { k: 'entrar', filas: 3 }
 ];
 /* Les lieux de l'écran dont le pavé a besoin. */
 const PAVE_LIEUX = {
@@ -10883,6 +10949,7 @@ const PAVE_ECHELLE = [
   function pulsar(k) {
     if (!campo) return;
     if (k === 'entrar') return entrarTecla();
+    if (k === 'com') return comentarTecla();
     const nuevo = trasTecla(campo, k);
     if (nuevo === null) { refuser(campo); return; }
     campo.value = nuevo;
@@ -10894,6 +10961,20 @@ const PAVE_ECHELLE = [
        celle de la fiche. Ce contenu n'est pas le nôtre — le prochain chiffre le remplace. */
     marcarReemplazo(campo.value !== escrito && campo.value !== '');
     pintarTeclas();
+  }
+  /* ═══ 28/12/2026 (P-H) — LE COMMENTAIRE, DEPUIS LE PAVÉ ═══
+     Le Protocolo sait de quel appareil est le champ et si sa mesure existe
+     (constComEstado). Écrire demande des lettres : le Protocolo ouvre sa zone de
+     texte, le champ perd la main, le pavé se retire de lui-même ; à la validation
+     le Protocolo rend la main au champ d'où l'on venait, et le pavé revient. */
+  function comEstado() {
+    const e = (campo && typeof constComEstado === 'function') ? constComEstado(campo.id) : null;
+    return e || { tipo: null, puede: false, hay: false };
+  }
+  function comentarTecla() {
+    const e = comEstado();
+    if (!e.puede || typeof constComAbrir !== 'function') { refuser(campo); return; }
+    constComAbrir(e.tipo, campo.id);
   }
   function entrarTecla() {
     if (!campo) return;
@@ -10943,7 +11024,12 @@ const PAVE_ECHELLE = [
              '" style="grid-column:' + (c + 1) + ';grid-row:' + (f + 1) + '">' + etiqueta(k) + '</div>';
       });
     });
-    h += '<div class="pave-tk pave-entrar" data-k="entrar" style="grid-row:1 / span ' + PAVE_TECLAS.length + '">' + SVG_ENTRAR + '</div>';
+    let fila = 1;
+    PAVE_DERECHA.forEach(function (d) {
+      h += '<div class="pave-tk pave-' + d.k + '" data-k="' + d.k + '" style="grid-row:' + fila + ' / span ' + d.filas + '">' +
+           (d.k === 'entrar' ? SVG_ENTRAR : d.signo) + '</div>';
+      fila += d.filas;
+    });
     h += '</div><div class="pave-prise"></div>';
     pave.innerHTML = h;
     document.body.appendChild(pave);
@@ -10957,6 +11043,11 @@ const PAVE_ECHELLE = [
     pave.querySelectorAll('.pave-tk').forEach(function (t) {
       const k = t.getAttribute('data-k');
       if (k === 'sep') t.textContent = sep();
+      if (k === 'com') {                              /* 28/12 — le commentaire de la mesure de CE bloc */
+        const e = comEstado();
+        t.classList.toggle('pave-off', !e.puede); t.classList.toggle('pave-llena', e.hay);
+        return;
+      }
       t.classList.toggle('pave-off', !campo || (k === 'entrar' ? !entrarPosible() : trasTecla(campo, k) === null));
     });
   }
@@ -11292,6 +11383,7 @@ const PAVE_ECHELLE = [
     if (c.ecart_px != null) r.setProperty('--pave-ecart', c.ecart_px + 'px');
     if (c.marge_px != null) r.setProperty('--pave-marge', c.marge_px + 'px');
     if (voulu()) encender(); else apagar();
+    if (typeof constComSync === 'function') constComSync();   /* sans pavé, la ligne sous le bloc devient la porte du commentaire */
     pintarTeclas();
     recolocar();
   }
@@ -11317,7 +11409,7 @@ const PAVE_ECHELLE = [
   window.paveReponer = reponer;         /* retour à la place automatique */
   window.paveEtat = function () {       /* pour le banc d'essai : où en est le pavé */
     const r = pave.getBoundingClientRect();
-    return { version: '2026.10.11-18:34:23', allume: allume, ouvert: abierto(), champ: campo ? campo.id : null, remplace: reemplazar,
+    return { version: '2026.12.28-22:53:48', allume: allume, ouvert: abierto(), champ: campo ? campo.id : null, remplace: reemplazar,
              cote: PLAN.cote, appui: PLAN.appui, monte: PLAN.monte, toits: PLAN.toits, decale: POS.manual, dx: POS.dx, dy: POS.dy,
              x: Math.round(r.left), y: Math.round(r.top), larg: Math.round(r.width), haut: Math.round(r.height),
              pose: (performance.now() - tMovido) >= num('repos_ms', 250) };

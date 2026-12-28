@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.12.28-13:13:49
+   escrito por herramientas/versiones.py el 2026.12.28-23:01:59
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.28-13:13:49",
+ "_ultima_pasada": "2026.12.28-23:01:59",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -4077,12 +4077,12 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "version": "2026.10.14-21:21:39"
   },
   "protocolo/protocolo.html": {
-   "suma": "24d58decdb85",
-   "version": "2026.12.27-22:41:18"
+   "suma": "cc8b0b2700d4",
+   "version": "2026.12.28-22:57:34"
   },
   "protocolo/sw.js": {
-   "suma": "3ddbd06f1ea5",
-   "version": "2026.12.27-22:41:18"
+   "suma": "fe4910d64d7b",
+   "version": "2026.12.28-22:57:34"
   },
   "prueba-form/index.html": {
    "suma": "96f85c9a7866",
