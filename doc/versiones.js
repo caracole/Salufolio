@@ -1,11 +1,11 @@
 /* LAS VERSIONES DE SALUFOLIO
-   escrito por herramientas/versiones.py el 2026.12.28-23:01:59
+   escrito por herramientas/versiones.py el 2026.12.29-11:10:33
 
    Un .js y no un .json: asi la pagina funciona sin servidor.
    No se toca a mano — se rehace en cada pasada. */
 var SF_VERSIONES = window.SF_VERSIONES = {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.28-23:01:59",
+ "_ultima_pasada": "2026.12.29-11:10:33",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -4057,6 +4057,11 @@ var SF_VERSIONES = window.SF_VERSIONES = {
    "suma": "b3775cfe07f5",
    "version": "2026.09.19-18:15:47"
   },
+  "protocolo/Logo Manuel Protocolo.png": {
+   "muda": true,
+   "suma": "399546b24564",
+   "version": "2026.12.29-11:03:32"
+  },
   "protocolo/icono-192.png": {
    "muda": true,
    "suma": "6a331b14a9f2",
@@ -4075,6 +4080,11 @@ var SF_VERSIONES = window.SF_VERSIONES = {
   "protocolo/index.html": {
    "suma": "dc8e360c0dbd",
    "version": "2026.10.14-21:21:39"
+  },
+  "protocolo/logos_protocolo_2026-12-29.png": {
+   "muda": true,
+   "suma": "399546b24564",
+   "version": "2026.12.29-11:01:41"
   },
   "protocolo/protocolo.html": {
    "suma": "cc8b0b2700d4",
