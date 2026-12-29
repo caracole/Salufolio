@@ -1,6 +1,6 @@
 {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.29-12:13:31",
+ "_ultima_pasada": "2026.12.29-13:03:39",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -4082,12 +4082,12 @@
    "version": "2026.12.29-11:01:41"
   },
   "protocolo/protocolo.html": {
-   "suma": "4ac25428a840",
-   "version": "2026.12.29-12:13:26"
+   "suma": "423c9a80c8e8",
+   "version": "2026.12.29-12:56:00"
   },
   "protocolo/sw.js": {
-   "suma": "06b20a568cb4",
-   "version": "2026.12.29-12:13:26"
+   "suma": "2715e6cea921",
+   "version": "2026.12.29-12:56:00"
   },
   "prueba-form/index.html": {
    "suma": "96f85c9a7866",
