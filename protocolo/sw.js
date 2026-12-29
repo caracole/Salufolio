@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   Versión 2026.12.29-11:16:09
+   Versión 2026.12.29-11:30:56
    SW.JS — le service-worker du Protocolo móvil
    (P-H + Claude, 08/09/2026)
 
@@ -32,7 +32,7 @@
 /* 14/10 (P-H) — la aplicación es protocolo.html ; index.html no es más que la
    puerta corta. El PDF ya no se guarda : la aplicación no lo llama, y pesa
    2,3 Mo. Un número NUEVO borra la memoria vieja de los teléfonos. */
-const VERSION = 'protocolo-2026.12.29.1105';
+const VERSION = 'protocolo-2026.12.29.1129';
 const GUARDAR = [
   './',
   './index.html',
