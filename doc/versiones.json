@@ -1,6 +1,6 @@
 {
  "_que": "Las sumas de control de cada fichero. Si la suma cambia, el fichero ha cambiado de verdad — y solo entonces se le pone una version nueva (P-H, 19/09/2026).",
- "_ultima_pasada": "2026.12.29-11:10:33",
+ "_ultima_pasada": "2026.12.29-11:16:17",
  "ficheros": {
   "20230915-thesaurus-differentiel-septembre-2023.pdf": {
    "muda": true,
@@ -4059,18 +4059,18 @@
   },
   "protocolo/icono-192.png": {
    "muda": true,
-   "suma": "6a331b14a9f2",
-   "version": "2026.11.19-16:35:36"
+   "suma": "8c67a8e6c807",
+   "version": "2026.12.29-11:16:09"
   },
   "protocolo/icono-512-mascara.png": {
    "muda": true,
-   "suma": "995d719e5a75",
-   "version": "2026.11.19-16:35:36"
+   "suma": "d149db15322e",
+   "version": "2026.12.29-11:16:09"
   },
   "protocolo/icono-512.png": {
    "muda": true,
-   "suma": "ef06cd9fdc85",
-   "version": "2026.11.19-16:35:36"
+   "suma": "c549f1b437bf",
+   "version": "2026.12.29-11:16:09"
   },
   "protocolo/index.html": {
    "suma": "dc8e360c0dbd",
@@ -4082,12 +4082,12 @@
    "version": "2026.12.29-11:01:41"
   },
   "protocolo/protocolo.html": {
-   "suma": "cc8b0b2700d4",
-   "version": "2026.12.28-22:57:34"
+   "suma": "41393f2beead",
+   "version": "2026.12.29-11:16:09"
   },
   "protocolo/sw.js": {
-   "suma": "fe4910d64d7b",
-   "version": "2026.12.28-22:57:34"
+   "suma": "efc62afa3c41",
+   "version": "2026.12.29-11:16:09"
   },
   "prueba-form/index.html": {
    "suma": "96f85c9a7866",
